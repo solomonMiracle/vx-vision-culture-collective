@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
+import { SummitCountdown } from "@/components/SummitCountdown";
 
 const nav = [
   ...pillars.map((p) => ({ label: p.name, slug: p.slug })),
@@ -35,7 +36,7 @@ export function SiteHeader() {
       <div className="hidden border-b border-border md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-muted-foreground">
           <span>Vision · Experience · Expression</span>
-          <span>Tech summits · Conferences · Expos</span>
+          <span>Global summits · Conferences · Expos</span>
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
@@ -63,6 +64,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
+          <SummitCountdown />
           <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
             Get involved <ArrowUpRight className="h-4 w-4" />
           </Link>
@@ -89,6 +91,7 @@ export function SiteHeader() {
             <Link to="/team" onClick={() => setOpen(false)} className="flex items-center justify-between border-t border-border py-4 text-2xl font-medium tracking-tight">
               Team <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
             </Link>
+            <SummitCountdown className="mt-3 inline-flex w-fit" />
             <Link to="/about" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary py-3.5 text-center font-medium text-primary-foreground">
               Get involved
             </Link>
@@ -135,7 +138,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-ink-foreground/10 pt-6 text-sm text-ink-foreground/50 sm:flex-row">
           <span>© {new Date().getFullYear()} VX. All rights reserved.</span>
-          <span>Tech summits & conferences</span>
+          <span>Global tech summits & conferences</span>
         </div>
       </div>
     </footer>

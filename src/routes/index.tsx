@@ -5,16 +5,17 @@ import expo from "@/assets/events/tech-expo.jpg";
 import networking from "@/assets/events/networking.jpg";
 import pitch from "@/assets/events/innovation-pitch.jpg";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
+import logo from "@/assets/vx-logo.png.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { pillars } from "@/lib/pillars";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VX | Tech Summits & Conferences" },
-      { name: "description", content: "VX organises tech summits and conferences across tech, business, innovation, art & culture and fashion." },
-      { property: "og:title", content: "VX | Tech Summits & Conferences" },
-      { property: "og:description", content: "Tech summits and conferences where innovators, founders and investors meet on a global stage." },
+      { title: "VX | Global Tech Summits & Conferences" },
+      { name: "description", content: "VX organises global tech summits and conferences across tech, business, innovation, art & culture and fashion. Next summit: Manchester, 10 December 2026." },
+      { property: "og:title", content: "VX | Global Tech Summits & Conferences" },
+      { property: "og:description", content: "A global tech conference platform reaching every part of the world, from Africa to the UK and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -39,13 +40,15 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-end px-6 pb-16 pt-28">
           <p className="eyebrow mb-6 inline-flex items-center gap-3 text-accent">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Tech summits & conferences
+            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Global tech summits & conferences
           </p>
-          <h1 className="animate-rise font-display-x max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
-            VX Tech Summits & <span className="serif-accent text-accent">Conferences.</span>
+          <h1 className="animate-rise font-display-x max-w-5xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
+            <img src={logo.url} alt="VX" className="mb-4 h-12 w-auto sm:h-20 lg:h-24" />
+            Tech Summits & <span className="serif-accent text-accent">Conferences.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
-            Bringing innovators, founders, investors and creators together for technology events connecting Africa with the world.
+            A global platform bringing innovators, founders, investors and creators together, reaching every part of
+            the world from Africa to the United Kingdom and beyond.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/about" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground hover:opacity-90">
@@ -72,7 +75,7 @@ function Index() {
       </section>
 
       {/* Upcoming */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-28">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow mb-4 text-primary">Upcoming</p>
@@ -84,9 +87,16 @@ function Index() {
           <article className="group relative overflow-hidden rounded-sm border border-border lg:col-span-3">
             <img src={expo} alt="VX Tech Summit expo" loading="lazy" className="img-zoom aspect-[16/10] h-full w-full object-cover" />
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink via-ink/40 to-transparent p-8">
-              <span className="eyebrow mb-3 w-fit rounded-full bg-primary px-3 py-1 text-primary-foreground">Flagship</span>
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <span className="eyebrow w-fit rounded-full bg-primary px-3 py-1 text-primary-foreground">Flagship</span>
+                <span className="eyebrow w-fit rounded-full border border-foreground/30 px-3 py-1 text-foreground/85 backdrop-blur">Manchester, UK · 10 December 2026 · Live</span>
+              </div>
               <h3 className="font-display-x text-3xl md:text-5xl">VX Tech Summit</h3>
-              <p className="mt-2 text-foreground/75">Keynotes · Expo · Startup showcase. Dates to be announced.</p>
+              <p className="mt-2 max-w-lg text-foreground/75">
+                Building Trust in an AI-Driven World. Exploring AI governance, responsible innovation, ethics and
+                regulatory frameworks for the safe, transparent and accountable development of artificial
+                intelligence across sectors.
+              </p>
             </div>
           </article>
           <div className="grid gap-6 lg:col-span-2">
@@ -139,11 +149,12 @@ function Index() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <img src={networking} alt="Networking at a VX conference" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
         <div>
-          <p className="eyebrow mb-4 text-primary">Why VX</p>
-          <h2 className="font-display-x text-4xl md:text-5xl">Ideas, expertise and <span className="serif-accent text-accent">connections.</span></h2>
+          <p className="eyebrow mb-4 text-primary">Global outreach</p>
+          <h2 className="font-display-x text-4xl md:text-5xl">One stage, <span className="serif-accent text-accent">every</span> part of the world.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Our summits bring people together to share knowledge, explore investment and develop partnerships. Between
-            events, we share interviews, updates and discussions on social media.
+            VX is a global conference platform. Our summits and conferences reach audiences across Africa, the United
+            Kingdom and every region in between, connecting local talent with worldwide conversations. Between events,
+            we share interviews, updates and discussions on social media.
           </p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {[["Showcase", "Launch products and emerging technology"], ["Connect", "Meet investors, partners and policymakers"], ["Follow", "Live coverage across our social channels"]].map(([t, d]) => (

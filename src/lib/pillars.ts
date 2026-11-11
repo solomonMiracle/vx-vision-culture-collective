@@ -47,7 +47,7 @@ export const pillars: Pillar[] = [
     name: "Art & Culture",
     tagline: "Expression without borders.",
     description:
-      "Artists, storytellers and cultural voices from Africa and around the world exploring identity, heritage and creative practice in a digital age.",
+      "Artists, storytellers and cultural voices from every part of the world exploring identity, heritage and creative practice in a digital age.",
     topics: ["Visual Arts", "Music & Film", "Storytelling", "Heritage", "Creative Technology"],
   },
   {
