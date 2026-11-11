@@ -52,13 +52,13 @@ function Team() {
       {groups.map((g) => (
         <section key={g.title} className="mx-auto max-w-7xl px-6 py-12">
           <h2 className="mb-8 border-b border-border pb-4 text-2xl font-semibold tracking-tight">{g.title}</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
             {g.members.map((m, i) => (
-              <article key={m.role} style={{ animationDelay: `${i * 80}ms` }} className="animate-rise group rounded-sm border border-border bg-card/50 p-6 transition-colors hover:border-primary/60">
-                <div className="flex aspect-square w-full items-center justify-center rounded-sm bg-gradient-vx text-5xl font-semibold text-primary-foreground/90 transition-transform group-hover:scale-[1.02]">
+              <article key={m.role} style={{ animationDelay: `${i * 80}ms` }} className="animate-rise group rounded-sm border border-border bg-card/50 p-3 md:p-6 transition-colors hover:border-primary/60">
+                <div className="flex aspect-square w-full items-center justify-center rounded-sm bg-gradient-vx text-3xl md:text-5xl font-semibold text-primary-foreground/90 transition-transform group-hover:scale-[1.02]">
                   {initials(m.role)}
                 </div>
-                <p className="mt-5 text-lg font-semibold">{m.name}</p>
+                <p className="mt-3 md:mt-5 font-semibold md:text-lg">{m.name}</p>
                 <p className="text-sm text-accent">{m.role}</p>
               </article>
             ))}
