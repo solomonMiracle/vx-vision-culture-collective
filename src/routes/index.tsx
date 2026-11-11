@@ -12,9 +12,9 @@ import { pillars } from "@/lib/pillars";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VX | Global Tech Summits & Conferences" },
-      { name: "description", content: "VX organises global tech summits and conferences across tech, business, innovation, art & culture and fashion. Next summit: Manchester, 10 December 2026." },
-      { property: "og:title", content: "VX | Global Tech Summits & Conferences" },
+      { title: "VX | Global Summits & Conferences" },
+      { name: "description", content: "VX organises global summits and conferences across tech, business, innovation, art & culture and fashion. Next summit: Manchester, 10 December 2026." },
+      { property: "og:title", content: "VX | Global Summits & Conferences" },
       { property: "og:description", content: "A global tech conference platform reaching every part of the world, from Africa to the UK and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,15 +40,15 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-end px-6 pb-16 pt-28">
           <p className="eyebrow mb-6 inline-flex items-center gap-3 text-accent">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Global tech summits & conferences
+            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Global summits & conferences
           </p>
           <h1 className="animate-rise font-display-x max-w-5xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
             <img src={logo.url} alt="VX" className="mb-4 h-12 w-auto sm:h-20 lg:h-24" />
-            Tech Summits & <span className="serif-accent text-accent">Conferences.</span>
+            Summits & <span className="serif-accent text-accent">Conferences.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
-            A global platform bringing innovators, founders, investors and creators together, reaching every part of
-            the world from Africa to the United Kingdom and beyond.
+            Where technology meets business, innovation, art and fashion. A global platform bringing innovators,
+            founders, investors and creators together, from Africa to the United Kingdom and beyond.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/about" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground hover:opacity-90">

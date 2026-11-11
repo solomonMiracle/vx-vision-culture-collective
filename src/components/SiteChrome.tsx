@@ -33,12 +33,6 @@ export function SiteHeader() {
 
   return (
     <header className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}>
-      <div className="hidden border-b border-border md:block">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-muted-foreground">
-          <span>Vision · Experience · Expression</span>
-          <span>Global summits · Conferences · Expos</span>
-        </div>
-      </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
         <Link to="/" className="shrink-0" aria-label="VX home" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="VX" className="h-8 w-auto md:h-10" />
@@ -110,7 +104,7 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <img src={logo.url} alt="VX" className="h-14 w-auto" />
             <p className="mt-6 max-w-sm text-ink-foreground/65">
-              VX organises tech summits and conferences that bring innovators, founders, investors and creators together on a global stage.
+              VX organises summits and conferences that bring innovators, founders, investors and creators together on a global stage.
             </p>
           </div>
           <div className="md:col-span-3">
@@ -138,7 +132,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-ink-foreground/10 pt-6 text-sm text-ink-foreground/50 sm:flex-row">
           <span>© {new Date().getFullYear()} VX. All rights reserved.</span>
-          <span>Global tech summits & conferences</span>
+          <span>Global summits & conferences</span>
         </div>
       </div>
     </footer>
