@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
-      { title: "Our Team — VX" },
+      { title: "Our Team | VX" },
       { name: "description", content: "Meet the people behind VX tech summits and conferences: leadership, publicity, tech and events teams." },
-      { property: "og:title", content: "Our Team — VX" },
+      { property: "og:title", content: "Our Team | VX" },
       { property: "og:description", content: "Meet the leadership, publicity, tech and events teams behind VX." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -58,8 +58,8 @@ function Team() {
                 <div className="flex aspect-square w-full items-center justify-center rounded-sm bg-gradient-vx text-5xl font-semibold text-primary-foreground/90 transition-transform group-hover:scale-[1.02]">
                   {initials(m.role)}
                 </div>
-                <p className="mt-5 text-lg font-semibold">{m.name}</p>
-                <p className="text-sm text-accent">{m.role}</p>
+                <p className="mt-5 text-lg font-semibold">{m.role}</p>
+                {m.name !== "Member Name" && <p className="text-sm text-accent">{m.name}</p>}
               </article>
             ))}
           </div>

@@ -11,9 +11,9 @@ import { pillars } from "@/lib/pillars";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VX — Tech Summits & Conferences" },
+      { title: "VX | Tech Summits & Conferences" },
       { name: "description", content: "VX organises tech summits and conferences across tech, business, innovation, art & culture and fashion." },
-      { property: "og:title", content: "VX — Tech Summits & Conferences" },
+      { property: "og:title", content: "VX | Tech Summits & Conferences" },
       { property: "og:description", content: "Tech summits and conferences where innovators, founders and investors meet on a global stage." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 
 const formats = [
   { icon: Mic, t: "Tech Summits", d: "Flagship keynotes from the leaders shaping AI, fintech and emerging tech." },
-  { icon: Presentation, t: "Conferences", d: "Multi-track programmes, panels and workshops across our five pillars." },
+  { icon: Presentation, t: "Conferences", d: "Programmes, panels and workshops across our five pillars." },
   { icon: Users, t: "Expos & Pitches", d: "Startups demo products and pitch to investors on stage." },
   { icon: Radio, t: "Social & Media", d: "Live coverage, interviews and stories across our social channels." },
 ];
@@ -42,11 +42,10 @@ function Index() {
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Tech summits & conferences
           </p>
           <h1 className="animate-rise font-display-x max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
-            The stage where <span className="serif-accent text-accent">tech</span> meets the world.
+            VX Tech Summits & <span className="serif-accent text-accent">Conferences.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
-            VX organises tech summits and conferences that bring innovators, founders, investors and creators together —
-            from Africa to the world.
+            Bringing innovators, founders, investors and creators together for technology events connecting Africa with the world.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/about" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground hover:opacity-90">
@@ -87,13 +86,13 @@ function Index() {
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink via-ink/40 to-transparent p-8">
               <span className="eyebrow mb-3 w-fit rounded-full bg-primary px-3 py-1 text-primary-foreground">Flagship</span>
               <h3 className="font-display-x text-3xl md:text-5xl">VX Tech Summit</h3>
-              <p className="mt-2 text-foreground/75">Keynotes · Expo · Startup showcase — Date to be announced</p>
+              <p className="mt-2 text-foreground/75">Keynotes · Expo · Startup showcase. Dates to be announced.</p>
             </div>
           </article>
           <div className="grid gap-6 lg:col-span-2">
             {[
-              { img: pitch, t: "VX Innovation Conference", d: "Pitches, research & policy — TBA" },
-              { img: networking, t: "VX Business & Investor Forum", d: "Founders meet capital — TBA" },
+              { img: pitch, t: "VX Innovation Conference", d: "Pitches, research & policy. Dates to be announced." },
+              { img: networking, t: "VX Business & Investor Forum", d: "Founders and investors. Dates to be announced." },
             ].map((e) => (
               <article key={e.t} className="group relative overflow-hidden rounded-sm border border-border">
                 <img src={e.img} alt={e.t} loading="lazy" className="img-zoom aspect-[16/9] w-full object-cover" />
@@ -115,7 +114,7 @@ function Index() {
               <p className="eyebrow mb-4 text-primary">Programme tracks</p>
               <h2 className="font-display-x text-4xl md:text-6xl">Five pillars, <span className="serif-accent">one</span> stage.</h2>
             </div>
-            <p className="max-w-sm text-muted-foreground">Every VX event is built around five tracks — because the future is built where fields collide.</p>
+            <p className="max-w-sm text-muted-foreground">Our programme brings together five areas of expertise, connecting technology with business and creative practice.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-6">
             {pillars.map((p, i) => (
@@ -141,10 +140,10 @@ function Index() {
         <img src={networking} alt="Networking at a VX conference" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
         <div>
           <p className="eyebrow mb-4 text-primary">Why VX</p>
-          <h2 className="font-display-x text-4xl md:text-5xl">From conversation to <span className="serif-accent text-accent">creation.</span></h2>
+          <h2 className="font-display-x text-4xl md:text-5xl">Ideas, expertise and <span className="serif-accent text-accent">connections.</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Our events are where ideas move beyond the stage — into partnerships, investment and products. Between
-            events, we keep the conversation going on social media.
+            Our summits bring people together to share knowledge, explore investment and develop partnerships. Between
+            events, we share interviews, updates and discussions on social media.
           </p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {[["Showcase", "Launch products and emerging technology"], ["Connect", "Meet investors, partners and policymakers"], ["Follow", "Live coverage across our social channels"]].map(([t, d]) => (
@@ -163,7 +162,7 @@ function Index() {
         <div className="relative mx-auto max-w-7xl px-6 text-center">
           <p className="eyebrow mb-6 text-primary">Vision · Experience · Expression</p>
           <h2 className="font-display-x text-[2.4rem] sm:text-5xl md:text-7xl">
-            One stage for <span className="serif-accent text-accent">everything</span> next.
+            A meeting place for <span className="serif-accent text-accent">technology</span> and ideas.
           </h2>
         </div>
       </section>

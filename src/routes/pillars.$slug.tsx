@@ -9,7 +9,7 @@ export const Route = createFileRoute("/pillars/$slug")({
   },
   head: ({ loaderData }) => {
     const p = loaderData?.pillar;
-    const title = p ? `${p.name} — VX` : "Pillar not found — VX";
+    const title = p ? `${p.name} | VX` : "Pillar not found | VX";
     const desc = p ? p.description : "This VX pillar does not exist.";
     return {
       meta: [

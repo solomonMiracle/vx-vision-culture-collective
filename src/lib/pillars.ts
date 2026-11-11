@@ -20,7 +20,7 @@ export const pillars: Pillar[] = [
     name: "Tech",
     tagline: "Build what comes next.",
     description:
-      "AI, robotics, blockchain and the emerging technologies reshaping how the world works — showcased by the people building them.",
+      "Explore artificial intelligence, robotics, blockchain and emerging technologies through demonstrations and discussions with the people building them.",
     topics: ["Artificial Intelligence", "Robotics & Automation", "Blockchain & Fintech", "Engineering", "Digital Infrastructure"],
   },
   {
@@ -38,7 +38,7 @@ export const pillars: Pillar[] = [
     name: "Innovation",
     tagline: "Challenge the conventional.",
     description:
-      "Research, science and practical breakthroughs in education, healthcare, energy and infrastructure that create real-world impact.",
+      "Research, science and practical breakthroughs in education, healthcare, energy and infrastructure that address real challenges.",
     topics: ["Science & Research", "Healthcare", "Energy & Climate", "Education", "Policy & Society"],
   },
   {
@@ -47,7 +47,7 @@ export const pillars: Pillar[] = [
     name: "Art & Culture",
     tagline: "Expression without borders.",
     description:
-      "Artists, storytellers and cultural voices — from Africa and the world — shaping identity and imagination in a digital age.",
+      "Artists, storytellers and cultural voices from Africa and around the world exploring identity, heritage and creative practice in a digital age.",
     topics: ["Visual Arts", "Music & Film", "Storytelling", "Heritage", "Creative Technology"],
   },
   {
