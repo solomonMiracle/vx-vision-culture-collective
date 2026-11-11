@@ -31,19 +31,21 @@ function PillarPage() {
   const others = pillars.filter((p) => p.slug !== pillar.slug);
   return (
     <>
-      <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-7xl px-5 py-24">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-primary">VX Pillar</p>
+      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <img src={pillar.image} alt={pillar.name} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-40">
+          <p className="eyebrow mb-5 text-ink-foreground/70">VX Pillar</p>
           <h1 className="font-display-x text-6xl sm:text-8xl">{pillar.name}</h1>
-          <p className="mt-4 font-display text-2xl font-extrabold text-gradient-vx">{pillar.tagline}</p>
+          <p className="serif-accent mt-4 text-3xl">{pillar.tagline}</p>
           <p className="mt-6 max-w-2xl text-lg text-ink-foreground/80">{pillar.description}</p>
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <h2 className="font-display-x text-3xl">Focus areas</h2>
         <ul className="mt-6 flex flex-wrap gap-3">
           {pillar.topics.map((t) => (
-            <li key={t} className="rounded-sm border border-border px-4 py-2 font-semibold">{t}</li>
+            <li key={t} className="rounded-full border border-border px-5 py-2.5 font-medium">{t}</li>
           ))}
         </ul>
         <p className="mt-12 text-muted-foreground">Talks, speakers and events for this pillar are coming soon.</p>
@@ -52,6 +54,7 @@ function PillarPage() {
         <div className="mx-auto grid max-w-7xl gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
           {others.map((p) => (
             <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className="bg-background p-6 hover:text-primary">
+              <img src={p.image} alt="" loading="lazy" className="mb-4 aspect-[16/10] w-full rounded-sm object-cover" />
               <p className="font-display-x text-2xl">{p.name} →</p>
             </Link>
           ))}

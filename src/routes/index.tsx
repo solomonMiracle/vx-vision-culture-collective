@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import stage from "@/assets/vx-stage.jpg";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import hero from "@/assets/photos/hero-audience.jpg.asset.json";
+import mic from "@/assets/photos/speaker-mic.jpg.asset.json";
+import stage from "@/assets/photos/keynote-stage.jpg.asset.json";
+import crowd from "@/assets/photos/crowd-hall.jpg.asset.json";
 import { pillars } from "@/lib/pillars";
 
 export const Route = createFileRoute("/")({
@@ -16,83 +20,129 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const words = [
-  { l: "V", w: "Vision", d: "Seeing the future before it arrives." },
-  { l: "X", w: "Experience", d: "Ideas you can touch, test and launch." },
-  { l: "X", w: "Expression", d: "Every culture, every voice, one stage." },
+const stats = [
+  ["5", "Pillars of focus"],
+  ["Global", "Speakers & partners"],
+  ["Africa", "At the centre of the conversation"],
+  ["1", "Stage for bold ideas"],
 ];
 
 function Index() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
-        <img src={stage} alt="VX conference stage" width={1600} height={912} className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-scrim" />
-        <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-primary">Global innovation platform</p>
-          <h1 className="font-display-x max-w-4xl text-5xl sm:text-7xl lg:text-8xl">
-            Ideas that <span className="text-gradient-vx">move</span> the world.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-foreground/80">
-            Innovators, founders, artists and leaders from Africa and every corner of the globe — on one stage.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/about" className="rounded-sm bg-primary px-6 py-3 font-bold text-primary-foreground hover:opacity-90">Join the movement</Link>
-            <a href="#pillars" className="rounded-sm border border-ink-foreground/30 px-6 py-3 font-bold hover:bg-ink-foreground/10">Explore pillars</a>
+      {/* Hero */}
+      <section className="mx-auto max-w-7xl px-6 pb-10 pt-12 md:pt-20">
+        <div className="grid items-end gap-8 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <p className="eyebrow mb-6 text-primary">Vision · Experience · Expression</p>
+            <h1 className="font-display-x text-[2.9rem] sm:text-7xl lg:text-[6.5rem]">
+              Where bold ideas <span className="serif-accent text-accent">meet</span> the world.
+            </h1>
+          </div>
+          <div className="md:col-span-4">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              VX brings together innovators, founders, investors, artists and policymakers to turn conversations into
+              real-world impact.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/about" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90">
+                Get involved <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/about" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium hover:bg-secondary">
+                Our mission
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-6">
+        <div className="relative overflow-hidden rounded-sm">
+          <img src={hero.url} alt="Audience at a VX conference" className="aspect-[4/5] w-full object-cover sm:aspect-[21/9]" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/80 to-transparent p-6 text-ink-foreground md:p-10">
+            <p className="max-w-md text-sm md:text-base">Innovators and underrepresented ecosystems — particularly across Africa — on a global stage.</p>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl md:grid-cols-3">
-          {words.map((x, i) => (
-            <div key={x.w} className="border-border p-8 md:border-r md:last:border-r-0 max-md:border-b">
-              <p className={`font-display-x text-6xl ${i === 0 ? "text-accent" : "text-primary"}`}>{x.l}</p>
-              <p className="mt-3 font-display text-xl font-extrabold">{x.w}</p>
-              <p className="mt-1 text-muted-foreground">{x.d}</p>
+      {/* Stats */}
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <dl className="grid grid-cols-2 gap-y-10 border-t border-border pt-10 md:grid-cols-4">
+          {stats.map(([v, l]) => (
+            <div key={l} className="pr-4">
+              <dt className="font-display-x text-4xl md:text-5xl">{v}</dt>
+              <dd className="mt-2 text-sm text-muted-foreground">{l}</dd>
             </div>
           ))}
+        </dl>
+      </section>
+
+      {/* Pillars */}
+      <section className="bg-secondary/60 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow mb-4 text-primary">What we do</p>
+              <h2 className="font-display-x text-4xl md:text-6xl">Five pillars, <span className="serif-accent">one</span> platform.</h2>
+            </div>
+            <p className="max-w-sm text-muted-foreground">Multidisciplinary by design — because the future is built where fields collide.</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-6">
+            {pillars.map((p, i) => (
+              <Link
+                key={p.slug}
+                to="/pillars/$slug"
+                params={{ slug: p.slug }}
+                className={`group relative overflow-hidden rounded-sm bg-ink ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}
+              >
+                <img src={p.image} alt={p.name} loading="lazy" className="img-zoom aspect-[4/3] w-full object-cover opacity-80" />
+                <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/90 via-ink/20 to-transparent p-6 text-ink-foreground">
+                  <span className="flex justify-between text-sm text-ink-foreground/70">
+                    0{i + 1} <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display-x text-3xl md:text-4xl">{p.name}</h3>
+                    <p className="mt-1 text-ink-foreground/75">{p.tagline}</p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="pillars" className="mx-auto max-w-7xl px-5 py-20">
-        <div className="mb-10 flex items-end justify-between gap-6">
-          <h2 className="font-display-x text-4xl sm:text-6xl">Five pillars.<br />One platform.</h2>
+      {/* Mission split */}
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+        <div className="grid grid-cols-2 gap-4">
+          <img src={mic.url} alt="Microphone on stage" loading="lazy" className="aspect-[3/4] w-full rounded-sm object-cover" />
+          <img src={stage.url} alt="Keynote presentation" loading="lazy" className="mt-12 aspect-[3/4] w-full rounded-sm object-cover" />
         </div>
-        <div className="grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((p, i) => (
-            <Link
-              key={p.slug}
-              to="/pillars/$slug"
-              params={{ slug: p.slug }}
-              className="group flex min-h-64 flex-col justify-between bg-card p-8 transition-colors hover:bg-ink hover:text-ink-foreground"
-            >
-              <span className="text-sm font-bold text-muted-foreground group-hover:text-primary">0{i + 1}</span>
-              <div>
-                <h3 className="font-display-x text-4xl">{p.name}</h3>
-                <p className="mt-2 font-semibold text-primary">{p.tagline}</p>
-                <p className="mt-3 text-sm text-muted-foreground group-hover:text-ink-foreground/70">{p.description}</p>
-              </div>
-            </Link>
-          ))}
-          <Link to="/about" className="flex min-h-64 flex-col justify-end bg-gradient-vx p-8 text-primary-foreground">
-            <h3 className="font-display-x text-4xl">Your idea belongs here.</h3>
-            <p className="mt-3 font-semibold">Speak, exhibit or partner with VX →</p>
-          </Link>
-        </div>
-      </section>
-
-      <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2">
-          <h2 className="font-display-x text-4xl sm:text-6xl">From conversation to <span className="text-gradient-vx">creation.</span></h2>
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {[["Showcase", "Launch products and emerging technology."], ["Connect", "Meet investors, partners and policymakers."], ["Learn", "Exchange knowledge across disciplines."], ["Rise", "A global spotlight for Africa's innovators."]].map(([t, d]) => (
-              <li key={t} className="border-t border-ink-foreground/20 pt-4">
-                <p className="font-display text-xl font-extrabold">{t}</p>
-                <p className="mt-1 text-sm text-ink-foreground/70">{d}</p>
+        <div>
+          <p className="eyebrow mb-4 text-primary">Our purpose</p>
+          <h2 className="font-display-x text-4xl md:text-5xl">From conversation to <span className="serif-accent text-primary">creation.</span></h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            VX is a place where ideas move beyond the stage — where people showcase emerging technology, build
+            partnerships, discover opportunities and launch what comes next.
+          </p>
+          <ul className="mt-8 divide-y divide-border border-y border-border">
+            {[["Showcase", "Launch products and emerging technology"], ["Connect", "Meet investors, partners and policymakers"], ["Learn", "Exchange knowledge across disciplines"]].map(([t, d]) => (
+              <li key={t} className="flex items-baseline justify-between gap-6 py-4">
+                <span className="font-medium">{t}</span>
+                <span className="text-right text-sm text-muted-foreground">{d}</span>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <img src={crowd.url} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <h2 className="font-display-x max-w-3xl text-4xl md:text-7xl">Your idea belongs <span className="serif-accent">on this stage.</span></h2>
+          <p className="mt-6 max-w-xl text-lg text-ink-foreground/75">Speak, exhibit, partner or attend. Be part of building a global institution for bold ideas.</p>
+          <Link to="/about" className="mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-medium text-primary-foreground hover:opacity-90">
+            Get involved <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
     </>
