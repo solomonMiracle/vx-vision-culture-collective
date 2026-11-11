@@ -164,3 +164,19 @@
 @keyframes vx-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: vx-rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .animate-rise { animation: none; } }
+
+@utility font-nav {
+  font-family: "Syne", var(--font-display), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+@utility vx-motto-word {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  background-image: var(--gradient-vx);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

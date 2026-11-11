@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
-      { title: "Our Team — VX" },
+      { title: "Our Team, VX" },
       { name: "description", content: "Meet the people behind VX tech summits and conferences: leadership, publicity, tech and events teams." },
-      { property: "og:title", content: "Our Team — VX" },
+      { property: "og:title", content: "Our Team, VX" },
       { property: "og:description", content: "Meet the leadership, publicity, tech and events teams behind VX." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
