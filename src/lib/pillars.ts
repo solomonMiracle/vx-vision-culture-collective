@@ -1,8 +1,8 @@
-import tech from "@/assets/photos/tech-circuit.jpg.asset.json";
-import business from "@/assets/photos/business-panel.jpg.asset.json";
-import innovation from "@/assets/photos/innovation-lab.jpg.asset.json";
-import art from "@/assets/photos/art-paint.jpg.asset.json";
-import fashion from "@/assets/photos/fashion-portrait.jpg.asset.json";
+import tech from "@/assets/events/tech-expo.jpg";
+import business from "@/assets/events/business-panel.jpg";
+import innovation from "@/assets/events/innovation-pitch.jpg";
+import art from "@/assets/events/art-installation.jpg";
+import fashion from "@/assets/events/fashion-runway.jpg";
 
 export type Pillar = {
   image: string;
@@ -16,7 +16,7 @@ export type Pillar = {
 export const pillars: Pillar[] = [
   {
     slug: "tech",
-    image: tech.url,
+    image: tech,
     name: "Tech",
     tagline: "Build what comes next.",
     description:
@@ -25,7 +25,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "business",
-    image: business.url,
+    image: business,
     name: "Business",
     tagline: "Ideas into enterprise.",
     description:
@@ -34,7 +34,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "innovation",
-    image: innovation.url,
+    image: innovation,
     name: "Innovation",
     tagline: "Challenge the conventional.",
     description:
@@ -43,7 +43,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "art-culture",
-    image: art.url,
+    image: art,
     name: "Art & Culture",
     tagline: "Expression without borders.",
     description:
@@ -52,7 +52,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "fashion",
-    image: fashion.url,
+    image: fashion,
     name: "Fashion",
     tagline: "Where design meets the future.",
     description:

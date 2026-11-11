@@ -48,7 +48,7 @@ function PillarPage() {
             <li key={t} className="rounded-full border border-border px-5 py-2.5 font-medium">{t}</li>
           ))}
         </ul>
-        <p className="mt-12 text-muted-foreground">Talks, speakers and events for this pillar are coming soon.</p>
+        <p className="mt-12 text-muted-foreground">Sessions, speakers and dates for this track will be announced for our upcoming tech summits.</p>
       </section>
       <section className="border-t border-border">
         <div className="mx-auto grid max-w-7xl gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">

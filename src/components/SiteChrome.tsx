@@ -23,7 +23,7 @@ export function SiteHeader() {
       <div className="hidden border-b border-border md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-muted-foreground">
           <span>Vision · Experience · Expression</span>
-          <span>A global platform for ideas worth building</span>
+          <span>Tech summits · Conferences · Expos</span>
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
@@ -48,7 +48,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary sm:inline-flex">
+          <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
             Get involved <ArrowUpRight className="h-4 w-4" />
           </Link>
           <button
@@ -89,7 +89,7 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <img src={logo.url} alt="VX" className="h-14 w-auto" />
             <p className="mt-6 max-w-sm text-ink-foreground/65">
-              A global stage where innovators, founders, artists and leaders turn bold ideas into real-world impact.
+              VX organises tech summits and conferences that bring innovators, founders, investors and creators together on a global stage.
             </p>
           </div>
           <div className="md:col-span-3">
@@ -116,7 +116,7 @@ export function SiteFooter() {
         </p>
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-ink-foreground/10 pt-6 text-sm text-ink-foreground/50 sm:flex-row">
           <span>© {new Date().getFullYear()} VX. All rights reserved.</span>
-          <span>Photography via Unsplash</span>
+          <span>Tech summits & conferences</span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import panel from "@/assets/photos/business-panel.jpg.asset.json";
+import panel from "@/assets/events/networking.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -37,7 +37,7 @@ function About() {
           policymakers from every part of the world — with a special commitment to bringing Africa's emerging
           innovators into global conversations.
         </p>
-        <img src={panel.url} alt="VX community discussion" className="mt-14 aspect-[16/9] w-full rounded-sm object-cover" />
+        <img src={panel} alt="VX community discussion" className="mt-14 aspect-[16/9] w-full rounded-sm object-cover" />
       </section>
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-7xl px-6 py-20">
