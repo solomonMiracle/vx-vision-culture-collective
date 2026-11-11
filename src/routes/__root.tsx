@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VX | Vision. Experience. Expression." },
+      { title: "VX | Vision. Experience. Expectation. Expression." },
       { name: "description", content: "VX is a global platform for tech, business, innovation, art & culture and fashion." },
       { name: "author", content: "VX" },
-      { property: "og:title", content: "VX | Vision. Experience. Expression." },
+      { property: "og:title", content: "VX | Vision. Experience. Expectation. Expression." },
       { property: "og:description", content: "VX is a global platform for tech, business, innovation, art & culture and fashion." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -32,7 +32,10 @@ function About() {
         <h1 className="font-display-x max-w-5xl text-5xl sm:text-7xl">
           A global institution for <span className="serif-accent text-primary">bold ideas.</span>
         </h1>
-        <p className="mt-8 max-w-3xl text-lg text-muted-foreground">
+        <p className="mt-6 text-lg font-medium text-foreground">
+          VX stands for Vision, Experience, Expectation and Expression.
+        </p>
+        <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
           VX brings together innovators, entrepreneurs, researchers, technology leaders, investors, businesses and
           policymakers from every part of the world. Our outreach is global, connecting communities across Africa,
           the United Kingdom and beyond through one shared stage.

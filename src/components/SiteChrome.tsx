@@ -103,7 +103,8 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <img src={logo.url} alt="VX" className="h-14 w-auto" />
-            <p className="mt-6 max-w-sm text-ink-foreground/65">
+            <p className="eyebrow mt-6 text-primary">Vision · Experience · Expectation · Expression</p>
+            <p className="mt-4 max-w-sm text-ink-foreground/65">
               VX organises summits and conferences that bring innovators, founders, investors and creators together on a global stage.
             </p>
           </div>

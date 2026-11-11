@@ -171,7 +171,7 @@ function Index() {
       <section className="relative isolate overflow-hidden border-y border-border bg-ink py-24 md:py-32">
         <VXWatermark className="vx-watermark absolute left-1/2 top-1/2 h-[125%] w-auto -translate-x-1/2 -translate-y-1/2" />
         <div className="relative mx-auto max-w-7xl px-6 text-center">
-          <p className="eyebrow mb-6 text-primary">Vision · Experience · Expression</p>
+          <p className="eyebrow mb-6 text-primary">Vision · Experience · Expectation · Expression</p>
           <h2 className="font-display-x text-[2.4rem] sm:text-5xl md:text-7xl">
             A meeting place for <span className="serif-accent text-accent">technology</span> and ideas.
           </h2>
