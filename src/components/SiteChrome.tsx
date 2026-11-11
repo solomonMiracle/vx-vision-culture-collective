@@ -31,14 +31,14 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-50 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-ink/95 shadow-[0_8px_30px_-12px_var(--primary)] border-b border-primary/40" : "bg-background/70"}`}>
-      <div className={`hidden overflow-hidden border-b border-border transition-all duration-300 md:block ${scrolled ? "max-h-0 border-transparent" : "max-h-9"}`}>
+    <header className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}>
+      <div className="hidden border-b border-border md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-muted-foreground">
           <span>Vision · Experience · Expression</span>
           <span>Tech summits · Conferences · Expos</span>
         </div>
       </div>
-      <div className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 transition-all duration-300 ${scrolled ? "md:h-16" : "md:h-20"}`}>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
         <Link to="/" className="shrink-0" aria-label="VX home" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="VX" className="h-8 w-auto md:h-10" />
         </Link>

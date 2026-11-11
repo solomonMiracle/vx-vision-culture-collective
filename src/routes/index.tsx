@@ -7,7 +7,6 @@ import pitch from "@/assets/events/innovation-pitch.jpg";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { pillars } from "@/lib/pillars";
-import { Countdown } from "@/components/Countdown";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,22 +41,12 @@ function Index() {
           <p className="eyebrow mb-6 inline-flex items-center gap-3 text-accent">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Tech summits & conferences
           </p>
-          <h1 className="animate-rise font-display-x max-w-5xl text-[2.9rem] font-bold text-foreground sm:text-7xl lg:text-[6.2rem]">
-            VX Tech Summits <span className="text-accent">&amp; Conferences</span>
+          <h1 className="animate-rise font-display-x max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
+            VX Tech Summits & <span className="serif-accent text-accent">Conferences.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/85">
-            A global stage bringing innovators, founders, investors and creators together from every part of the world.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
+            Bringing innovators, founders, investors and creators together for technology events connecting Africa with the world.
           </p>
-          <div className="mt-10 grid gap-8 rounded-sm border border-foreground/15 bg-ink/70 p-6 backdrop-blur md:grid-cols-[1fr_auto] md:items-center md:p-8">
-            <div>
-              <p className="eyebrow text-primary">Next conference · 10 December 2026 · Manchester, UK</p>
-              <h2 className="mt-3 font-display-x text-2xl text-foreground md:text-4xl">Building Trust in an AI Driven World</h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Exploring AI governance, responsible innovation, ethics and regulatory frameworks to ensure the safe, transparent and accountable development and deployment of artificial intelligence across sectors.
-              </p>
-            </div>
-            <Countdown />
-          </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/about" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground hover:opacity-90">
               Register interest <ArrowRight className="h-4 w-4" />
@@ -96,13 +85,13 @@ function Index() {
             <img src={expo} alt="VX Tech Summit expo" loading="lazy" className="img-zoom aspect-[16/10] h-full w-full object-cover" />
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink via-ink/40 to-transparent p-8">
               <span className="eyebrow mb-3 w-fit rounded-full bg-primary px-3 py-1 text-primary-foreground">Flagship</span>
-              <h3 className="font-display-x text-3xl md:text-5xl">Building Trust in an AI Driven World</h3>
-              <p className="mt-2 text-foreground/75">VX Conference · 10 December 2026 · Manchester, UK</p>
+              <h3 className="font-display-x text-3xl md:text-5xl">VX Tech Summit</h3>
+              <p className="mt-2 text-foreground/75">Keynotes · Expo · Startup showcase. Dates to be announced.</p>
             </div>
           </article>
           <div className="grid gap-6 lg:col-span-2">
             {[
-              { img: pitch, t: "VX Innovation Conference", d: "Pitches, research and policy. Dates to be announced." },
+              { img: pitch, t: "VX Innovation Conference", d: "Pitches, research & policy. Dates to be announced." },
               { img: networking, t: "VX Business & Investor Forum", d: "Founders and investors. Dates to be announced." },
             ].map((e) => (
               <article key={e.t} className="group relative overflow-hidden rounded-sm border border-border">

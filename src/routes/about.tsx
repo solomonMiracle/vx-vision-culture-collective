@@ -34,7 +34,8 @@ function About() {
         </h1>
         <p className="mt-8 max-w-3xl text-lg text-muted-foreground">
           VX brings together innovators, entrepreneurs, researchers, technology leaders, investors, businesses and
-          policymakers from every part of the world into one global conversation.
+          policymakers from every part of the world, with a special commitment to bringing Africa's emerging
+          innovators into global conversations.
         </p>
         <img src={panel} alt="VX community discussion" className="mt-14 aspect-[16/9] w-full rounded-sm object-cover" />
       </section>
