@@ -8,6 +8,18 @@ const nav = [
   ...pillars.map((p) => ({ label: p.name, slug: p.slug })),
 ];
 
+/** Giant faded VX logo that dissolves into the section behind it. */
+export function VXWatermark({ className = "" }: { className?: string }) {
+  return (
+    <img
+      src={logo.url}
+      alt=""
+      aria-hidden
+      className={`pointer-events-none select-none max-w-none ${className}`}
+    />
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -118,9 +130,9 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <p aria-hidden className="mt-20 select-none font-display-x text-[45vw] leading-[0.75] text-ink-foreground/[0.06] md:text-[22rem]">
-          VX
-        </p>
+        <div aria-hidden className="relative mt-8 h-[22vw] max-h-[320px] min-h-[150px] overflow-hidden">
+          <VXWatermark className="vx-watermark-sink absolute bottom-0 left-1/2 h-[150%] w-auto -translate-x-1/2 translate-y-[14%]" />
+        </div>
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-ink-foreground/10 pt-6 text-sm text-ink-foreground/50 sm:flex-row">
           <span>© {new Date().getFullYear()} VX. All rights reserved.</span>
           <span>Tech summits & conferences</span>

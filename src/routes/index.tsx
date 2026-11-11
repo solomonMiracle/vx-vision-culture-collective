@@ -5,6 +5,7 @@ import expo from "@/assets/events/tech-expo.jpg";
 import networking from "@/assets/events/networking.jpg";
 import pitch from "@/assets/events/innovation-pitch.jpg";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
+import { VXWatermark } from "@/components/SiteChrome";
 import { pillars } from "@/lib/pillars";
 
 export const Route = createFileRoute("/")({
@@ -153,6 +154,17 @@ function Index() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Brand watermark */}
+      <section className="relative isolate overflow-hidden border-y border-border bg-ink py-24 md:py-32">
+        <VXWatermark className="vx-watermark absolute left-1/2 top-1/2 h-[125%] w-auto -translate-x-1/2 -translate-y-1/2" />
+        <div className="relative mx-auto max-w-7xl px-6 text-center">
+          <p className="eyebrow mb-6 text-primary">Vision · Experience · Expression</p>
+          <h2 className="font-display-x text-[2.4rem] sm:text-5xl md:text-7xl">
+            One stage for <span className="serif-accent text-accent">everything</span> next.
+          </h2>
         </div>
       </section>
 

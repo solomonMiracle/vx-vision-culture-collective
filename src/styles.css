@@ -161,6 +161,27 @@
   .group:hover & { transform: scale(1.05); }
 }
 
+/* Giant faded VX logo: dissolves into the page background. */
+@utility vx-watermark {
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(74% 66% at 50% 50%, #000 34%, transparent 82%);
+  mask-image: radial-gradient(74% 66% at 50% 50%, #000 34%, transparent 82%);
+}
+/* Same logo, sinking and fading out through the bottom edge. */
+@utility vx-watermark-sink {
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 44%, transparent 86%),
+    linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 44%, transparent 86%),
+    linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 @keyframes vx-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: vx-rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .animate-rise { animation: none; } }
