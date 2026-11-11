@@ -46,6 +46,9 @@ export function SiteHeader() {
           <Link to="/about" className="px-3 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-foreground" }}>
             About
           </Link>
+          <Link to="/team" className="px-3 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-foreground" }}>
+            Team
+          </Link>
         </nav>
         <div className="flex items-center gap-2">
           <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
@@ -70,6 +73,9 @@ export function SiteHeader() {
             ))}
             <Link to="/about" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-2xl font-medium tracking-tight">
               About <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+            </Link>
+            <Link to="/team" onClick={() => setOpen(false)} className="flex items-center justify-between border-t border-border py-4 text-2xl font-medium tracking-tight">
+              Team <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
             </Link>
             <Link to="/about" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary py-3.5 text-center font-medium text-primary-foreground">
               Get involved
@@ -106,6 +112,7 @@ export function SiteFooter() {
             <p className="eyebrow mb-5 text-ink-foreground/45">Organisation</p>
             <ul className="space-y-3">
               <li><Link to="/about" className="text-ink-foreground/80 hover:text-ink-foreground">About VX</Link></li>
+              <li><Link to="/team" className="text-ink-foreground/80 hover:text-ink-foreground">Our team</Link></li>
               <li><Link to="/about" className="text-ink-foreground/80 hover:text-ink-foreground">Partner with us</Link></li>
               <li><Link to="/about" className="text-ink-foreground/80 hover:text-ink-foreground">Speak at VX</Link></li>
             </ul>

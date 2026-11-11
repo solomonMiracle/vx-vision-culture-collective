@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as PillarsSlugRouteImport } from './routes/pillars.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PillarsSlugRoute = PillarsSlugRouteImport.update({
   id: '/pillars/$slug',
   path: '/pillars/$slug',
@@ -32,30 +38,34 @@ const PillarsSlugRoute = PillarsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/team': typeof TeamRoute
   '/pillars/$slug': typeof PillarsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/team': typeof TeamRoute
   '/pillars/$slug': typeof PillarsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/team': typeof TeamRoute
   '/pillars/$slug': typeof PillarsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/pillars/$slug'
+  fullPaths: '/' | '/about' | '/team' | '/pillars/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/pillars/$slug'
-  id: '__root__' | '/' | '/about' | '/pillars/$slug'
+  to: '/' | '/about' | '/team' | '/pillars/$slug'
+  id: '__root__' | '/' | '/about' | '/team' | '/pillars/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  TeamRoute: typeof TeamRoute
   PillarsSlugRoute: typeof PillarsSlugRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pillars/$slug': {
       id: '/pillars/$slug'
       path: '/pillars/$slug'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  TeamRoute: TeamRoute,
   PillarsSlugRoute: PillarsSlugRoute,
 }
 export const routeTree = rootRouteImport

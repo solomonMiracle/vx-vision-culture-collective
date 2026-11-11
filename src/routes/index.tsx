@@ -4,6 +4,7 @@ import hero from "@/assets/events/hero-summit.jpg";
 import expo from "@/assets/events/tech-expo.jpg";
 import networking from "@/assets/events/networking.jpg";
 import pitch from "@/assets/events/innovation-pitch.jpg";
+import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import { pillars } from "@/lib/pillars";
 
 export const Route = createFileRoute("/")({
@@ -32,14 +33,14 @@ function Index() {
     <>
       {/* Hero */}
       <section className="relative isolate -mt-px overflow-hidden">
-        <img src={hero} alt="Keynote at a VX tech summit" width={1920} height={1088} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <video src={heroVideo.url} poster={hero} autoPlay muted loop playsInline aria-label="Keynote at a VX tech summit" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-end px-6 pb-16 pt-28">
           <p className="eyebrow mb-6 inline-flex items-center gap-3 text-accent">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Tech summits & conferences
           </p>
-          <h1 className="font-display-x max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
+          <h1 className="animate-rise font-display-x max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[6.2rem]">
             The stage where <span className="serif-accent text-accent">tech</span> meets the world.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
@@ -157,7 +158,7 @@ function Index() {
 
       {/* CTA */}
       <section className="relative isolate overflow-hidden border-t border-border">
-        <img src={hero} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25" />
+        <video src={heroVideo.url} poster={hero} autoPlay muted loop playsInline aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background to-background/40" />
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="font-display-x max-w-3xl text-4xl md:text-7xl">Speak. Exhibit. <span className="serif-accent text-accent">Partner.</span></h2>
