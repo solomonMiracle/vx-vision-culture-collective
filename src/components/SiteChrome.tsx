@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, LayoutGrid, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
 
@@ -20,17 +20,10 @@ export function SiteHeader() {
 
   return (
     <header className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}>
-      <div className="border-b border-border">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center md:justify-between px-6 text-xs text-muted-foreground">
-          <span className="flex items-center gap-3">
-            {["Vision", "Experience", "Expression"].map((w, i) => (
-              <span key={w} className="flex items-center gap-3">
-                {i > 0 && <span className="h-1.5 w-1.5 rotate-45 bg-primary" />}
-                <span className="vx-motto-word">{w}</span>
-              </span>
-            ))}
-          </span>
-          <span className="hidden md:inline font-nav text-[0.7rem] uppercase tracking-[0.2em]">Tech summits <span className="text-primary">/</span> Conferences <span className="text-primary">/</span> Expos</span>
+      <div className="hidden border-b border-border md:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-muted-foreground">
+          <span>Vision · Experience · Expression</span>
+          <span>Tech summits · Conferences · Expos</span>
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
@@ -43,22 +36,22 @@ export function SiteHeader() {
               key={n.slug}
               to="/pillars/$slug"
               params={{ slug: n.slug }}
-              className="relative px-3 py-2 font-nav text-[0.82rem] uppercase tracking-[0.12em] text-foreground/70 transition-colors hover:text-foreground"
-              activeProps={{ className: "!text-foreground after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[3px] after:rounded-full after:bg-gradient-vx" }}
+              className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors hover:text-foreground"
+              activeProps={{ className: "!text-foreground after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:bg-primary" }}
             >
               {n.label}
             </Link>
           ))}
           <span className="mx-2 h-5 w-px bg-border" />
-          <Link to="/about" className="px-3 py-2 font-nav text-[0.82rem] uppercase tracking-[0.12em] text-foreground/70 hover:text-foreground" activeProps={{ className: "!text-foreground" }}>
+          <Link to="/about" className="px-3 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-foreground" }}>
             About
           </Link>
-          <Link to="/team" className="px-3 py-2 font-nav text-[0.82rem] uppercase tracking-[0.12em] text-foreground/70 hover:text-foreground" activeProps={{ className: "!text-foreground" }}>
+          <Link to="/team" className="px-3 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-foreground" }}>
             Team
           </Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 font-nav text-[0.78rem] uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
+          <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
             Get involved <ArrowUpRight className="h-4 w-4" />
           </Link>
           <button
@@ -66,7 +59,7 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-5 w-5" /> : <LayoutGrid className="h-5 w-5" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
@@ -74,14 +67,14 @@ export function SiteHeader() {
         <div className="border-t border-border bg-background lg:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col px-6 py-4">
             {nav.map((n) => (
-              <Link key={n.slug} to="/pillars/$slug" params={{ slug: n.slug }} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-border py-4 font-nav text-2xl">
+              <Link key={n.slug} to="/pillars/$slug" params={{ slug: n.slug }} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-border py-4 text-2xl font-medium tracking-tight">
                 {n.label} <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
               </Link>
             ))}
-            <Link to="/about" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 font-nav text-2xl">
+            <Link to="/about" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-2xl font-medium tracking-tight">
               About <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
             </Link>
-            <Link to="/team" onClick={() => setOpen(false)} className="flex items-center justify-between border-t border-border py-4 font-nav text-2xl">
+            <Link to="/team" onClick={() => setOpen(false)} className="flex items-center justify-between border-t border-border py-4 text-2xl font-medium tracking-tight">
               Team <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
             </Link>
             <Link to="/about" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary py-3.5 text-center font-medium text-primary-foreground">

@@ -4,9 +4,9 @@ import panel from "@/assets/events/networking.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About VX, Our Vision & Mission" },
+      { title: "About VX — Our Vision & Mission" },
       { name: "description", content: "VX brings together innovators, entrepreneurs, investors and creators from around the world to turn ideas into impact." },
-      { property: "og:title", content: "About VX, Our Vision & Mission" },
+      { property: "og:title", content: "About VX — Our Vision & Mission" },
       { property: "og:description", content: "VX brings together innovators, entrepreneurs, investors and creators from around the world." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,7 +34,7 @@ function About() {
         </h1>
         <p className="mt-8 max-w-3xl text-lg text-muted-foreground">
           VX brings together innovators, entrepreneurs, researchers, technology leaders, investors, businesses and
-          policymakers from every part of the world, with a special commitment to bringing Africa's emerging
+          policymakers from every part of the world — with a special commitment to bringing Africa's emerging
           innovators into global conversations.
         </p>
         <img src={panel} alt="VX community discussion" className="mt-14 aspect-[16/9] w-full rounded-sm object-cover" />
@@ -55,7 +55,7 @@ function About() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <h2 className="font-display-x text-4xl">The impact</h2>
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-          A place where ideas move beyond conversation into practical solutions, where people showcase emerging
+          A place where ideas move beyond conversation into practical solutions — where people showcase emerging
           technology, exchange knowledge, build partnerships, discover opportunities and launch products that shape
           the future of every industry.
         </p>
