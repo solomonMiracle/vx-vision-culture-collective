@@ -184,6 +184,17 @@
   .group:hover & { transform: scale(1.05); }
 }
 
+/* Portrait photo in a team card: settles into the card at the bottom edge. */
+@utility portrait-frame {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(180deg, transparent 62%, var(--card) 100%);
+  }
+}
+
 /* Giant faded VX logo: dissolves into the page background. */
 @utility vx-watermark {
   opacity: 0.16;
