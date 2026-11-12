@@ -3,6 +3,7 @@ import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
 import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
+import socialLeadPhoto from "@/assets/social_media_lead.png.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -30,6 +31,7 @@ type Member = {
   photo?: string;
   bio?: string[];
   stats?: Stat[];
+  roles?: { label: string; detail: string }[];
   links?: { label: string; url: string }[];
 };
 
@@ -38,22 +40,31 @@ const groups: { title: string; members: Member[] }[] = [
     {
       name: "Miracle Agholor",
       role: "Chair",
-      note: "Founder & CEO, VizionMinds Technology Group",
+      note: "Founder & CEO, VizionMinds Technology Group · Contributing expert, IEEE P3718",
       photo: miraclePhoto.url,
       bio: [
-        "Miracle Agholor is a UK based deep tech entrepreneur, AI engineer, technology researcher and author specialising in artificial intelligence, agentic systems, blockchain architecture and digital innovation.",
-        "He is the Founder and CEO of VizionMinds Ltd, a UK based technology company, and Co-Founder of Vision Labs Ltd in Nigeria, where he leads initiatives focused on developing intelligent technology solutions for Africa and international markets.",
-        "He holds a First Class BSc in Applied Computing from the University of East London and is a Professional Member of the British Computer Society. His work spans AI engineering, intelligent agent systems, fintech, digital transformation and responsible technology innovation.",
-        "He is an IEEE published researcher, author of books on artificial intelligence and responsible innovation, and has contributed to international research and innovation initiatives, including the Horizon Europe PEST-SHIELD consortium as an AI and Data Work Package Lead. He was recognised with the Africa Under 40 CEOs Award in 2025.",
-        "He sits on the Technical Committee of the ASSET International Academic Conference and has keynoted international conferences and forums including the European Microwave International Conference and Innovate UK.",
+        "Miracle Agholor is a UK based deep tech entrepreneur, AI systems researcher and author with over nine years of experience across artificial intelligence, telecommunications, IoT and regulated digital services. He is the Founder and Chief Executive Officer of VizionMinds Ltd, a UK incorporated company building agentic AI systems and AI enabled decision infrastructure, and Co-Founder of Vision Labs Ltd in Nigeria.",
+        "He sits as a contributing expert on IEEE P3718, the IEEE standard for hardware security covering attack landscape and protection requirements. His contribution centres on AI assisted security assessment, deployment specific profiles for IoT, edge and Open RAN hardware, assurance for AI enabled hardware, and governance that turns ratings into practical requirements for regulators, procurers and growing businesses.",
+        "He leads the AI and Data workstream on the PEST-SHIELD Horizon Europe Research and Innovation Action proposal, a €6 million programme across 11 partners, and advises awarded projects including the Innovate UK hybrid RF and FSO low noise amplifier for Wi-Fi 7 with TISG Ltd, the British Council AgroSolar ASTIC programme with the University of Uyo, and the Horizon Europe EIC Pathfinder EcoSentinel project with Manchester Metropolitan University. He is also a Technical Project Specialist at TISG Ltd.",
+        "His research spans agentic AI systems, Open RAN and 6G resilience, IoT energy autonomy and digital trust. He has published first author and sole author papers in IEEE venues and at the ASSET conference, has five further first author papers in preparation for the MDPI Telecom Special Issue, and is the author of two books on agentic intelligence and responsible innovation.",
+        "He holds a First Class BSc (Hons) in Applied Computing from the University of East London and is a Professional Member of the British Computer Society. He sits on the Planning and Technical Programme Committee of the IEEE affiliated ASSET conference, has keynoted the ASSET Technical Programme and spoken at the European Microwave International Conference and Innovate UK, and received the Africa Under 40 CEOs Award in 2025.",
       ],
       stats: [
+        { value: "9+", label: "Years across AI, telecoms, IoT and digital services" },
         { value: "1st Class", label: "BSc Applied Computing, University of East London" },
         { value: "MBCS", label: "Professional Member, British Computer Society" },
-        { value: "IEEE", label: "Published researcher and author" },
         { value: "2025", label: "Africa Under 40 CEOs Award" },
       ],
+      roles: [
+        { label: "IEEE P3718", detail: "Contributing expert, hardware security attack landscape and protection requirements" },
+        { label: "PEST-SHIELD", detail: "AI and Data Work Package Lead, Horizon Europe Research and Innovation Action proposal, €6 million, 11 partners" },
+        { label: "EcoSentinel", detail: "Technical Consultant, Horizon Europe EIC Pathfinder, environmental RF sensing" },
+        { label: "AgroSolar ASTIC", detail: "Technical Research Consultant, British Council programme with the University of Uyo" },
+        { label: "Wi-Fi 7 low noise amplifier", detail: "Technical Consultant, Innovate UK project with TISG Ltd" },
+        { label: "ASSET Conference", detail: "Planning and Technical Programme Committee, Keynote Speaker 2026, Invited Speaker 2025" },
+      ],
       links: [
+        { label: "IEEE P3718 standard overview", url: "https://standards.ieee.org/ieee/3718/12093/" },
         { label: "ASSET Conference professional profile", url: "https://assetgrp.mmu.ac.uk/profiles/" },
         { label: "BusinessDay interview and feature", url: "https://businessday.ng/bd-weekender/article/designing-ai-for-people-miracle-agholor-on-responsibility-and-innovation-across-continents/" },
         { label: "The Sun Nigeria published article", url: "https://thesun.ng/can-disruptive-technologies-reinvent-africas-agricultural-economy/" },
@@ -107,7 +118,11 @@ const groups: { title: string; members: Member[] }[] = [
         { value: "Co-Lead", label: "Chartered Management Institute, North West" },
       ],
     },
-    { name: "Member Name", role: "Social Media Lead" },
+    {
+      role: "Social Media Lead",
+      note: "Lead Data Scientist and AI Specialist, VizionMinds Technology Group",
+      photo: socialLeadPhoto.url,
+    },
     { name: "Member Name", role: "Content & Media" },
   ] },
   { title: "Tech Team", members: [
@@ -149,7 +164,7 @@ function ProfileDialog({ member, onClose }: { member: Member; onClose: () => voi
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`${member.name} profile`}
+        aria-label={`${member.name ?? member.role} profile`}
         className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-y-auto border border-border bg-card sm:max-h-[85vh]"
       >
         <div className="flex items-start justify-between gap-6 border-b border-border px-6 py-5">
@@ -177,6 +192,19 @@ function ProfileDialog({ member, onClose }: { member: Member; onClose: () => voi
             {member.bio?.map((p) => (
               <p key={p} className="mb-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
             ))}
+            {member.roles && (
+              <div className="mt-6 border-t border-border pt-4">
+                <p className="eyebrow text-muted-foreground">Roles and programmes</p>
+                <dl className="mt-3 space-y-3">
+                  {member.roles.map((r) => (
+                    <div key={r.label}>
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-accent">{r.label}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
             {member.links && (
               <div className="mt-6 border-t border-border pt-4">
                 <p className="eyebrow text-muted-foreground">More about {member.name}</p>
