@@ -16,10 +16,10 @@ import { EVENTBRITE_URL } from "@/lib/links";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VX | Global Summits & Conferences" },
-      { name: "description", content: "VX organises global summits and conferences across tech, business, innovation, art & culture and fashion. Next summit: Manchester, 10 December 2026." },
-      { property: "og:title", content: "VX | Global Summits & Conferences" },
-      { property: "og:description", content: "A global tech conference platform reaching every part of the world, from Africa to the UK and beyond." },
+      { title: "VX | Tech & Business Summits and Conferences" },
+      { name: "description", content: "VX organises global tech and business summits and conferences across innovation, art & culture and fashion. Next summit: Manchester, 10 December 2026." },
+      { property: "og:title", content: "VX | Tech & Business Summits and Conferences" },
+      { property: "og:description", content: "A global tech and business conference platform reaching every part of the world, from Africa to the UK and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
 });
 
 const formats = [
-  { icon: Mic, t: "Tech Summits", d: "Flagship keynotes from the leaders shaping AI, fintech and emerging tech." },
+  { icon: Mic, t: "Tech & Business Summits", d: "Flagship keynotes from the leaders shaping AI, fintech and emerging tech." },
   { icon: Presentation, t: "Conferences", d: "Programmes, panels and workshops across our five pillars." },
   { icon: Users, t: "Expos & Pitches", d: "Startups demo products and pitch to investors on stage." },
   { icon: Radio, t: "Social & Media", d: "Live coverage, interviews and stories across our social channels." },
@@ -45,10 +45,10 @@ function Index() {
         <div className="mx-auto flex min-h-[min(760px,78svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:pb-16 sm:pt-28">
           <img src={logo.url} alt="VX" className="animate-rise mb-6 h-14 w-auto sm:h-24 lg:h-28" />
           <h1 className="animate-rise font-display-hero max-w-5xl text-[2.5rem] sm:text-6xl lg:text-[5.5rem]">
-            Summits & <span className="text-accent">Conferences.</span>
+            Tech & Business <span className="text-accent">Summit.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-            Where technology meets business, innovation, art and fashion. A global platform bringing innovators,
+            Where technology and business meet innovation, art and fashion. A global platform bringing innovators,
             founders, investors and creators together, from Africa to the United Kingdom and beyond.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -76,7 +76,7 @@ function Index() {
         <SectionHeading number="01" label="Upcoming events" title={<>Our next <span className="text-accent">gathering.</span></>} description="Dates and venues are announced first on our social channels." />
         <div className="grid gap-5 md:grid-cols-6">
           <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="group relative overflow-hidden rounded-sm border border-border md:col-span-6">
-            <img src={expo} alt="VX Tech Summit expo" loading="lazy" className="img-zoom aspect-[4/5] w-full object-cover sm:aspect-[16/8]" />
+            <img src={expo} alt="VX Tech and Business Summit expo" loading="lazy" className="img-zoom aspect-[4/5] w-full object-cover sm:aspect-[16/8]" />
             <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/95 via-ink/40 to-transparent p-6 md:p-10">
               <span className="flex items-start justify-between">
                 <span className="event-status"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Flagship summit · Live</span>
@@ -84,7 +84,7 @@ function Index() {
               </span>
               <div className="max-w-2xl">
                 <p className="font-mono text-xs text-accent">01 · Manchester, UK · 10 December 2026</p>
-                <h3 className="mt-3 font-display-x text-3xl md:text-5xl">VX Tech Summit</h3>
+                <h3 className="mt-3 font-display-x text-3xl md:text-5xl">VX Tech & Business Summit</h3>
                 <p className="mt-3 text-lg font-medium">Building Trust in an AI Driven World</p>
                 <p className="mt-2 hidden text-sm leading-relaxed text-foreground/75 sm:block">Exploring AI governance, responsible innovation, ethics and regulatory frameworks for the safe, transparent and accountable development of artificial intelligence across sectors.</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
@@ -168,7 +168,7 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background to-background/40" />
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="font-display-hero max-w-3xl text-4xl md:text-7xl">Speak. Exhibit. <span className="text-accent">Partner.</span></h2>
-          <p className="mt-6 max-w-xl text-lg text-foreground/75">Be part of the next VX tech summit.</p>
+          <p className="mt-6 max-w-xl text-lg text-foreground/75">Be part of the next VX Tech & Business Summit.</p>
           <Button asChild size="lg" className="mt-10 h-12 rounded-sm"><Link to="/about">Get involved <ArrowRight /></Link></Button>
         </div>
       </section>

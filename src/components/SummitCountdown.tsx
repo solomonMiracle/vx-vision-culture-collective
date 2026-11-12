@@ -33,7 +33,7 @@ export function SummitCountdown({ className = "hidden md:inline-flex" }: { class
       to="/"
       hash="summit"
       className={`group items-center gap-2.5 rounded-full border border-border px-3.5 py-1.5 text-xs transition-colors hover:border-primary/60 ${className}`}
-      aria-label="Countdown to the VX Tech Summit in Manchester on 10 December 2026"
+      aria-label="Countdown to the VX Tech and Business Summit in Manchester on 10 December 2026"
     >
       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
       <span className="font-medium text-foreground/80">Manchester</span>
