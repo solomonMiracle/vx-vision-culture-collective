@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SectionHeading } from "@/components/SectionHeading";
 import panel from "@/assets/events/networking.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -44,19 +45,19 @@ function About() {
       </section>
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <h2 className="font-display-x text-4xl">What we stand for</h2>
-          <ol className="mt-10 grid gap-px bg-ink-foreground/15 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading number="01" label="Our principles" title={<>What we <span className="text-accent">stand for.</span></>} />
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
-              <li key={v} className="bg-ink p-6">
-                <span className="font-display-x text-3xl text-primary">0{i + 1}</span>
-                <p className="mt-3 font-semibold">{v}</p>
+              <li key={v} className="editorial-card min-h-40 p-7">
+                <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                <p className="mt-8 text-lg font-semibold">{v}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 py-20">
-        <h2 className="font-display-x text-4xl">The impact</h2>
+        <SectionHeading number="02" label="Our impact" title={<>Ideas into <span className="text-accent">opportunity.</span></>} />
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
           Our events provide a place to showcase emerging technology, exchange knowledge, build partnerships and
           explore opportunities. We connect people and organisations working on practical solutions across our five pillars.

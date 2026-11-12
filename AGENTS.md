@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Presentation rules
+
+- Use the shared SectionHeading and editorial-card styles for content sections and repeated cards so the numbered, outlined presentation stays consistent across VX pages.

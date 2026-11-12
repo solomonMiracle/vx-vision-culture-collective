@@ -1,4 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ArrowUpRight } from "lucide-react";
 import { getPillar, pillars } from "@/lib/pillars";
 
 export const Route = createFileRoute("/pillars/$slug")({
@@ -42,20 +44,20 @@ function PillarPage() {
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 py-16">
-        <h2 className="font-display-x text-3xl">Focus areas</h2>
-        <ul className="mt-6 flex flex-wrap gap-3">
-          {pillar.topics.map((t) => (
-            <li key={t} className="rounded-full border border-border px-5 py-2.5 font-medium">{t}</li>
+        <SectionHeading number="01" label="Programme" title="Focus areas" />
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {pillar.topics.map((t, i) => (
+            <li key={t} className="editorial-card flex items-center gap-5 p-6 font-medium"><span className="font-mono text-xs text-accent">0{i + 1}</span>{t}</li>
           ))}
         </ul>
         <p className="mt-12 text-muted-foreground">Sessions, speakers and dates for this track will be announced for our upcoming tech summits.</p>
       </section>
       <section className="border-t border-border">
-        <div className="mx-auto grid max-w-7xl gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl gap-4 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((p) => (
-            <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className="bg-background p-6 hover:text-primary">
+            <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className="editorial-card p-5">
               <img src={p.image} alt="" loading="lazy" className="mb-4 aspect-[16/10] w-full rounded-sm object-cover" />
-              <p className="font-display-x text-2xl">{p.name} →</p>
+              <p className="flex items-center justify-between text-xl font-semibold">{p.name}<ArrowUpRight className="h-4 w-4 text-accent" /></p>
             </Link>
           ))}
         </div>

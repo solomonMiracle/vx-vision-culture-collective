@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/team")({
@@ -49,14 +50,14 @@ function Team() {
         <h1 className="animate-rise font-display-x max-w-4xl text-5xl md:text-7xl">Meet the <span className="serif-accent text-accent">team.</span></h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">From leadership to publicity and tech, these are the people who make every VX summit happen.</p>
       </section>
-      {groups.map((g) => (
+      {groups.map((g, groupIndex) => (
         <section key={g.title} className="mx-auto max-w-7xl px-6 py-12">
-          <h2 className="mb-8 border-b border-border pb-4 text-2xl font-semibold tracking-tight">{g.title}</h2>
+          <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {g.members.map((m, i) => (
-              <article key={m.role} style={{ animationDelay: `${i * 80}ms` }} className="animate-rise group rounded-sm border border-border bg-card/50 p-6 transition-colors hover:border-primary/60">
-                <div className="flex aspect-square w-full items-center justify-center rounded-sm bg-gradient-vx text-5xl font-semibold text-primary-foreground/90 transition-transform group-hover:scale-[1.02]">
-                  {initials(m.role)}
+              <article key={m.role} className="editorial-card p-6">
+                <div className="flex h-28 w-full items-center justify-between border-b border-border pb-6 text-4xl font-medium text-accent">
+                  {initials(m.role)}<span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
                 </div>
                 <p className="mt-5 text-lg font-semibold">{m.role}</p>
                 {m.name !== "Member Name" && <p className="text-sm text-accent">{m.name}</p>}
