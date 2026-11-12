@@ -1,5 +1,7 @@
+import darlynPhoto from "@/assets/darlyn_okojie.jpg.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
+import miraclePhoto from "@/assets/miracle_agholor.jpg.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
@@ -28,11 +30,35 @@ type Member = {
   photo?: string;
   bio?: string[];
   stats?: Stat[];
+  links?: { label: string; url: string }[];
 };
 
 const groups: { title: string; members: Member[] }[] = [
   { title: "Leadership", members: [
-    { name: "Member Name", role: "Chair" },
+    {
+      name: "Miracle Agholor",
+      role: "Chair",
+      note: "Founder & CEO, VizionMinds Technology Group",
+      photo: miraclePhoto.url,
+      bio: [
+        "Miracle Agholor is a UK based deep tech entrepreneur, AI engineer, technology researcher and author specialising in artificial intelligence, agentic systems, blockchain architecture and digital innovation.",
+        "He is the Founder and CEO of VizionMinds Ltd, a UK based technology company, and Co-Founder of Vision Labs Ltd in Nigeria, where he leads initiatives focused on developing intelligent technology solutions for Africa and international markets.",
+        "He holds a First Class BSc in Applied Computing from the University of East London and is a Professional Member of the British Computer Society. His work spans AI engineering, intelligent agent systems, fintech, digital transformation and responsible technology innovation.",
+        "He is an IEEE published researcher, author of books on artificial intelligence and responsible innovation, and has contributed to international research and innovation initiatives, including the Horizon Europe PEST-SHIELD consortium as an AI and Data Work Package Lead. He was recognised with the Africa Under 40 CEOs Award in 2025.",
+        "He sits on the Technical Committee of the ASSET International Academic Conference and has keynoted international conferences and forums including the European Microwave International Conference and Innovate UK.",
+      ],
+      stats: [
+        { value: "1st Class", label: "BSc Applied Computing, University of East London" },
+        { value: "MBCS", label: "Professional Member, British Computer Society" },
+        { value: "IEEE", label: "Published researcher and author" },
+        { value: "2025", label: "Africa Under 40 CEOs Award" },
+      ],
+      links: [
+        { label: "ASSET Conference professional profile", url: "https://assetgrp.mmu.ac.uk/profiles/" },
+        { label: "BusinessDay interview and feature", url: "https://businessday.ng/bd-weekender/article/designing-ai-for-people-miracle-agholor-on-responsibility-and-innovation-across-continents/" },
+        { label: "The Sun Nigeria published article", url: "https://thesun.ng/can-disruptive-technologies-reinvent-africas-agricultural-economy/" },
+      ],
+    },
     {
       name: "Michael Ejim",
       role: "Vice Chair",
@@ -64,7 +90,23 @@ const groups: { title: string; members: Member[] }[] = [
     },
   ] },
   { title: "Publicity Team", members: [
-    { name: "Member Name", role: "Head of Publicity" },
+    {
+      name: "Darlyn Okojie",
+      role: "Head of Publicity",
+      note: "Founder, Humaine Solutions. Change Analyst, Primark.",
+      photo: darlynPhoto.url,
+      bio: [
+        "Darlyn Okojie is a UK based entrepreneur, change management professional and AI innovation leader. She is the Founder of Humaine Solutions, a company focused on integrating artificial intelligence, human centred change management and digital transformation across the UK and Africa.",
+        "She previously co-founded Memo Africa, a technology enabled employee welfare and engagement platform, and founded Rugs & Floors Africa. Her professional interests span AI adoption, organisational transformation, business strategy, digital innovation and enterprise development.",
+        "She is a Change Analyst at Primark and serves as a Co-Lead within the Chartered Management Institute North West community.",
+      ],
+      stats: [
+        { value: "Founder", label: "Humaine Solutions" },
+        { value: "Co-founder", label: "Memo Africa" },
+        { value: "Change Analyst", label: "Primark" },
+        { value: "Co-Lead", label: "Chartered Management Institute, North West" },
+      ],
+    },
     { name: "Member Name", role: "Social Media Lead" },
     { name: "Member Name", role: "Content & Media" },
   ] },
@@ -135,6 +177,25 @@ function ProfileDialog({ member, onClose }: { member: Member; onClose: () => voi
             {member.bio?.map((p) => (
               <p key={p} className="mb-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
             ))}
+            {member.links && (
+              <div className="mt-6 border-t border-border pt-4">
+                <p className="eyebrow text-muted-foreground">More about {member.name}</p>
+                <ul className="mt-3 space-y-2">
+                  {member.links.map((l) => (
+                    <li key={l.url}>
+                      <a
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-accent underline-offset-4 hover:underline"
+                      >
+                        {l.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {member.stats && (
               <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-4">
                 {member.stats.map((s) => (
