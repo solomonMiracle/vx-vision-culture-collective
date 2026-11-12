@@ -119,6 +119,7 @@ const groups: { title: string; members: Member[] }[] = [
       ],
     },
     {
+      name: "Chidiogo Maureen Maduka",
       role: "Social Media Lead",
       note: "Lead Data Scientist and AI Specialist, VizionMinds Technology Group",
       photo: socialLeadPhoto.url,
