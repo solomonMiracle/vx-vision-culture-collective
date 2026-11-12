@@ -41,11 +41,8 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[min(760px,78svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:pb-16 sm:pt-28">
-          <p className="eyebrow mb-6 inline-flex items-center gap-3 text-accent">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Global summits & conferences
-          </p>
+          <img src={logo.url} alt="VX" className="animate-rise mb-6 h-14 w-auto sm:h-24 lg:h-28" />
           <h1 className="animate-rise font-display-x max-w-5xl text-[2.5rem] sm:text-6xl lg:text-[5.5rem]">
-            <img src={logo.url} alt="VX" className="mb-4 h-12 w-auto sm:h-20 lg:h-24" />
             Summits & <span className="text-accent">Conferences.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
