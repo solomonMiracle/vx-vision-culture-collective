@@ -60,13 +60,13 @@ function Index() {
       </section>
 
       {/* Formats */}
-      <section className="border-y border-border bg-ink">
-        <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
+        <div className="grid border border-border sm:grid-cols-2 lg:grid-cols-4">
           {formats.map(({ icon: Icon, t, d }, i) => (
-            <div key={t} className="border-border p-7 max-lg:border-b sm:odd:border-r lg:border-r lg:last:border-r-0">
-              <div className="flex items-center justify-between"><span className="font-mono text-xs text-muted-foreground">0{i + 1}</span><Icon className="h-5 w-5 text-accent" /></div>
-              <h2 className="mt-7 text-lg font-semibold">{t}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+            <div key={t} className="group flex min-h-64 flex-col border-border p-7 transition-colors hover:bg-card max-lg:border-b sm:odd:border-r lg:border-r lg:last:border-r-0 md:p-9">
+              <div className="flex items-start justify-between"><span className="font-mono text-xs text-accent">0{i + 1}</span><Icon className="h-5 w-5 text-foreground/70 transition-colors group-hover:text-accent" strokeWidth={1.5} /></div>
+              <h2 className="mt-auto pt-12 font-display-x text-2xl">{t}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>

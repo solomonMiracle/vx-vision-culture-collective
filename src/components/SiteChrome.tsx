@@ -96,44 +96,77 @@ export function SiteHeader() {
   );
 }
 
+const footerCols = [
+  { n: "01", label: "Pillars", links: pillars.map((p) => ({ label: p.name, slug: p.slug })) },
+  { n: "02", label: "Organisation", links: [{ label: "About VX", to: "/about" }, { label: "Our team", to: "/team" }] },
+  { n: "03", label: "Get involved", links: [{ label: "Partner with us", to: "/about" }, { label: "Speak at VX", to: "/about" }, { label: "Register interest", to: "/about" }] },
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="overflow-hidden bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-7xl px-6 pb-10 pt-20">
-        <div className="grid gap-12 md:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-[1fr_22rem] md:items-end md:py-24">
+        <h2 className="font-display-x text-5xl md:text-7xl">
+          Where ideas <span className="text-accent">meet the world.</span>
+        </h2>
+        <div className="md:border-l md:border-ink-foreground/15 md:pl-8">
+          <Link to="/about" className="inline-flex items-center gap-2 font-medium hover:text-accent">
+            Start a conversation <ArrowUpRight className="h-4 w-4" />
+          </Link>
+          <p className="mt-4 text-sm leading-relaxed text-ink-foreground/60">
+            Speaking, exhibiting, sponsorship and media partnerships for our summits and conferences.
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-ink-foreground/10">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <img src={logo.url} alt="VX" className="h-14 w-auto" />
-            <p className="eyebrow mt-6 text-primary">Vision · Experience · Expectation · Expression</p>
-            <p className="mt-4 max-w-sm text-ink-foreground/65">
+            <p className="mt-6 font-mono text-[0.7rem] uppercase text-primary">Vision · Experience · Expectation · Expression</p>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/85">
               VX organises summits and conferences that bring innovators, founders, investors and creators together on a global stage.
             </p>
           </div>
-          <div className="md:col-span-3">
-            <p className="eyebrow mb-5 text-ink-foreground/45">Pillars</p>
-            <ul className="space-y-3">
-              {pillars.map((p) => (
-                <li key={p.slug}>
-                  <Link to="/pillars/$slug" params={{ slug: p.slug }} className="text-ink-foreground/80 transition-colors hover:text-ink-foreground">{p.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="md:col-span-4">
-            <p className="eyebrow mb-5 text-ink-foreground/45">Organisation</p>
-            <ul className="space-y-3">
-              <li><Link to="/about" className="text-ink-foreground/80 hover:text-ink-foreground">About VX</Link></li>
-              <li><Link to="/team" className="text-ink-foreground/80 hover:text-ink-foreground">Our team</Link></li>
-              <li><Link to="/about" className="text-ink-foreground/80 hover:text-ink-foreground">Partner with us</Link></li>
-              <li><Link to="/about" className="text-ink-foreground/80 hover:text-ink-foreground">Speak at VX</Link></li>
-            </ul>
-          </div>
+          {footerCols.map((c, i) => (
+            <div key={c.n} className={`md:col-span-2 ${i === 0 ? "md:col-start-7" : ""}`}>
+              <p className="mb-6 font-mono text-[0.7rem] uppercase text-accent">{c.n} · {c.label}</p>
+              <ul className="space-y-3 text-sm">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    {"slug" in l ? (
+                      <Link to="/pillars/$slug" params={{ slug: l.slug }} className="text-ink-foreground/80 transition-colors hover:text-ink-foreground">{l.label}</Link>
+                    ) : (
+                      <Link to={l.to} className="text-ink-foreground/80 transition-colors hover:text-ink-foreground">{l.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div aria-hidden className="relative mt-8 h-[22vw] max-h-[320px] min-h-[150px] overflow-hidden">
+        <div aria-hidden className="relative mx-auto h-[18vw] max-h-[260px] min-h-[120px] max-w-7xl overflow-hidden">
           <VXWatermark className="vx-watermark-sink absolute bottom-0 left-1/2 h-[150%] w-auto -translate-x-1/2 translate-y-[14%]" />
         </div>
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-ink-foreground/10 pt-6 text-sm text-ink-foreground/50 sm:flex-row">
-          <span>© {new Date().getFullYear()} VX. All rights reserved.</span>
-          <span>Global summits & conferences</span>
+      </div>
+
+      <div className="border-t border-ink-foreground/10">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3">
+          <div>
+            <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">Next summit</p>
+            <p className="mt-3">VX Tech Summit · Manchester, UK</p>
+            <p className="mt-1 text-ink-foreground/55">10 December 2026, live</p>
+          </div>
+          <div>
+            <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">Global outreach</p>
+            <p className="mt-3">Africa, the United Kingdom and beyond</p>
+            <p className="mt-1 text-ink-foreground/55">Summits, conferences and live media</p>
+          </div>
+          <div className="md:text-right">
+            <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">© {new Date().getFullYear()}</p>
+            <p className="mt-3">VX Summits &amp; Conferences</p>
+            <p className="mt-1 text-ink-foreground/55">All rights reserved.</p>
+          </div>
         </div>
       </div>
     </footer>
