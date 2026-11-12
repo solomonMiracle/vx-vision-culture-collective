@@ -1,4 +1,5 @@
 import darlynPhoto from "@/assets/darlyn_okojie.jpg.asset.json";
+import josephPhoto from "@/assets/joseph_sanusi.png.asset.json";
 import mfonobongPhoto from "@/assets/mfonobong_uko.png.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
@@ -163,7 +164,31 @@ const groups: { title: string; members: Member[] }[] = [
     { name: "Member Name", role: "Production & AV" },
   ] },
   { title: "Events & Partnerships", members: [
-    { name: "Member Name", role: "Events Coordinator" },
+    {
+      name: "Joseph Sanusi",
+      role: "Head of Events",
+      note: "Project Director and Head of Innovation, Josh Metro Ltd",
+      photo: josephPhoto.url,
+      bio: [
+        "Joseph Sanusi is the Project Director and Head of Innovation at Josh Metro Ltd, a UK construction company delivering innovative, sustainable and future focused construction solutions across the residential, commercial, industrial and public sectors. With over 15 years in the construction industry and more than a decade leading multidisciplinary projects throughout the United Kingdom, he has built a reputation for combining practical construction expertise with strategic leadership.",
+        "Throughout his career, Joseph has led the delivery of complex construction projects from concept through to completion, with expertise spanning project delivery, construction management, stakeholder engagement, procurement, quality assurance, commercial management, regulatory compliance and sustainable construction practices.",
+        "He leads Josh Metro Ltd's innovation programme, focused on next generation construction technologies that challenge conventional building methods. His work explores decarbonising concrete and advancing modular construction systems that reduce embodied carbon, improve energy efficiency, accelerate housing delivery, enhance build quality and increase the affordability of sustainable homes.",
+        "Through Josh Metro Ltd's collaboration with Manchester Metropolitan University and other strategic industry partners, he helps bridge the gap between academic research and commercial implementation, turning emerging ideas into scalable construction solutions with meaningful environmental, economic and social impact.",
+        "At the 5th International Adaptive and Sustainable Science, Engineering and Technology (ASSETS) Conference, Joseph presents Josh Metro Ltd's vision for transforming the future of construction through low carbon concrete technologies and modular building systems, showing how research led innovation can drive decarbonisation, productivity, affordability and more resilient and sustainable communities.",
+      ],
+      stats: [
+        { value: "15+", label: "Years in the construction industry" },
+        { value: "10+", label: "Years leading multidisciplinary projects across the UK" },
+        { value: "Director", label: "Project Director and Head of Innovation, Josh Metro Ltd" },
+        { value: "ASSETS", label: "Speaker, 5th International ASSETS Conference" },
+      ],
+      roles: [
+        { label: "Josh Metro Ltd", detail: "Project Director and Head of Innovation, leading project delivery and the company's innovation programme" },
+        { label: "Innovation programme", detail: "Low carbon concrete technologies and modular construction systems for sustainable, affordable housing" },
+        { label: "Manchester Metropolitan University", detail: "Industry collaboration bridging academic research and commercial implementation" },
+        { label: "ASSETS Conference", detail: "Speaker, 5th International Adaptive and Sustainable Science, Engineering and Technology Conference" },
+      ],
+    },
     {
       name: "Dr. Sunday Ekpo",
       role: "Partnerships Lead",
