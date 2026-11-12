@@ -47,7 +47,7 @@ function Team() {
     <>
       <section className="mx-auto max-w-7xl px-6 pb-12 pt-24">
         <p className="eyebrow mb-4 text-primary animate-rise">The people behind VX</p>
-        <h1 className="animate-rise font-display-x max-w-4xl text-5xl md:text-7xl">Meet the <span className="serif-accent text-accent">team.</span></h1>
+        <h1 className="animate-rise font-display-hero max-w-4xl text-5xl md:text-7xl">Meet the <span className="serif-accent text-accent">team.</span></h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">From leadership to publicity and tech, these are the people who make every VX summit happen.</p>
       </section>
       {groups.map((g, groupIndex) => (

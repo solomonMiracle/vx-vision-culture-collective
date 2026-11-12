@@ -38,7 +38,7 @@ function PillarPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-40">
           <p className="eyebrow mb-5 text-ink-foreground/70">VX Pillar</p>
-          <h1 className="font-display-x text-6xl sm:text-8xl">{pillar.name}</h1>
+          <h1 className="font-display-hero text-6xl sm:text-8xl">{pillar.name}</h1>
           <p className="serif-accent mt-4 text-3xl">{pillar.tagline}</p>
           <p className="mt-6 max-w-2xl text-lg text-ink-foreground/80">{pillar.description}</p>
         </div>

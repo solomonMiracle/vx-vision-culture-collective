@@ -7,6 +7,7 @@ import pitch from "@/assets/events/innovation-pitch.jpg";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
+import { MeaningLine } from "@/components/MeaningLine";
 import { pillars } from "@/lib/pillars";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,7 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[min(760px,78svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:pb-16 sm:pt-28">
           <img src={logo.url} alt="VX" className="animate-rise mb-6 h-14 w-auto sm:h-24 lg:h-28" />
-          <h1 className="animate-rise font-display-x max-w-5xl text-[2.5rem] sm:text-6xl lg:text-[5.5rem]">
+          <h1 className="animate-rise font-display-hero max-w-5xl text-[2.5rem] sm:text-6xl lg:text-[5.5rem]">
             Summits & <span className="text-accent">Conferences.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
@@ -154,8 +155,8 @@ function Index() {
       <section className="relative isolate overflow-hidden border-y border-border bg-ink py-24 md:py-32">
         <VXWatermark className="vx-watermark absolute left-1/2 top-1/2 h-[125%] w-auto -translate-x-1/2 -translate-y-1/2" />
         <div className="relative mx-auto max-w-7xl px-6 text-center">
-          <p className="eyebrow mb-6 text-primary">Vision · Experience · Expectation · Expression</p>
-          <h2 className="font-display-x text-[2.4rem] sm:text-5xl md:text-7xl">
+          <MeaningLine className="mb-6 text-2xl sm:text-3xl md:text-4xl" />
+          <h2 className="font-display-hero text-[2.4rem] sm:text-5xl md:text-7xl">
             A meeting place for <span className="text-accent">technology</span> and ideas.
           </h2>
         </div>
@@ -166,7 +167,7 @@ function Index() {
         <video src={heroVideo.url} poster={hero} autoPlay muted loop playsInline aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background to-background/40" />
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-          <h2 className="font-display-x max-w-3xl text-4xl md:text-7xl">Speak. Exhibit. <span className="text-accent">Partner.</span></h2>
+          <h2 className="font-display-hero max-w-3xl text-4xl md:text-7xl">Speak. Exhibit. <span className="text-accent">Partner.</span></h2>
           <p className="mt-6 max-w-xl text-lg text-foreground/75">Be part of the next VX tech summit.</p>
           <Button asChild size="lg" className="mt-10 h-12 rounded-sm"><Link to="/about">Get involved <ArrowRight /></Link></Button>
         </div>

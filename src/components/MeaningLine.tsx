@@ -1,0 +1,48 @@
+const pairs = [
+  [
+    { label: "Vision", color: "neutral" },
+    { label: "Experience", color: "accent" },
+  ],
+  [
+    { label: "Expectation", color: "neutral" },
+    { label: "Expression", color: "primary" },
+  ],
+] as const;
+
+function colorClass(color: string, neutral: string) {
+  if (color === "accent") return "text-accent";
+  if (color === "primary") return "text-primary";
+  return neutral;
+}
+
+/**
+ * "Vision · Experience · Expectation · Expression" set bold in the display face.
+ * Two unbreakable pairs keep the line whole: on wide screens all four words sit
+ * on one line, below that they break into two balanced centred lines with no
+ * separator left dangling at an edge.
+ */
+export function MeaningLine({
+  className = "",
+  neutral = "text-foreground",
+  dot = "text-foreground/30",
+}: {
+  className?: string;
+  neutral?: string;
+  dot?: string;
+}) {
+  return (
+    <p className={`meaning-line flex flex-col items-center gap-y-1 lg:flex-row lg:gap-x-3 ${className}`}>
+      {pairs.map((pair, i) => (
+        <span key={i} className="inline-flex items-center gap-x-3">
+          {i === 1 && <span className={`hidden lg:inline ${dot}`}>·</span>}
+          {pair.map((w, j) => (
+            <span key={w.label} className="inline-flex items-center gap-x-3">
+              <span className={colorClass(w.color, neutral)}>{w.label}</span>
+              {j === 0 && <span className={dot}>·</span>}
+            </span>
+          ))}
+        </span>
+      ))}
+    </p>
+  );
+}

@@ -30,11 +30,14 @@ function About() {
     <>
       <section className="mx-auto max-w-7xl px-6 py-24">
         <p className="eyebrow mb-5 text-primary">Our vision</p>
-        <h1 className="font-display-x max-w-5xl text-5xl sm:text-7xl">
+        <h1 className="font-display-hero max-w-5xl text-5xl sm:text-7xl">
           A global institution for <span className="serif-accent text-primary">bold ideas.</span>
         </h1>
-        <p className="mt-6 text-lg font-medium text-foreground">
-          VX stands for Vision, Experience, Expectation and Expression.
+        <p className="mt-6 text-lg text-muted-foreground">
+          VX stands for <span className="meaning-word text-foreground">Vision</span>,{" "}
+          <span className="meaning-word text-accent">Experience</span>,{" "}
+          <span className="meaning-word text-foreground">Expectation</span> and{" "}
+          <span className="meaning-word text-primary">Expression</span>.
         </p>
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
           VX brings together innovators, entrepreneurs, researchers, technology leaders, investors, businesses and

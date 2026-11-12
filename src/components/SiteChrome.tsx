@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
 import { SummitCountdown } from "@/components/SummitCountdown";
+import { MeaningLine } from "@/components/MeaningLine";
 
 const nav = [
   ...pillars.map((p) => ({ label: p.name, slug: p.slug })),
@@ -107,7 +108,7 @@ export function SiteFooter() {
   return (
     <footer className="overflow-hidden bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-[1fr_22rem] md:items-end md:py-24">
-        <h2 className="font-display-x text-5xl md:text-7xl">
+        <h2 className="font-display-hero text-5xl md:text-7xl">
           Where ideas <span className="text-accent">meet the world.</span>
         </h2>
         <div className="md:border-l md:border-ink-foreground/15 md:pl-8">
@@ -124,7 +125,7 @@ export function SiteFooter() {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <img src={logo.url} alt="VX" className="h-14 w-auto" />
-            <p className="mt-6 font-mono text-[0.7rem] uppercase text-primary">Vision · Experience · Expectation · Expression</p>
+            <MeaningLine className="mt-6 text-base md:text-lg" neutral="text-ink-foreground" dot="text-ink-foreground/30" />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/85">
               VX organises summits and conferences that bring innovators, founders, investors and creators together on a global stage.
             </p>
