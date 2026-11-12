@@ -4,6 +4,7 @@ import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
 import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import socialLeadPhoto from "@/assets/social_media_lead.png.asset.json";
+import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -133,7 +134,37 @@ const groups: { title: string; members: Member[] }[] = [
   ] },
   { title: "Events & Partnerships", members: [
     { name: "Member Name", role: "Events Coordinator" },
-    { name: "Member Name", role: "Partnerships Lead" },
+    {
+      name: "Dr. Sunday Ekpo",
+      role: "Partnerships Lead",
+      note: "Senior Lecturer in Electrical & Electronic Engineering, Manchester Metropolitan University · Chair, IEEE P3718 Hardware Security Pathway",
+      photo: sundayPhoto.url,
+      bio: [
+        "Dr. Sunday Ekpo is a UK based academic leader, Chartered Engineer, researcher and innovation strategist, recognised as a World's Top 2% Scientist in 2025 and 2026 in the field of Information and Communication Technology. He is a Senior Lecturer in Electrical and Electronic Engineering at Manchester Metropolitan University, where he leads the Communication and Space Systems Engineering Research Team.",
+        "With over two decades of academic, industrial and consultancy experience, his work sits at the intersection of advanced connectivity, space systems, intelligent infrastructure, sustainability and international development. His research leadership has generated more than 150 research outputs and built a globally connected ecosystem spanning academia, industry, government and international development agencies.",
+        "He chairs the IEEE P3718 Hardware Security Working Group's Security and Assurance Ratings and Assessment Framework Pathway, building a global, multidisciplinary community to define the future of hardware security assurance. He is the General Chair of the ASSET 2027 international conference and a Special Session Chair and Organiser at the 29th European Microwave Week 2026 and the IEEE Asia Pacific Conference on Circuits and Systems 2026.",
+        "He is a Senior Member of the IEEE, a Senior Fellow of the Higher Education Academy, a Scientific Advisory Board Member of the Horizon Europe EcoSentinel project and a British Council Stakeholder for the Innovation for African Universities Programme. He also serves on several IEEE standards committees spanning AI ethics, autonomous agent alignment, electromagnetic safety and flexible and wearable circuits.",
+      ],
+      stats: [
+        { value: "Top 2%", label: "World's Top Scientists, 2025 and 2026" },
+        { value: "150+", label: "Research outputs" },
+        { value: "CEng", label: "Chartered Engineer" },
+        { value: "SMIEEE", label: "Senior Member, IEEE" },
+      ],
+      roles: [
+        { label: "IEEE P3718", detail: "Chair, Security and Assurance Ratings and Assessment Framework Pathway, Hardware Security Working Group" },
+        { label: "ASSET 2027", detail: "General Chair, international academic conference" },
+        { label: "European Microwave Week 2026", detail: "Special Session and Panel Session Chair and Organiser, 56th European Microwave Conference" },
+        { label: "IEEE APCCAS 2026", detail: "Special Session Chair and Organiser, Machine Learning Circuits and Systems" },
+        { label: "EcoSentinel", detail: "Scientific Advisory Board Member, Horizon Europe project" },
+        { label: "British Council", detail: "Stakeholder, Innovation for African Universities Programme" },
+      ],
+      links: [
+        { label: "Manchester Metropolitan University staff profile", url: "https://www.mmu.ac.uk/staff/profile/dr-sunday-cookey-ekpo" },
+        { label: "ORCID research record", url: "https://orcid.org/0000-0001-9219-3759" },
+        { label: "EcoSentinel project", url: "https://ecosentinel.eu/" },
+      ],
+    },
     { name: "Member Name", role: "Volunteer Coordinator" },
   ] },
 ];
