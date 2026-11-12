@@ -1,13 +1,16 @@
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
+import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
       { title: "Our Team | VX" },
-      { name: "description", content: "Meet the people behind VX tech summits and conferences: leadership, publicity, tech and events teams." },
+      { name: "description", content: "Meet the people behind VX summits and conferences: leadership, publicity, tech and events teams." },
       { property: "og:title", content: "Our Team | VX" },
       { property: "og:description", content: "Meet the leadership, publicity, tech and events teams behind VX." },
       { property: "og:type", content: "website" },
@@ -17,7 +20,16 @@ export const Route = createFileRoute("/team")({
   component: Team,
 });
 
-type Member = { name?: string; role: string; note?: string; photo?: string };
+type Stat = { value: string; label: string };
+type Member = {
+  name?: string;
+  role: string;
+  note?: string;
+  photo?: string;
+  bio?: string[];
+  stats?: Stat[];
+};
+
 const groups: { title: string; members: Member[] }[] = [
   { title: "Leadership", members: [
     { name: "Member Name", role: "Chair" },
@@ -27,7 +39,24 @@ const groups: { title: string; members: Member[] }[] = [
       note: "Founder & CEO, TISG (Technology Innovation Sustainability Group)",
       photo: michaelPhoto.url,
     },
-    { name: "Member Name", role: "General Secretary" },
+    {
+      name: "Oluchi Imoh",
+      role: "General Secretary",
+      note: "Founder of Confidée. Author of Visible by Design.",
+      photo: oluchiPhoto.url,
+      bio: [
+        "Oluchi Imoh is a UK based digital entrepreneur, author, international speaker, product manager, product designer, AI literacy coach and mentor passionate about technology, innovation and empowering people to thrive in an increasingly digital world.",
+        "She is the founder of Confidée, a CareerTech platform helping women in tech build confidence, increase their visibility and access career opportunities, and the author of Visible by Design. Her work cuts across technology, digital transformation, entrepreneurship, education and personal development, with a focus on creating practical solutions that drive meaningful impact.",
+        "Oluchi has built a digital community of over 91,000 followers, generated almost 3 million YouTube views and mentored over 500 entrepreneurs and professionals. Her work has been featured across international and national media platforms, including BBC, EbonyLife TV, TVC and techSPARK. She was also shortlisted for the 2026 SPARKies Mentor of the Year Award and the 2026 Social Media Marketing Awards in the Industry Educator & Advocate category.",
+        "Through her speaking engagements, writing, mentorship and product innovations, Oluchi continues to champion inclusive innovation, confidence, visibility and opportunities for individuals and communities to thrive.",
+      ],
+      stats: [
+        { value: "91,000+", label: "Digital community" },
+        { value: "3M", label: "YouTube views" },
+        { value: "500+", label: "Entrepreneurs mentored" },
+        { value: "BBC", label: "Featured across international and national media" },
+      ],
+    },
     {
       name: "Miriam Ejim",
       role: "Finance Director",
@@ -53,7 +82,80 @@ const groups: { title: string; members: Member[] }[] = [
 
 const initials = (role: string) => role.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
 
+function ProfileDialog({ member, onClose }: { member: Member; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6">
+      <button
+        type="button"
+        aria-label="Close profile"
+        onClick={onClose}
+        className="absolute inset-0 h-full w-full cursor-default bg-background/85 backdrop-blur-sm"
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${member.name} profile`}
+        className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-y-auto border border-border bg-card sm:max-h-[85vh]"
+      >
+        <div className="flex items-start justify-between gap-6 border-b border-border px-6 py-5">
+          <div>
+            <p className="eyebrow text-primary">VX {member.role}</p>
+            <h2 className="mt-2 font-display-hero text-3xl md:text-4xl">{member.name}</h2>
+            {member.note && <p className="mt-2 text-sm text-accent">{member.note}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close profile"
+            className="shrink-0 border border-border px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+          >
+            Close
+          </button>
+        </div>
+        <div className="grid gap-8 p-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
+          {member.photo && (
+            <div className="portrait-frame relative aspect-[4/5] w-full max-w-[240px] overflow-hidden self-start border border-border">
+              <img src={member.photo} alt={member.name} className="h-full w-full object-cover object-top" />
+            </div>
+          )}
+          <div>
+            {member.bio?.map((p) => (
+              <p key={p} className="mb-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
+            ))}
+            {member.stats && (
+              <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-4">
+                {member.stats.map((s) => (
+                  <div key={s.label} className="bg-card p-4">
+                    <p className="font-display-hero text-2xl text-accent">{s.value}</p>
+                    <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 function Team() {
+  const [selected, setSelected] = useState<Member | null>(null);
+
   return (
     <>
       <section className="mx-auto max-w-7xl px-6 pb-12 pt-24">
@@ -65,41 +167,63 @@ function Team() {
         <section key={g.title} className="mx-auto max-w-7xl px-6 py-12">
           <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {g.members.map((m, i) => (
-              <article key={m.role} className="editorial-card flex flex-col overflow-hidden">
-                {m.photo ? (
-                  <div className="portrait-frame relative aspect-[4/5] w-full overflow-hidden">
-                    <img
-                      src={m.photo}
-                      alt={m.name ?? m.role}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                    <span className="absolute right-3 top-3 rounded-full bg-background/70 px-2 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
-                      0{i + 1}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium text-accent">
-                    {initials(m.role)}
-                    <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-                  </div>
-                )}
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-lg font-semibold">{m.role}</p>
-                  {m.name && m.name !== "Member Name" && (
-                    <p className="mt-1 text-sm text-accent">{m.name}</p>
+            {g.members.map((m, i) => {
+              const card = (
+                <article className="editorial-card flex h-full flex-col overflow-hidden">
+                  {m.photo ? (
+                    <div className="portrait-frame relative aspect-[4/5] w-full overflow-hidden">
+                      <img
+                        src={m.photo}
+                        alt={m.name ?? m.role}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top"
+                      />
+                      <span className="absolute right-3 top-3 rounded-full bg-background/70 px-2 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
+                        0{i + 1}
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium text-accent">
+                      {initials(m.role)}
+                      <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                    </div>
                   )}
-                  {m.note && (
-                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{m.note}</p>
-                  )}
-                </div>
-              </article>
-            ))}
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-lg font-semibold">{m.role}</p>
+                    {m.name && m.name !== "Member Name" && (
+                      <p className="mt-1 text-sm text-accent">{m.name}</p>
+                    )}
+                    {m.note && (
+                      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{m.note}</p>
+                    )}
+                    {m.bio && (
+                      <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-accent">
+                        Read profile <span aria-hidden="true">→</span>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+
+              return m.bio ? (
+                <button
+                  key={m.role}
+                  type="button"
+                  onClick={() => setSelected(m)}
+                  aria-label={`Read the profile of ${m.name}`}
+                  className="text-left transition-colors hover:[&_.editorial-card]:border-accent"
+                >
+                  {card}
+                </button>
+              ) : (
+                <div key={m.role}>{card}</div>
+              );
+            })}
           </div>
         </section>
       ))}
       <div className="pb-20" />
+      {selected && <ProfileDialog member={selected} onClose={() => setSelected(null)} />}
     </>
   );
 }
