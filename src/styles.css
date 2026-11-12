@@ -72,6 +72,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
+  --color-team-leadership: oklch(0.66 0.21 27);
+  --color-team-publicity: oklch(0.78 0.15 85);
+  --color-team-tech: oklch(0.68 0.16 252);
+  --color-team-events: oklch(0.72 0.14 195);
   --font-display: "Clash Display", "Geist", system-ui, sans-serif;
   --font-sans: "Geist", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;

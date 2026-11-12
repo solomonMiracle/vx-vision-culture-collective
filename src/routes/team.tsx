@@ -227,6 +227,14 @@ const groups: { title: string; members: Member[] }[] = [
 
 const initials = (role: string) => role.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
 
+/* Each team carries its own colour: names, profile links, initials and hover borders. */
+const teamAccent: Record<string, { text: string; hoverBorder: string }> = {
+  Leadership: { text: "text-team-leadership", hoverBorder: "hover:[&_.editorial-card]:border-team-leadership" },
+  "Publicity Team": { text: "text-team-publicity", hoverBorder: "hover:[&_.editorial-card]:border-team-publicity" },
+  "Tech Team": { text: "text-team-tech", hoverBorder: "hover:[&_.editorial-card]:border-team-tech" },
+  "Events & Partnerships": { text: "text-team-events", hoverBorder: "hover:[&_.editorial-card]:border-team-events" },
+};
+
 function ProfileDialog({ member, onClose }: { member: Member; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -340,9 +348,11 @@ function Team() {
         <h1 className="animate-rise font-display-hero max-w-4xl text-5xl md:text-7xl">Meet the <span className="serif-accent text-accent">team.</span></h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">From leadership to publicity and tech, these are the people who make every VX summit happen.</p>
       </section>
-      {groups.map((g, groupIndex) => (
+      {groups.map((g, groupIndex) => {
+        const accent = teamAccent[g.title] ?? { text: "text-accent", hoverBorder: "hover:[&_.editorial-card]:border-accent" };
+        return (
         <section key={g.title} className="mx-auto max-w-7xl px-6 py-12">
-          <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} />
+          <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} numberClass={accent.text} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {g.members.map((m, i) => {
               const isLeadership = g.title === "Leadership";
@@ -357,7 +367,7 @@ function Team() {
                         className="h-full w-full object-cover object-top"
                       />
                       {isLeadership && (
-                        <span className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/75 backdrop-blur-sm">
+                        <span className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-team-leadership/50 bg-background/75 backdrop-blur-sm">
                           <img src={vxLogo.url} alt="" aria-hidden className="h-5 w-auto" />
                         </span>
                       )}
@@ -366,7 +376,7 @@ function Team() {
                       </span>
                     </div>
                   ) : (
-                    <div className="flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium text-accent">
+                    <div className={`flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium ${accent.text}`}>
                       {isLeadership ? (
                         <img src={vxLogo.url} alt="" aria-hidden className="h-10 w-auto" />
                       ) : (
@@ -378,13 +388,13 @@ function Team() {
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-lg font-semibold">{m.role}</p>
                     {m.name && m.name !== "Member Name" && (
-                      <p className="mt-1 text-sm text-accent">{m.name}</p>
+                      <p className={`mt-1 text-sm ${accent.text}`}>{m.name}</p>
                     )}
                     {m.note && (
                       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{m.note}</p>
                     )}
                     {m.bio && (
-                      <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-accent">
+                      <p className={`mt-4 font-mono text-[11px] uppercase tracking-wider ${accent.text}`}>
                         Read profile <span aria-hidden="true">→</span>
                       </p>
                     )}
@@ -398,7 +408,7 @@ function Team() {
                   type="button"
                   onClick={() => setSelected(m)}
                   aria-label={`Read the profile of ${m.name}`}
-                  className="text-left transition-colors hover:[&_.editorial-card]:border-accent"
+                  className={`text-left transition-colors ${accent.hoverBorder}`}
                 >
                   {card}
                 </button>
@@ -408,7 +418,8 @@ function Team() {
             })}
           </div>
         </section>
-      ))}
+        );
+      })}
       <div className="pb-20" />
       {selected && <ProfileDialog member={selected} onClose={() => setSelected(null)} />}
     </>
