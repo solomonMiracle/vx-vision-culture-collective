@@ -1,7 +1,7 @@
 import darlynPhoto from "@/assets/darlyn_okojie.jpg.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
-import miraclePhoto from "@/assets/miracle_agholor.jpg.asset.json";
+import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
