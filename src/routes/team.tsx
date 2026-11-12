@@ -1,4 +1,5 @@
 import darlynPhoto from "@/assets/darlyn_okojie.jpg.asset.json";
+import mfonobongPhoto from "@/assets/mfonobong_uko.png.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
 import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
@@ -128,7 +129,36 @@ const groups: { title: string; members: Member[] }[] = [
     { name: "Member Name", role: "Content & Media" },
   ] },
   { title: "Tech Team", members: [
-    { name: "Member Name", role: "Head of Technology" },
+    {
+      name: "Mfonobong Charles Uko",
+      role: "Head of Technology",
+      note: "Chief Technology Officer, TISG Ltd · Postdoctoral Research Fellow, Manchester Metropolitan University",
+      photo: mfonobongPhoto.url,
+      bio: [
+        "Mfonobong Charles Uko is an RF engineer, researcher and technologist based in the United Kingdom. He works across radio frequency design, antenna design, Internet of Things systems and the convergence of satellite and cellular networks, turning research prototypes into hardware that can be built, tested and deployed.",
+        "He holds a B.Eng in Electrical and Electronic Engineering from the University of Uyo in Nigeria and an MSc by Research from Manchester Metropolitan University, where his work covered a switchable wideband receiver front end for 5G and satellite applications, combining X band and K/Ka band low noise amplifiers with a broadband pHEMT switch. He has since continued at the university as a Postdoctoral Research Fellow with the Communication and Space Systems Engineering Research Team.",
+        "He is the Chief Technology Officer of TISG Ltd in Manchester, where he leads technology strategy and research and development, directs engineering teams working on RF sensing, edge intelligence and digital twins, manages technical partnerships with academic and industry collaborators, and translates prototype results into product specifications for scalable deployment.",
+        "His research spans low noise amplifier and receiver front end design, adaptive beamforming for millimetre wave 5G MIMO antennas, passive RFID energy harvesting, hybrid RF and photovoltaic harvesting for low power IoT, satellite and cellular convergence below 6 GHz and in the millimetre wave bands, and multiband slotted antennas for biosensing. His work has appeared in IEEE Access, IEEE WAMICON, the IEEE-APS Topical Conference on Antennas and Propagation in Wireless Communications, Technologies, Discover Electronics and the International Review of Aerospace Engineering.",
+        "He has around 57 research publications to his name with an h-index of 14 and close to 500 citations, and his most cited work is the hybrid power divider and combiner for passive RFID tag wireless energy harvesting published in IEEE Access.",
+      ],
+      stats: [
+        { value: "57", label: "Research publications" },
+        { value: "14", label: "h-index across indexed databases" },
+        { value: "487", label: "Citations recorded in Scopus" },
+        { value: "CTO", label: "Chief Technology Officer, TISG Ltd" },
+      ],
+      roles: [
+        { label: "TISG Ltd", detail: "Chief Technology Officer, Manchester. Leads technology strategy, research and development, engineering teams and technical partnerships" },
+        { label: "Manchester Metropolitan University", detail: "Postdoctoral Research Fellow, Communication and Space Systems Engineering Research Team" },
+        { label: "SmOp Cleantech", detail: "Radio Frequency Engineer, RF sensor systems and energy harvesting" },
+        { label: "Research focus", detail: "RF and antenna design, 5G and 6G satellite and cellular convergence, low noise amplifiers, adaptive beamforming, RFID energy harvesting and biosensing" },
+      ],
+      links: [
+        { label: "ORCID research record", url: "https://orcid.org/0000-0002-5512-7178" },
+        { label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=AmngsqkAAAAJ" },
+        { label: "MSc by Research thesis, Manchester Metropolitan University", url: "https://e-space.mmu.ac.uk/632229/" },
+      ],
+    },
     { name: "Member Name", role: "Web & Platform Developer" },
     { name: "Member Name", role: "Production & AV" },
   ] },
