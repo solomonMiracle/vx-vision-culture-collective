@@ -7,6 +7,7 @@ import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import socialLeadPhoto from "@/assets/social_media_lead.png.asset.json";
 import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
+import vxLogo from "@/assets/vx-logo.png.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -344,6 +345,7 @@ function Team() {
           <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {g.members.map((m, i) => {
+              const isLeadership = g.title === "Leadership";
               const card = (
                 <article className="editorial-card flex h-full flex-col overflow-hidden">
                   {m.photo ? (
@@ -354,13 +356,22 @@ function Team() {
                         loading="lazy"
                         className="h-full w-full object-cover object-top"
                       />
+                      {isLeadership && (
+                        <span className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/75 backdrop-blur-sm">
+                          <img src={vxLogo.url} alt="" aria-hidden className="h-5 w-auto" />
+                        </span>
+                      )}
                       <span className="absolute right-3 top-3 rounded-full bg-background/70 px-2 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
                         0{i + 1}
                       </span>
                     </div>
                   ) : (
                     <div className="flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium text-accent">
-                      {initials(m.role)}
+                      {isLeadership ? (
+                        <img src={vxLogo.url} alt="" aria-hidden className="h-10 w-auto" />
+                      ) : (
+                        initials(m.role)
+                      )}
                       <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
                     </div>
                   )}
