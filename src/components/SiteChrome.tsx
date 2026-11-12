@@ -1,3 +1,4 @@
+import { EVENTBRITE_URL } from "@/lib/links";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -59,9 +60,9 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <SummitCountdown />
-          <Link to="/about" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
-            Get involved <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
+            Register <ArrowUpRight className="h-4 w-4" />
+          </a>
           <button
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -86,9 +87,9 @@ export function SiteHeader() {
               Team <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
             </Link>
             <SummitCountdown className="mt-3 inline-flex w-fit" />
-            <Link to="/about" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary py-3.5 text-center font-medium text-primary-foreground">
-              Get involved
-            </Link>
+            <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary py-3.5 text-center font-medium text-primary-foreground">
+              Register
+            </a>
           </nav>
         </div>
       )}

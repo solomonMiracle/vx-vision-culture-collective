@@ -10,6 +10,7 @@ import { VXWatermark } from "@/components/SiteChrome";
 import { pillars } from "@/lib/pillars";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
+import { EVENTBRITE_URL } from "@/lib/links";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,25 +73,33 @@ function Index() {
       {/* Upcoming */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
         <SectionHeading number="01" label="Upcoming events" title={<>Our next <span className="text-accent">gathering.</span></>} description="Dates and venues are announced first on our social channels." />
-        <article className="editorial-card grid overflow-hidden lg:grid-cols-2">
-          <img src={expo} alt="VX Tech Summit expo" loading="lazy" className="aspect-[4/3] h-full w-full object-cover" />
-          <div className="flex flex-col items-start justify-center p-6 md:p-10">
-            <span className="event-status"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Flagship summit · Live</span>
-            <p className="mt-6 text-sm text-muted-foreground">Manchester, UK · 10 December 2026</p>
-            <h3 className="mt-3 font-display-x text-3xl md:text-4xl">VX Tech Summit</h3>
-            <p className="mt-4 text-lg font-medium">Building Trust in an AI Driven World</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Exploring AI governance, responsible innovation, ethics and regulatory frameworks for the safe, transparent and accountable development of artificial intelligence across sectors.</p>
-            <Button asChild variant="link" className="mt-6 h-auto p-0 text-accent"><Link to="/about">Register interest <ArrowUpRight /></Link></Button>
-          </div>
-        </article>
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-6">
+          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="group relative overflow-hidden rounded-sm border border-border md:col-span-6">
+            <img src={expo} alt="VX Tech Summit expo" loading="lazy" className="img-zoom aspect-[4/5] w-full object-cover sm:aspect-[16/8]" />
+            <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/95 via-ink/40 to-transparent p-6 md:p-10">
+              <span className="flex items-start justify-between">
+                <span className="event-status"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Flagship summit · Live</span>
+                <ArrowUpRight className="h-6 w-6 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs text-accent">01 · Manchester, UK · 10 December 2026</p>
+                <h3 className="mt-3 font-display-x text-3xl md:text-5xl">VX Tech Summit</h3>
+                <p className="mt-3 text-lg font-medium">Building Trust in an AI Driven World</p>
+                <p className="mt-2 hidden text-sm leading-relaxed text-foreground/75 sm:block">Exploring AI governance, responsible innovation, ethics and regulatory frameworks for the safe, transparent and accountable development of artificial intelligence across sectors.</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
+              </div>
+            </div>
+          </a>
           {[
-            { img: pitch, t: "VX Innovation Conference", d: "Pitches, research & policy. Dates to be announced." },
-            { img: networking, t: "VX Business & Investor Forum", d: "Founders and investors. Dates to be announced." },
+            { img: pitch, t: "VX Innovation Conference", d: "Pitches, research & policy" },
+            { img: networking, t: "VX Business & Investor Forum", d: "Founders and investors" },
           ].map((e, i) => (
-            <article key={e.t} className="editorial-card grid overflow-hidden sm:grid-cols-[160px_1fr]">
-              <img src={e.img} alt={e.t} loading="lazy" className="aspect-[16/9] h-full w-full object-cover sm:aspect-square" />
-              <div className="p-6"><p className="font-mono text-xs text-accent">0{i + 2} · Upcoming</p><h3 className="mt-4 text-xl font-semibold">{e.t}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.d}</p></div>
+            <article key={e.t} className="group relative overflow-hidden rounded-sm border border-border md:col-span-3">
+              <img src={e.img} alt={e.t} loading="lazy" className="img-zoom aspect-[4/3] w-full object-cover" />
+              <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/95 via-ink/30 to-transparent p-6">
+                <span className="font-mono text-xs text-foreground/70">0{i + 2} · Dates to be announced</span>
+                <div><h3 className="font-display-x text-2xl md:text-3xl">{e.t}</h3><p className="mt-1 text-sm text-accent">{e.d}</p></div>
+              </div>
             </article>
           ))}
         </div>
