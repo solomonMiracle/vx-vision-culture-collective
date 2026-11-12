@@ -103,13 +103,19 @@ function Index() {
       <section className="border-y border-border bg-ink py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading number="02" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} description="Our programme brings together five areas of expertise, connecting technology with business and creative practice." />
-          <div className="space-y-3">
+          <div className="grid gap-5 md:grid-cols-6">
             {pillars.map((p, i) => (
-              <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className="editorial-card group relative grid items-center gap-5 p-5 sm:grid-cols-[2rem_7rem_1fr_auto] md:gap-8 md:p-6">
-                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-                <img src={p.image} alt={p.name} loading="lazy" className="aspect-[4/3] w-full object-cover max-sm:hidden" />
-                <div><h3 className="text-2xl font-semibold">{p.name}</h3><p className="mt-2 text-sm text-accent">{p.tagline}</p><p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{p.description}</p></div>
-                <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-accent max-sm:absolute max-sm:right-11" />
+              <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className={`group relative overflow-hidden rounded-sm border border-border ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
+                <img src={p.image} alt={p.name} loading="lazy" className="img-zoom aspect-[4/3] w-full object-cover" />
+                <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/95 via-ink/30 to-transparent p-6">
+                  <span className="flex items-start justify-between font-mono text-xs text-foreground/70">
+                    0{i + 1} <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display-x text-3xl md:text-4xl">{p.name}</h3>
+                    <p className="mt-1 text-sm text-accent">{p.tagline}</p>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
