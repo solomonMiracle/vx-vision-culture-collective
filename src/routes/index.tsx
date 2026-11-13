@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mic, Presentation, Users, Radio } from "lucide-react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
-import heroVideo from "@/assets/events/tech-conference-keynote.mp4.asset.json";
+import heroVideo from "@/assets/events/conference-montage.mp4.asset.json";
 import audiencePhoto from "@/assets/photos/conference_audience.jpg.asset.json";
 import micPhoto from "@/assets/photos/stage_microphone.jpg.asset.json";
 import workspacePhoto from "@/assets/photos/innovation_workspace.jpg.asset.json";
