@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mic, Presentation, Users, Radio } from "lucide-react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
-import heroVideo from "@/assets/events/conference-montage.mp4.asset.json";
+import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import audiencePhoto from "@/assets/photos/conference_audience.jpg.asset.json";
 import micPhoto from "@/assets/photos/stage_microphone.jpg.asset.json";
 import workspacePhoto from "@/assets/photos/innovation_workspace.jpg.asset.json";
@@ -89,9 +89,11 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[min(760px,78svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:pb-16 sm:pt-28">
-          <img src={logo.url} alt="VX" className="animate-rise mb-6 h-14 w-auto sm:h-24 lg:h-28" />
-          <h1 className="animate-rise font-display-hero max-w-5xl text-[2.5rem] sm:text-6xl lg:text-[5.5rem]">
-            Tech & Business <span className="text-accent">Summit.</span>
+          <h1 className="animate-rise flex items-start gap-3 sm:gap-4">
+            <img src={logo.url} alt="VX" className="h-14 w-auto sm:h-20 lg:h-24" />
+            <sup className="font-display-x top-0 pt-1 text-sm uppercase tracking-[0.18em] text-foreground sm:pt-2 sm:text-lg lg:text-xl">
+              Tech & Business <span className="text-accent">Summit</span>
+            </sup>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
             Where technology and business meet innovation, art and fashion. A global platform bringing innovators,
