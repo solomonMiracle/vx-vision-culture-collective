@@ -90,7 +90,7 @@ function Index() {
           <h1 className="animate-rise flex items-start gap-3 sm:gap-4">
             <img src={logo.url} alt="VX" className="h-14 w-auto sm:h-20 lg:h-24" />
             <sup className="font-display-x top-0 pt-1 text-sm uppercase tracking-[0.18em] text-foreground sm:pt-2 sm:text-lg lg:text-xl">
-              Tech & Business <span className="text-accent">Summit</span>
+              Tech Conferences & <span className="text-accent">Business Summits</span>
             </sup>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
