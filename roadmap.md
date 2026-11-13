@@ -8,4 +8,5 @@
 - [ ] Waiting on the user: summit flyer/brochure PDF, Eventbrite event link and ticket prices, exact Manchester venue name, agenda/schedule, confirmed speaker list, social media handles. Then add brochure download, pass pricing, agenda overview, speakers section, venue guide and social links.
 - [x] Add ASSET Conference keynote voices to the homepage, replace generated images with real photos, add key figures strip.
 - [x] Chair profile: drop "First Class"; Dr. Mfonobong: title Dr., remove postdoctoral researcher mentions.
-- [ ] Waiting on the user: Dr. Sunday Ekpo's preferred headline and bio text.
+- [x] Dr. Sunday headline set, moved into Leadership and homepage; new photo for Dr. Mfonobong.
+- [ ] Waiting on the user: new font, colour and homepage layout choices; then add a real conference background video.

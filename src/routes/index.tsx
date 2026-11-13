@@ -11,6 +11,7 @@ import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
+import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { MeaningLine } from "@/components/MeaningLine";
 import { pillars } from "@/lib/pillars";
@@ -66,6 +67,7 @@ const leadership = [
   { name: "Michael Ejim", role: "Vice Chair", photo: michaelPhoto.url },
   { name: "Oluchi Imoh", role: "General Secretary", photo: oluchiPhoto.url },
   { name: "Miriam Ejim", role: "Finance Director", photo: miriamPhoto.url },
+  { name: "Dr. Sunday Ekpo", role: "Partnerships Lead & Strategic Advisor", photo: sundayPhoto.url },
 ];
 
 function Index() {
@@ -227,7 +229,7 @@ function Index() {
       <section className="border-t border-border py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading number="05" label="The team" title={<>The people behind <span className="text-accent">the stage.</span></>} description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa." />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {leadership.map((m, i) => (
               <Link key={m.name} to="/team" className="group relative overflow-hidden rounded-sm border border-border">
                 <img src={m.photo} alt={m.name} loading="lazy" className="img-zoom aspect-[4/5] w-full object-cover object-top" />
