@@ -46,9 +46,9 @@ const stats = [
 ];
 
 const formats = [
-  { image: expo, icon: Cpu, t: "Tech & Business Summits", d: "Flagship keynotes from the leaders shaping AI, fintech and emerging tech." },
-  { image: pitch, icon: Presentation, t: "Conferences", d: "Programmes, panels and workshops across our five pillars." },
-  { image: networking, icon: Users, t: "Expos & Pitches", d: "Startups demo products and pitch to investors on stage." },
+  { image: expo, icon: Cpu, t: "Tech Conferences", d: "Flagship keynotes and demonstrations from the leaders shaping AI, robotics, fintech and emerging technology." },
+  { image: networking, icon: Presentation, t: "Business Summits", d: "Founders, investors and business leaders turning bold ideas into enterprise, partnerships and growth." },
+  { image: pitch, icon: Users, t: "Expos & Pitches", d: "Startups demo products and pitch to investors on stage." },
   { image: audiencePhoto.url, icon: Radio, t: "Social & Media", d: "Live coverage, interviews and stories across our social channels." },
 ];
 
@@ -94,8 +94,9 @@ function Index() {
             </sup>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-            Where technology and business meet innovation, art and fashion. A global platform bringing innovators,
-            founders, investors and creators together, from Africa to the United Kingdom and beyond.
+            A globally recognised technology and innovation platform bringing together innovators, entrepreneurs,
+            researchers, technology leaders, investors, businesses and policymakers, from Africa to the United Kingdom
+            and beyond.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8"><Link to="/about">Register interest <ArrowRight /></Link></Button>
@@ -135,7 +136,7 @@ function Index() {
 
       {/* Upcoming event gallery */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
-        <SectionHeading number="01" label="Upcoming events" title={<>Our upcoming <span className="text-accent">innovation tech summit.</span></>} description="Technology, enterprise and new ideas on one global stage." />
+        <SectionHeading number="01" label="Upcoming events" title={<>Our upcoming <span className="text-accent">innovation tech summit.</span></>} description="Where ideas move beyond conversations into practical solutions." />
         <div className="grid gap-5 md:grid-cols-3">
           <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
             <img src={pitch} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
@@ -151,19 +152,6 @@ function Index() {
             <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">VX Tech & Business Summit</h3>
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
           </a>
-          {[
-            { img: pitch, alt: "Engineering illustration of robotics prototypes in a laboratory", t: "VX Innovation Conference", d: "Robotics, engineering & emerging technology" },
-            { img: networking, alt: "Business presentation and discussion with a seated audience", t: "VX Business & Innovation Forum", d: "Founders and investors" },
-          ].map((e, i) => (
-            <article key={e.t} className="editorial-card group overflow-hidden">
-              <div className="overflow-hidden"><img src={e.img} alt={e.alt} loading="lazy" className="img-zoom aspect-[3/2] w-full object-cover" /></div>
-              <div className="border-t border-border p-6 sm:p-7">
-                <p className="font-mono text-xs text-muted-foreground">0{i + 2} · Dates to be announced</p>
-                <h3 className="mt-4 font-display-x text-2xl sm:text-3xl">{e.t}</h3>
-                <p className="mt-3 text-sm text-accent">{e.d}</p>
-              </div>
-            </article>
-          ))}
         </div>
         <p className="mt-6 text-sm text-muted-foreground">Keynote voices for the upcoming summit will be announced here.</p>
       </section>
@@ -234,9 +222,11 @@ function Index() {
           <p className="section-label mb-5"><span className="text-accent">05</span>Global outreach</p>
           <h2 className="font-display-x text-4xl md:text-5xl">One stage, <span className="text-accent">every</span> part of the world.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            VX is a global conference platform. Our summits and conferences reach audiences across Africa, the United
-            Kingdom and every region in between, connecting local talent with worldwide conversations. Between events,
-            we share interviews, updates and discussions on social media.
+            VX is a global conference platform where people showcase emerging technologies, exchange knowledge, build
+            partnerships, discover opportunities, launch products and influence the future of their industries. Our
+            tech conferences and business summits reach audiences across Africa, the United Kingdom and every region
+            in between, creating opportunities for emerging innovators and underrepresented technology ecosystems to
+            join global conversations.
           </p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {[["Showcase", "Launch products and emerging technology"], ["Connect", "Meet investors, partners and policymakers"], ["Follow", "Live coverage across our social channels"]].map(([t, d]) => (
@@ -266,7 +256,7 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background to-background/40" />
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="font-display-hero max-w-3xl text-4xl md:text-7xl">Speak. Exhibit. <span className="text-accent">Partner.</span></h2>
-          <p className="mt-6 max-w-xl text-lg text-foreground/75">Be part of the next VX Tech & Business Summit.</p>
+          <p className="mt-6 max-w-xl text-lg text-foreground/75">Be part of the next VX tech conferences and business summits.</p>
           <Button asChild size="lg" className="mt-10 h-12 rounded-sm"><Link to="/about">Get involved <ArrowRight /></Link></Button>
         </div>
       </section>
