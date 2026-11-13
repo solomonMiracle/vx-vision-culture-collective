@@ -1,8 +1,14 @@
-import tech from "@/assets/events/tech-expo.jpg";
-import business from "@/assets/events/business-panel.jpg";
-import innovation from "@/assets/events/innovation-pitch.jpg";
-import art from "@/assets/events/art-installation.jpg";
-import fashion from "@/assets/events/fashion-runway.jpg";
+import techPhoto from "@/assets/photos/tech_keynote.jpg.asset.json";
+import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
+import innovationPhoto from "@/assets/photos/startup_pitch.jpg.asset.json";
+import artPhoto from "@/assets/photos/gallery_discussion.jpg.asset.json";
+import fashionPhoto from "@/assets/photos/fashion_portrait.jpg.asset.json";
+
+const tech = techPhoto.url;
+const business = businessPhoto.url;
+const innovation = innovationPhoto.url;
+const art = artPhoto.url;
+const fashion = fashionPhoto.url;
 
 export type Pillar = {
   image: string;

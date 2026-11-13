@@ -6,3 +6,6 @@
 - [x] Give each team group its own colour identity on the Team page (Leadership red, Publicity gold, Tech blue, Events & Partnerships teal); verify and commit.
 - [x] Study the FM Summit London homepage, compare with VX, apply improvements (hero date/venue strip, Who should attend, team teaser added).
 - [ ] Waiting on the user: summit flyer/brochure PDF, Eventbrite event link and ticket prices, exact Manchester venue name, agenda/schedule, confirmed speaker list, social media handles. Then add brochure download, pass pricing, agenda overview, speakers section, venue guide and social links.
+- [x] Add ASSET Conference keynote voices to the homepage, replace generated images with real photos, add key figures strip.
+- [x] Chair profile: drop "First Class"; Dr. Mfonobong: title Dr., remove postdoctoral researcher mentions.
+- [ ] Waiting on the user: Dr. Sunday Ekpo's preferred headline and bio text.

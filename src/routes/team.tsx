@@ -47,15 +47,15 @@ const groups: { title: string; members: Member[] }[] = [
       note: "Founder & CEO, VizionMinds Technology Group · Contributing expert, IEEE P3718",
       photo: miraclePhoto.url,
       bio: [
-        "Miracle Agholor is a UK based deep tech entrepreneur, AI systems researcher and author with over nine years of experience across artificial intelligence, telecommunications, IoT and regulated digital services. He is the Founder and Chief Executive Officer of VizionMinds Ltd, a UK incorporated company building agentic AI systems and AI enabled decision infrastructure, and Co-Founder of Vision Labs Ltd in Nigeria.",
+        "Miracle Agholor is a UK based deep tech entrepreneur, technology leader and author with over nine years of experience across artificial intelligence, telecommunications, IoT and regulated digital services. He is the Founder and Chief Executive Officer of VizionMinds Ltd, a UK incorporated company building agentic AI systems and AI enabled decision infrastructure, and Co-Founder of Vision Labs Ltd in Nigeria.",
         "He sits as a contributing expert on IEEE P3718, the IEEE standard for hardware security covering attack landscape and protection requirements. His contribution centres on AI assisted security assessment, deployment specific profiles for IoT, edge and Open RAN hardware, assurance for AI enabled hardware, and governance that turns ratings into practical requirements for regulators, procurers and growing businesses.",
         "He leads the AI and Data workstream on the PEST-SHIELD Horizon Europe Research and Innovation Action proposal, a €6 million programme across 11 partners, and advises awarded projects including the Innovate UK hybrid RF and FSO low noise amplifier for Wi-Fi 7 with TISG Ltd, the British Council AgroSolar ASTIC programme with the University of Uyo, and the Horizon Europe EIC Pathfinder EcoSentinel project with Manchester Metropolitan University. He is also a Technical Project Specialist at TISG Ltd.",
         "His research spans agentic AI systems, Open RAN and 6G resilience, IoT energy autonomy and digital trust. He has published first author and sole author papers in IEEE venues and at the ASSET conference, has five further first author papers in preparation for the MDPI Telecom Special Issue, and is the author of two books on agentic intelligence and responsible innovation.",
-        "He holds a First Class BSc (Hons) in Applied Computing from the University of East London and is a Professional Member of the British Computer Society. He sits on the Planning and Technical Programme Committee of the IEEE affiliated ASSET conference, has keynoted the ASSET Technical Programme and spoken at the European Microwave International Conference and Innovate UK, and received the Africa Under 40 CEOs Award in 2025.",
+        "He is a Professional Member of the British Computer Society. He sits on the Planning and Technical Programme Committee of the IEEE affiliated ASSET conference, has keynoted the ASSET Technical Programme and spoken at the European Microwave International Conference and Innovate UK, and received the Africa Under 40 CEOs Award in 2025.",
       ],
       stats: [
         { value: "9+", label: "Years across AI, telecoms, IoT and digital services" },
-        { value: "1st Class", label: "BSc Applied Computing, University of East London" },
+        { value: "CEO", label: "Founder and Chief Executive Officer, VizionMinds Technology Group" },
         { value: "MBCS", label: "Professional Member, British Computer Society" },
         { value: "2025", label: "Africa Under 40 CEOs Award" },
       ],
@@ -132,13 +132,13 @@ const groups: { title: string; members: Member[] }[] = [
   ] },
   { title: "Tech Team", members: [
     {
-      name: "Mfonobong Charles Uko",
+      name: "Dr. Mfonobong Charles Uko",
       role: "Head of Technology",
-      note: "Chief Technology Officer, TISG Ltd · Postdoctoral Research Fellow, Manchester Metropolitan University",
+      note: "Chief Technology Officer, TISG Ltd",
       photo: mfonobongPhoto.url,
       bio: [
-        "Mfonobong Charles Uko is an RF engineer, researcher and technologist based in the United Kingdom. He works across radio frequency design, antenna design, Internet of Things systems and the convergence of satellite and cellular networks, turning research prototypes into hardware that can be built, tested and deployed.",
-        "He holds a B.Eng in Electrical and Electronic Engineering from the University of Uyo in Nigeria and an MSc by Research from Manchester Metropolitan University, where his work covered a switchable wideband receiver front end for 5G and satellite applications, combining X band and K/Ka band low noise amplifiers with a broadband pHEMT switch. He has since continued at the university as a Postdoctoral Research Fellow with the Communication and Space Systems Engineering Research Team.",
+        "Dr. Mfonobong Charles Uko is an RF engineer and technology leader based in the United Kingdom. He works across radio frequency design, antenna design, Internet of Things systems and the convergence of satellite and cellular networks, turning research prototypes into hardware that can be built, tested and deployed.",
+        "He holds a B.Eng in Electrical and Electronic Engineering from the University of Uyo in Nigeria and an MSc by Research from Manchester Metropolitan University, where his work covered a switchable wideband receiver front end for 5G and satellite applications, combining X band and K/Ka band low noise amplifiers with a broadband pHEMT switch.",
         "He is the Chief Technology Officer of TISG Ltd in Manchester, where he leads technology strategy and research and development, directs engineering teams working on RF sensing, edge intelligence and digital twins, manages technical partnerships with academic and industry collaborators, and translates prototype results into product specifications for scalable deployment.",
         "His research spans low noise amplifier and receiver front end design, adaptive beamforming for millimetre wave 5G MIMO antennas, passive RFID energy harvesting, hybrid RF and photovoltaic harvesting for low power IoT, satellite and cellular convergence below 6 GHz and in the millimetre wave bands, and multiband slotted antennas for biosensing. His work has appeared in IEEE Access, IEEE WAMICON, the IEEE-APS Topical Conference on Antennas and Propagation in Wireless Communications, Technologies, Discover Electronics and the International Review of Aerospace Engineering.",
         "He has around 57 research publications to his name with an h-index of 14 and close to 500 citations, and his most cited work is the hybrid power divider and combiner for passive RFID tag wireless energy harvesting published in IEEE Access.",
@@ -151,7 +151,6 @@ const groups: { title: string; members: Member[] }[] = [
       ],
       roles: [
         { label: "TISG Ltd", detail: "Chief Technology Officer, Manchester. Leads technology strategy, research and development, engineering teams and technical partnerships" },
-        { label: "Manchester Metropolitan University", detail: "Postdoctoral Research Fellow, Communication and Space Systems Engineering Research Team" },
         { label: "SmOp Cleantech", detail: "Radio Frequency Engineer, RF sensor systems and energy harvesting" },
         { label: "Research focus", detail: "RF and antenna design, 5G and 6G satellite and cellular convergence, low noise amplifiers, adaptive beamforming, RFID energy harvesting and biosensing" },
       ],

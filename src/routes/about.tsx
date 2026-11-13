@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
-import panel from "@/assets/events/networking.jpg";
+import panelPhoto from "@/assets/photos/conference_audience.jpg.asset.json";
+
+const panel = panelPhoto.url;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
