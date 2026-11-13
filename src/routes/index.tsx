@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mic, Presentation, Users, Radio } from "lucide-react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
+import heroVideo from "@/assets/events/summit-crowd.mp4.asset.json";
 import audiencePhoto from "@/assets/photos/conference_audience.jpg.asset.json";
 import micPhoto from "@/assets/photos/stage_microphone.jpg.asset.json";
 import workspacePhoto from "@/assets/photos/innovation_workspace.jpg.asset.json";
@@ -75,7 +76,16 @@ function Index() {
     <>
       {/* Hero */}
       <section className="relative isolate -mt-px overflow-hidden">
-        <img src={hero} alt="Keynote audience at a technology summit" className="hero-drift absolute inset-0 -z-10 h-full w-full object-cover" />
+        <video
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          src={heroVideo.url}
+          poster={hero}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label="Audience under stage lights at a technology summit"
+        />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[min(760px,78svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:pb-16 sm:pt-28">
