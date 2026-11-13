@@ -106,11 +106,11 @@ function Index() {
 
       {/* Formats */}
       <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
-        <div className="grid border border-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {formats.map(({ icon: Icon, t, d }, i) => (
-            <div key={t} className="group flex min-h-64 flex-col border-border p-7 transition-colors hover:bg-card max-lg:border-b sm:odd:border-r lg:border-r lg:last:border-r-0 md:p-9">
-              <div className="flex items-start justify-between"><span className="font-mono text-xs text-accent">0{i + 1}</span><Icon className="h-5 w-5 text-foreground/70 transition-colors group-hover:text-accent" strokeWidth={1.5} /></div>
-              <h2 className="mt-auto pt-12 font-display-x text-2xl">{t}</h2>
+            <div key={t} className={`editorial-card group flex min-h-64 flex-col p-7 transition-colors hover:bg-card md:p-9 ${i === 0 ? "relative isolate overflow-hidden lg:col-span-2 lg:row-span-2" : i === 3 ? "lg:col-span-2" : ""}`}>
+              {i === 0 && (<><img src={pitch} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover" /><div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/20" /></>)}<div className="flex items-start justify-between"><span className="font-mono text-xs text-accent">0{i + 1}</span><Icon className="h-5 w-5 text-foreground/70 transition-colors group-hover:text-accent" strokeWidth={1.5} /></div>
+              <h2 className={`mt-auto pt-12 font-display-x ${i === 0 ? "text-4xl md:text-5xl" : "text-2xl"}`}>{t}</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
