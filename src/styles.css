@@ -273,3 +273,12 @@
   animation: vx-drift 24s ease-in-out infinite alternate;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
+
+/* Techie key figures carousel */
+@keyframes tech-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tech-marquee-track { animation: tech-marquee 28s linear infinite; }
+.tech-marquee:hover .tech-marquee-track { animation-play-state: paused; }
+.tech-marquee::before, .tech-marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4rem; z-index: 1; pointer-events: none; }
+.tech-marquee::before { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
+.tech-marquee::after { right: 0; background: linear-gradient(to left, var(--ink), transparent); }
+@media (prefers-reduced-motion: reduce) { .tech-marquee-track { animation: none; } }

@@ -102,16 +102,6 @@ function Index() {
             <Button asChild variant="outline" size="lg" className="h-12 rounded-sm bg-transparent px-4 sm:px-8"><Link to="/about">Partner with VX <ArrowUpRight /></Link></Button>
           </div>
         </div>
-        {/* Date and venue strip, in the spirit of the big summit homepages. */}
-        <div className="relative border-t border-border/60 bg-primary text-primary-foreground">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-6 py-3.5 font-mono text-[0.7rem] uppercase tracking-wider">
-            <span>10 December 2026</span>
-            <span aria-hidden>·</span>
-            <span>Manchester, UK</span>
-            <span aria-hidden className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline">Building Trust in an AI Driven World</span>
-          </div>
-        </div>
       </section>
 
       {/* Formats */}
@@ -127,40 +117,39 @@ function Index() {
         </div>
       </section>
 
-      {/* Key figures */}
-      <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
-        <dl className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.l} className="bg-background p-6 md:p-8">
-              <dt className="sr-only">{s.l}</dt>
-              <dd className="font-display-hero text-4xl text-accent md:text-6xl">{s.v}</dd>
-              <dd className="mt-2 text-sm text-muted-foreground">{s.l}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* Key figures carousel */}
+      <section className="pt-16 md:pt-20" aria-label="Key figures">
+        <div className="tech-marquee relative overflow-hidden border-y border-border bg-ink">
+          <div className="tech-marquee-track flex w-max">
+            {[...stats, ...stats, ...stats, ...stats].map((s, i) => (
+              <div key={i} aria-hidden={i >= stats.length} className="flex items-center gap-5 border-r border-border px-8 py-7 md:px-12">
+                <span className="font-mono text-[0.65rem] text-accent">[{String((i % stats.length) + 1).padStart(2, "0")}]</span>
+                <span className="font-display-hero text-4xl text-primary md:text-5xl">{s.v}</span>
+                <span className="max-w-[11rem] font-mono text-xs uppercase leading-snug tracking-wider text-muted-foreground">{s.l}</span>
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Upcoming event gallery */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
         <SectionHeading number="01" label="Upcoming events" title={<>Our upcoming <span className="text-accent">innovation tech summit.</span></>} description="Technology, enterprise and new ideas on one global stage." />
-        <div className="grid gap-5 md:grid-cols-2">
-          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="editorial-card group overflow-hidden md:col-span-2">
-            <div className="relative overflow-hidden">
-              <img src={expo} alt="Engineering illustration of robotics and electronics at a technology expo" loading="lazy" width={1536} height={1024} className="img-zoom aspect-[4/3] w-full object-cover sm:aspect-[16/7]" />
-              <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-ink/80 to-transparent p-5 sm:p-8">
-                <img src={logo.url} alt="VX" className="h-10 w-auto sm:h-14" />
-                <span className="event-status bg-ink/80 text-foreground">Manchester · 10 December 2026</span>
-              </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
+            <img src={pitch} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 to-ink/40" />
+            <div className="flex items-start justify-between gap-4">
+              <img src={logo.url} alt="VX" className="h-9 w-auto" />
+              <span className="event-status bg-ink/80 text-foreground">Flyer coming soon</span>
             </div>
-            <div className="flex flex-col gap-6 border-t border-border p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
-              <div className="max-w-3xl">
-                <p className="section-label mb-4">01 · Technology, Business & Innovation</p>
-                <h3 className="font-display-x text-3xl sm:text-4xl lg:text-5xl">VX Tech & Business Summit</h3>
-                <p className="mt-4 text-lg text-accent">Building Trust in an AI Driven World</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">AI governance, responsible innovation and the ideas shaping our future.</p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-foreground">Register on Eventbrite <ArrowUpRight className="h-5 w-5 text-accent" /></span>
+            <div className="my-6 flex flex-1 items-center justify-center rounded-sm border border-dashed border-foreground/30">
+              <p className="font-mono text-xs uppercase tracking-widest text-foreground/60">Official flyer</p>
             </div>
+            <p className="font-mono text-xs text-muted-foreground">01 · Manchester · 10 December 2026</p>
+            <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">VX Tech & Business Summit</h3>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
           </a>
           {[
             { img: pitch, alt: "Engineering illustration of robotics prototypes in a laboratory", t: "VX Innovation Conference", d: "Robotics, engineering & emerging technology" },
