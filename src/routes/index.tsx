@@ -6,6 +6,10 @@ import networking from "@/assets/events/networking.jpg";
 import pitch from "@/assets/events/innovation-pitch.jpg";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import logo from "@/assets/vx-logo.png.asset.json";
+import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
+import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
+import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
+import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { MeaningLine } from "@/components/MeaningLine";
 import { pillars } from "@/lib/pillars";
@@ -34,6 +38,22 @@ const formats = [
   { icon: Radio, t: "Social & Media", d: "Live coverage, interviews and stories across our social channels." },
 ];
 
+const attendees = [
+  { t: "Founders & startups", d: "Showcase products, meet investors and find partners." },
+  { t: "Investors & venture capital", d: "Meet vetted founders and track emerging sectors." },
+  { t: "Technology & business leaders", d: "Exchange ideas on AI, innovation and growth." },
+  { t: "Policymakers & regulators", d: "Shape the conversations on governance and trust." },
+  { t: "Researchers & academics", d: "Present work and connect research with industry." },
+  { t: "Creatives & fashion houses", d: "Explore where technology meets art, culture and fashion." },
+];
+
+const leadership = [
+  { name: "Miracle Agholor", role: "Chair", photo: miraclePhoto.url },
+  { name: "Michael Ejim", role: "Vice Chair", photo: michaelPhoto.url },
+  { name: "Oluchi Imoh", role: "General Secretary", photo: oluchiPhoto.url },
+  { name: "Miriam Ejim", role: "Finance Director", photo: miriamPhoto.url },
+];
+
 function Index() {
   return (
     <>
@@ -54,6 +74,16 @@ function Index() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8"><Link to="/about">Register interest <ArrowRight /></Link></Button>
             <Button asChild variant="outline" size="lg" className="h-12 rounded-sm bg-transparent px-4 sm:px-8"><Link to="/about">Partner with VX <ArrowUpRight /></Link></Button>
+          </div>
+        </div>
+        {/* Date and venue strip, in the spirit of the big summit homepages. */}
+        <div className="relative border-t border-border/60 bg-primary text-primary-foreground">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-6 py-3.5 font-mono text-[0.7rem] uppercase tracking-wider">
+            <span>10 December 2026</span>
+            <span aria-hidden>·</span>
+            <span>Manchester, UK</span>
+            <span aria-hidden className="hidden sm:inline">·</span>
+            <span className="hidden sm:inline">Building Trust in an AI Driven World</span>
           </div>
         </div>
       </section>
@@ -129,11 +159,47 @@ function Index() {
         </div>
       </section>
 
+      {/* Who should attend */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <SectionHeading number="03" label="Who should attend" title={<>Built for the people <span className="text-accent">shaping what comes next.</span></>} description="Every VX gathering is curated for senior conversations across technology, business and the creative industries." />
+        <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {attendees.map((a, i) => (
+            <div key={a.t} className="bg-background p-7 transition-colors hover:bg-card md:p-8">
+              <p className="font-mono text-xs text-accent">0{i + 1}</p>
+              <h3 className="mt-4 font-display-x text-xl">{a.t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Leadership teaser */}
+      <section className="border-t border-border py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading number="04" label="The team" title={<>The people behind <span className="text-accent">the stage.</span></>} description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa." />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {leadership.map((m, i) => (
+              <Link key={m.name} to="/team" className="group relative overflow-hidden rounded-sm border border-border">
+                <img src={m.photo} alt={m.name} loading="lazy" className="img-zoom aspect-[4/5] w-full object-cover object-top" />
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/95 via-ink/30 to-transparent p-5">
+                  <p className="font-mono text-xs text-accent">0{i + 1}</p>
+                  <h3 className="mt-1 font-display-x text-xl">{m.name}</h3>
+                  <p className="text-sm text-foreground/75">{m.role}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <Link to="/team" className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+            Meet the full team <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
       {/* Social / why */}
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <img src={networking} alt="Networking at a VX conference" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
         <div>
-          <p className="section-label mb-5"><span className="text-accent">03</span>Global outreach</p>
+          <p className="section-label mb-5"><span className="text-accent">05</span>Global outreach</p>
           <h2 className="font-display-x text-4xl md:text-5xl">One stage, <span className="text-accent">every</span> part of the world.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             VX is a global conference platform. Our summits and conferences reach audiences across Africa, the United
