@@ -1,12 +1,12 @@
-import techPhoto from "@/assets/photos/tech_keynote.jpg.asset.json";
+import techPhoto from "@/assets/photos/robotics_lab.jpg";
 import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
-import innovationPhoto from "@/assets/photos/startup_pitch.jpg.asset.json";
-import artPhoto from "@/assets/photos/gallery_discussion.jpg.asset.json";
-import fashionPhoto from "@/assets/photos/fashion_portrait.jpg.asset.json";
+import innovationPhoto from "@/assets/photos/engineering_expo.jpg";
+import artPhoto from "@/assets/photos/art_painting.jpg.asset.json";
+import fashionPhoto from "@/assets/photos/fashion_studio.jpg.asset.json";
 
-const tech = techPhoto.url;
+const tech = techPhoto;
 const business = businessPhoto.url;
-const innovation = innovationPhoto.url;
+const innovation = innovationPhoto;
 const art = artPhoto.url;
 const fashion = fashionPhoto.url;
 

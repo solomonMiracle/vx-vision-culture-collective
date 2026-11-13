@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Mic, Presentation, Users, Radio } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio } from "lucide-react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import audiencePhoto from "@/assets/photos/conference_audience.jpg.asset.json";
-import micPhoto from "@/assets/photos/stage_microphone.jpg.asset.json";
-import workspacePhoto from "@/assets/photos/innovation_workspace.jpg.asset.json";
+import engineeringExpo from "@/assets/photos/engineering_expo.jpg";
+import roboticsLab from "@/assets/photos/robotics_lab.jpg";
 import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
-import { speakers } from "@/lib/speakers";
 import logo from "@/assets/vx-logo.png.asset.json";
 import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
@@ -35,23 +34,22 @@ export const Route = createFileRoute("/")({
 });
 
 const hero = heroPhoto.url;
-const expo = audiencePhoto.url;
-const pitch = micPhoto.url;
-const networking = workspacePhoto.url;
+const expo = engineeringExpo;
+const pitch = roboticsLab;
+const networking = businessPhoto.url;
 const social = businessPhoto.url;
 
 const stats = [
   { v: "3", l: "Continents in our network" },
   { v: "5", l: "Programme pillars" },
-  { v: "20+", l: "Keynote voices and technical supporters" },
   { v: "1", l: "Global stage, Manchester 2026" },
 ];
 
 const formats = [
-  { icon: Mic, t: "Tech & Business Summits", d: "Flagship keynotes from the leaders shaping AI, fintech and emerging tech." },
-  { icon: Presentation, t: "Conferences", d: "Programmes, panels and workshops across our five pillars." },
-  { icon: Users, t: "Expos & Pitches", d: "Startups demo products and pitch to investors on stage." },
-  { icon: Radio, t: "Social & Media", d: "Live coverage, interviews and stories across our social channels." },
+  { image: expo, icon: Cpu, t: "Tech & Business Summits", d: "Flagship keynotes from the leaders shaping AI, fintech and emerging tech." },
+  { image: pitch, icon: Presentation, t: "Conferences", d: "Programmes, panels and workshops across our five pillars." },
+  { image: networking, icon: Users, t: "Expos & Pitches", d: "Startups demo products and pitch to investors on stage." },
+  { image: audiencePhoto.url, icon: Radio, t: "Social & Media", d: "Live coverage, interviews and stories across our social channels." },
 ];
 
 const attendees = [
@@ -119,9 +117,9 @@ function Index() {
       {/* Formats */}
       <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {formats.map(({ icon: Icon, t, d }, i) => (
-            <div key={t} className={`editorial-card group flex min-h-64 flex-col p-7 transition-colors hover:bg-card md:p-9 ${i === 0 ? "relative isolate overflow-hidden lg:col-span-2 lg:row-span-2" : i === 3 ? "lg:col-span-2" : ""}`}>
-              {i === 0 && (<><img src={pitch} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover" /><div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/20" /></>)}<div className="flex items-start justify-between"><span className="font-mono text-xs text-accent">0{i + 1}</span><Icon className="h-5 w-5 text-foreground/70 transition-colors group-hover:text-accent" strokeWidth={1.5} /></div>
+          {formats.map(({ image, icon: Icon, t, d }, i) => (
+            <div key={t} className={`editorial-card group relative isolate overflow-hidden flex min-h-64 flex-col p-7 md:p-9 ${i === 0 ? "lg:col-span-2 lg:row-span-2" : i === 3 ? "lg:col-span-2" : ""}`}>
+              <img src={image} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover" /><div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/10" /><div className="flex items-start justify-between"><span className="font-mono text-xs text-accent">0{i + 1}</span><Icon className="h-5 w-5 text-foreground/70 transition-colors group-hover:text-accent" strokeWidth={1.5} /></div>
               <h2 className={`mt-auto pt-12 font-display-x ${i === 0 ? "text-4xl md:text-5xl" : "text-2xl"}`}>{t}</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{d}</p>
             </div>
@@ -131,7 +129,7 @@ function Index() {
 
       {/* Key figures */}
       <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
-        <dl className="grid grid-cols-2 gap-px border border-border bg-border lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.l} className="bg-background p-6 md:p-8">
               <dt className="sr-only">{s.l}</dt>
@@ -142,68 +140,49 @@ function Index() {
         </dl>
       </section>
 
-      {/* Upcoming */}
+      {/* Upcoming event gallery */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
-        <SectionHeading number="01" label="Upcoming events" title={<>Our next <span className="text-accent">gathering.</span></>} description="Dates and venues are announced first on our social channels." />
-        <div className="grid gap-5 md:grid-cols-6">
-          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="group relative overflow-hidden rounded-sm border border-border md:col-span-6">
-            <img src={expo} alt="VX Tech and Business Summit expo" loading="lazy" className="img-zoom aspect-[4/5] w-full object-cover sm:aspect-[16/8]" />
-            <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/95 via-ink/40 to-transparent p-6 md:p-10">
-              <span className="flex items-start justify-between">
-                <span className="event-status"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Flagship summit · Live</span>
-                <ArrowUpRight className="h-6 w-6 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs text-accent">01 · Manchester, UK · 10 December 2026</p>
-                <h3 className="mt-3 font-display-x text-3xl md:text-5xl">VX Tech & Business Summit</h3>
-                <p className="mt-3 text-lg font-medium">Building Trust in an AI Driven World</p>
-                <p className="mt-2 hidden text-sm leading-relaxed text-foreground/75 sm:block">Exploring AI governance, responsible innovation, ethics and regulatory frameworks for the safe, transparent and accountable development of artificial intelligence across sectors.</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
+        <SectionHeading number="01" label="Upcoming events" title={<>Our upcoming <span className="text-accent">innovation tech summit.</span></>} description="Technology, enterprise and new ideas on one global stage." />
+        <div className="grid gap-5 md:grid-cols-2">
+          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="editorial-card group overflow-hidden md:col-span-2">
+            <div className="relative overflow-hidden">
+              <img src={expo} alt="Engineering illustration of robotics and electronics at a technology expo" loading="lazy" width={1536} height={1024} className="img-zoom aspect-[4/3] w-full object-cover sm:aspect-[16/7]" />
+              <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-ink/80 to-transparent p-5 sm:p-8">
+                <img src={logo.url} alt="VX" className="h-10 w-auto sm:h-14" />
+                <span className="event-status bg-ink/80 text-foreground">Manchester · 10 December 2026</span>
               </div>
+            </div>
+            <div className="flex flex-col gap-6 border-t border-border p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+              <div className="max-w-3xl">
+                <p className="section-label mb-4">01 · Technology, Business & Innovation</p>
+                <h3 className="font-display-x text-3xl sm:text-4xl lg:text-5xl">VX Tech & Business Summit</h3>
+                <p className="mt-4 text-lg text-accent">Building Trust in an AI Driven World</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">AI governance, responsible innovation and the ideas shaping our future.</p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-foreground">Register on Eventbrite <ArrowUpRight className="h-5 w-5 text-accent" /></span>
             </div>
           </a>
           {[
-            { img: pitch, t: "VX Innovation Conference", d: "Pitches, research & policy" },
-            { img: networking, t: "VX Business & Investor Forum", d: "Founders and investors" },
+            { img: pitch, alt: "Engineering illustration of robotics prototypes in a laboratory", t: "VX Innovation Conference", d: "Robotics, engineering & emerging technology" },
+            { img: networking, alt: "Business presentation and discussion with a seated audience", t: "VX Business & Innovation Forum", d: "Founders and investors" },
           ].map((e, i) => (
-            <article key={e.t} className="group relative overflow-hidden rounded-sm border border-border md:col-span-3">
-              <img src={e.img} alt={e.t} loading="lazy" className="img-zoom aspect-[4/3] w-full object-cover" />
-              <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-ink/95 via-ink/30 to-transparent p-6">
-                <span className="font-mono text-xs text-foreground/70">0{i + 2} · Dates to be announced</span>
-                <div><h3 className="font-display-x text-2xl md:text-3xl">{e.t}</h3><p className="mt-1 text-sm text-accent">{e.d}</p></div>
+            <article key={e.t} className="editorial-card group overflow-hidden">
+              <div className="overflow-hidden"><img src={e.img} alt={e.alt} loading="lazy" className="img-zoom aspect-[3/2] w-full object-cover" /></div>
+              <div className="border-t border-border p-6 sm:p-7">
+                <p className="font-mono text-xs text-muted-foreground">0{i + 2} · Dates to be announced</p>
+                <h3 className="mt-4 font-display-x text-2xl sm:text-3xl">{e.t}</h3>
+                <p className="mt-3 text-sm text-accent">{e.d}</p>
               </div>
             </article>
           ))}
         </div>
-      </section>
-
-      {/* Keynote voices */}
-      <section id="speakers" className="border-t border-border py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="02" label="Keynote voices" title={<>Our big names and <span className="text-accent">technical supporters.</span></>} description="Founders, industry leaders and world renowned professors from the ASSET Conference network who stand behind VX and its stage." />
-          <div className="grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-3 lg:grid-cols-4">
-            {speakers.map((s) => (
-              <article key={s.name} className="group flex flex-col bg-background">
-                <div className="overflow-hidden">
-                  <img src={s.photo} alt={s.name} loading="lazy" className="img-zoom aspect-square w-full object-cover object-top grayscale transition duration-500 group-hover:grayscale-0" />
-                </div>
-                <div className="flex flex-1 flex-col p-4 md:p-5">
-                  <h3 className="font-display-x text-base md:text-lg">{s.name}</h3>
-                  <p className="mt-1 text-xs font-medium text-accent md:text-sm">{s.title}</p>
-                  <p className="text-xs text-foreground/70 md:text-sm">{s.org}</p>
-                  <p className="mt-3 hidden text-sm leading-relaxed text-muted-foreground sm:block">{s.bio}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-muted-foreground">With thanks to the <a href="https://assetgrp.org/" target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-4 hover:underline">ASSET Conference</a> community.</p>
-        </div>
+        <p className="mt-6 text-sm text-muted-foreground">Keynote voices for the upcoming summit will be announced here.</p>
       </section>
 
       {/* Pillars */}
       <section className="border-y border-border bg-ink py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="03" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} description="Our programme brings together five areas of expertise, connecting technology with business and creative practice." />
+          <SectionHeading number="02" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} description="Our programme brings together five areas of expertise, connecting technology with business and creative practice." />
           <div className="grid gap-5 md:grid-cols-6">
             {pillars.map((p, i) => (
               <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className={`group relative overflow-hidden rounded-sm border border-border ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
@@ -225,7 +204,7 @@ function Index() {
 
       {/* Who should attend */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <SectionHeading number="04" label="Who should attend" title={<>Built for the people <span className="text-accent">shaping what comes next.</span></>} description="Every VX gathering is curated for senior conversations across technology, business and the creative industries." />
+        <SectionHeading number="03" label="Who should attend" title={<>Built for the people <span className="text-accent">shaping what comes next.</span></>} description="Every VX gathering is curated for senior conversations across technology, business and the creative industries." />
         <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {attendees.map((a, i) => (
             <div key={a.t} className="bg-background p-7 transition-colors hover:bg-card md:p-8">
@@ -240,7 +219,7 @@ function Index() {
       {/* Leadership teaser */}
       <section className="border-t border-border py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="05" label="The team" title={<>The people behind <span className="text-accent">the stage.</span></>} description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa." />
+          <SectionHeading number="04" label="The team" title={<>The people behind <span className="text-accent">the stage.</span></>} description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {leadership.map((m, i) => (
               <Link key={m.name} to="/team" className="group relative overflow-hidden rounded-sm border border-border">
@@ -263,7 +242,7 @@ function Index() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <img src={social} alt="Presentation and discussion at a VX session" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
         <div>
-          <p className="section-label mb-5"><span className="text-accent">06</span>Global outreach</p>
+          <p className="section-label mb-5"><span className="text-accent">05</span>Global outreach</p>
           <h2 className="font-display-x text-4xl md:text-5xl">One stage, <span className="text-accent">every</span> part of the world.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             VX is a global conference platform. Our summits and conferences reach audiences across Africa, the United

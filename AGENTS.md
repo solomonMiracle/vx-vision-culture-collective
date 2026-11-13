@@ -32,3 +32,4 @@ use the editor.
 ## Presentation rules
 
 - Use the shared SectionHeading and editorial-card styles for content sections and repeated cards so the numbered, outlined presentation stays consistent across VX pages.
+- Keep pillar imagery in the shared pillar data so the homepage and each pillar page show the same subject specific gallery image.

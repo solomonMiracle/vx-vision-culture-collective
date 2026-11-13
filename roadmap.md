@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Remove public supporter profiles and claims; refresh event and pillar images into a subject specific gallery.
+
 - [x] Research VizionMinds section and card designs.
 - [x] Adapt the card and section styling across VX while preserving its branding, event imagery and content.
 - [x] Verify navigation and layouts on desktop and mobile.
@@ -9,4 +11,4 @@
 - [x] Add ASSET Conference keynote voices to the homepage, replace generated images with real photos, add key figures strip.
 - [x] Chair profile: drop "First Class"; Dr. Mfonobong: title Dr., remove postdoctoral researcher mentions.
 - [x] Dr. Sunday headline set, moved into Leadership and homepage; new photo for Dr. Mfonobong.
-- [ ] Waiting on the user: new font, colour and homepage layout choices; then add a real conference background video.
+- [x] Apply chosen fonts, colours and homepage layout; restore the earlier stage video as requested.
