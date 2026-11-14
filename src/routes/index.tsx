@@ -7,6 +7,7 @@ import engineeringExpo from "@/assets/photos/engineering_expo.jpg";
 import roboticsLab from "@/assets/photos/robotics_lab.jpg";
 import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
 import logo from "@/assets/vx-logo.png.asset.json";
+import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
 import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
 import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
 import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
@@ -169,17 +170,20 @@ function Index() {
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 to-ink/40" />
             <div className="flex items-start justify-between gap-4">
               <img src={logo.url} alt="VX" className="h-9 w-auto" />
-              <span className="event-status bg-ink/80 text-foreground">Flyer coming soon</span>
+              <span className="event-status bg-ink/80 text-foreground">Official flyer</span>
             </div>
-            <div className="my-6 flex flex-1 items-center justify-center rounded-sm border border-dashed border-foreground/30">
-              <p className="font-mono text-xs uppercase tracking-widest text-foreground/60">Official flyer</p>
-            </div>
+            <img
+              src={flyer.url}
+              alt="Official flyer for the VX International Tech Conference UK, 10 December 2026, Manchester"
+              loading="lazy"
+              className="my-6 max-h-96 w-full flex-1 rounded-sm border border-foreground/20 object-contain"
+            />
             <p className="font-mono text-xs text-muted-foreground">01 · Manchester · 10 December 2026</p>
-            <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">VX Tech & Business Summit</h3>
+            <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">VX International Tech Conference UK</h3>
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
           </a>
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">Keynote voices for the upcoming summit will be announced here.</p>
+        <p className="mt-6 text-sm text-muted-foreground">Registration is free. Secure your place on Eventbrite.</p>
       </section>
 
       {/* Pillars */}
