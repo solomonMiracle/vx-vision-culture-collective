@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Research Engr. Stanislus Tochukwu Ukwuani and add his supplied portrait, professional biography, ASSET contributions and source links to the Team page; verify desktop and phone.
+
 - [x] Remove public supporter profiles and claims; refresh event and pillar images into a subject specific gallery.
 
 - [x] Research VizionMinds section and card designs.
