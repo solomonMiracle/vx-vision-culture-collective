@@ -8,9 +8,9 @@ export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "About VX | Our Vision & Mission" },
-      { name: "description", content: "VX brings together innovators, entrepreneurs, investors and creators from around the world to turn ideas into impact." },
-      { property: "og:title", content: "About VX | Our Vision & Mission" },
+      { title: "About VX | International Tech Conferences & Business Summits" },
+      { name: "description", content: "About VX International Tech Conferences and Business Summits: a global platform uniting innovators, entrepreneurs, investors and creators from Africa, the UK and beyond." },
+      { property: "og:title", content: "About VX | International Tech Conferences & Business Summits" },
       { property: "og:description", content: "VX brings together innovators, entrepreneurs, investors and creators from around the world." },
       { property: "og:url", content: "https://vxsummit.com/about" },
       { property: "og:type", content: "website" },
