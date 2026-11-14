@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Add supplied JoshMetro and Tochbliz sponsor and partner logos; refine the header with the VX meaning beneath the logo. Verified desktop and phone header, images, menu and flyer arrow; four tests passed.
+
 - [x] Improve VX search metadata, crawlable team profiles and sitemap; verified 19 public URLs, server-rendered VX affiliations, desktop and phone navigation, and passing tests.
 - [ ] Google indexing and ranking verification waits on a connected Google Search Console account.
 

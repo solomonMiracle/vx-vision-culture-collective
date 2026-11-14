@@ -6,6 +6,7 @@ import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
 import { SummitCountdown } from "@/components/SummitCountdown";
 import { MeaningLine } from "@/components/MeaningLine";
+import { Button } from "@/components/ui/button";
 
 const nav = [
   ...pillars.map((p) => ({ label: p.name, slug: p.slug })),
@@ -35,11 +36,12 @@ export function SiteHeader() {
 
   return (
     <header className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:h-20">
-        <Link to="/" className="shrink-0" aria-label="VX home" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="VX" className="h-8 w-auto md:h-10" />
+      <div className="mx-auto grid min-h-24 max-w-7xl grid-cols-[auto_1fr] items-center gap-x-6 gap-y-3 px-6 py-4 lg:grid-cols-[auto_1fr_auto]">
+        <Link to="/" className="shrink-0 lg:row-span-2" aria-label="VX home" onClick={() => setOpen(false)}>
+          <img src={logo.url} alt="VX" className="h-8 w-auto lg:h-9" />
+          <MeaningLine compact className="mt-2 text-[0.625rem] leading-snug lg:text-xs" />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden flex-wrap items-center justify-end gap-0.5 lg:col-span-2 lg:col-start-2 lg:row-start-2 lg:flex">
           {nav.map((n) => (
             <Link
               key={n.slug}
@@ -59,23 +61,27 @@ export function SiteHeader() {
             Team
           </Link>
         </nav>
-        <div className="flex items-center gap-2">
-          <SummitCountdown />
-          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 sm:inline-flex">
+        <div className="col-start-2 row-start-1 flex items-center justify-end gap-3 lg:col-start-3">
+          <SummitCountdown className="hidden sm:inline-flex" />
+          <Button asChild className="hidden rounded-sm sm:inline-flex"><a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
             Register <ArrowUpRight className="h-4 w-4" />
-          </a>
-          <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border lg:hidden"
+          </a></Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-10 w-10 rounded-sm lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
         <div className="border-t border-border bg-background lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col px-6 py-4">
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col px-6 py-4">
             {nav.map((n) => (
               <Link key={n.slug} to="/pillars/$slug" params={{ slug: n.slug }} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-border py-4 text-2xl font-medium tracking-tight">
                 {n.label} <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
@@ -88,9 +94,9 @@ export function SiteHeader() {
               Team <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
             </Link>
             <SummitCountdown className="mt-3 inline-flex w-fit" />
-            <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary py-3.5 text-center font-medium text-primary-foreground">
+            <Button asChild className="mt-3 h-11 rounded-sm"><a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
               Register
-            </a>
+            </a></Button>
           </nav>
         </div>
       )}

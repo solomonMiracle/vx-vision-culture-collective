@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import tisg from "@/assets/partner_tisg.png.asset.json";
 import vizionminds from "@/assets/partner_vizionminds.png.asset.json";
 import mmu from "@/assets/partner_mmu.png.asset.json";
+import joshmetro from "@/assets/partner-joshmetro.jpg.asset.json";
+import tochbliz from "@/assets/partner-tochbliz.jpg.asset.json";
 
 const partners = [
   {
@@ -15,6 +17,14 @@ const partners = [
   {
     src: mmu.url,
     alt: "Manchester Metropolitan University",
+  },
+  {
+    src: joshmetro.url,
+    alt: "JoshMetro Ltd",
+  },
+  {
+    src: tochbliz.url,
+    alt: "Tochbliz Technologies Ltd",
   },
 ];
 
@@ -50,7 +60,7 @@ export function PartnerStrip() {
                 alt={p.alt}
                 loading="lazy"
                 aria-hidden={copy > 0}
-                className="mr-14 h-10 w-auto shrink-0 opacity-70 transition-opacity duration-300 hover:opacity-100 md:h-11"
+                className="mr-14 h-12 w-52 shrink-0 object-contain opacity-90 transition-opacity duration-300 hover:opacity-100 md:h-16 md:w-60"
               />
             )),
           )}

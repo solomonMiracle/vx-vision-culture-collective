@@ -25,18 +25,20 @@ export function MeaningLine({
   className = "",
   neutral = "text-foreground",
   dot = "text-foreground/30",
+  compact = false,
 }: {
   className?: string;
   neutral?: string;
   dot?: string;
+  compact?: boolean;
 }) {
   return (
-    <p className={`meaning-line flex flex-col items-center gap-y-1 lg:flex-row lg:gap-x-3 ${className}`}>
+    <p className={`meaning-line flex flex-col ${compact ? "items-start gap-y-1 font-semibold" : "items-center gap-y-1 lg:flex-row lg:gap-x-3"} ${className}`}>
       {pairs.map((pair, i) => (
-        <span key={i} className="inline-flex items-center gap-x-3">
-          {i === 1 && <span className={`hidden lg:inline ${dot}`}>·</span>}
+        <span key={i} className={`inline-flex items-center ${compact ? "gap-x-1.5" : "gap-x-3"}`}>
+          {i === 1 && !compact && <span className={`hidden lg:inline ${dot}`}>·</span>}
           {pair.map((w, j) => (
-            <span key={w.label} className="inline-flex items-center gap-x-3">
+            <span key={w.label} className={`inline-flex items-center ${compact ? "gap-x-1.5" : "gap-x-3"}`}>
               <span className={colorClass(w.color, neutral)}>{w.label}</span>
               {j === 0 && <span className={dot}>·</span>}
             </span>
