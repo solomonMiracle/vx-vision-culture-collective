@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", "@id": "https://vxsummit.com/#organization", name: "VX", alternateName: "VX Tech Conferences and Business Summits", url: "https://vxsummit.com/", description: "VX organises tech conferences and business summits across technology, business, innovation, art and culture, and fashion." }) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", "@id": "https://vxsummit.com/#organization", name: "VX", alternateName: ["VX Summit", "VXSummit", "VX Tech Conferences and Business Summits"], logo: "https://vxsummit.com/favicon.png", url: "https://vxsummit.com/", description: "VX organises tech conferences and business summits across technology, business, innovation, art and culture, and fashion." }) }],
     links: [
       {
         rel: "stylesheet",
