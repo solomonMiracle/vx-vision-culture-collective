@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio } from "lucide-react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import audiencePhoto from "@/assets/photos/conference_audience.jpg.asset.json";
@@ -87,20 +87,46 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
         <div className="mx-auto flex min-h-[min(760px,78svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-16 sm:pb-16 sm:pt-28">
-          <h1 className="animate-rise flex items-start gap-3 sm:gap-4">
-            <img src={logo.url} alt="VX" className="h-14 w-auto sm:h-20 lg:h-24" />
-            <sup className="font-display-x top-0 pt-1 text-sm uppercase tracking-[0.18em] text-foreground sm:pt-2 sm:text-lg lg:text-xl">
-              Tech Conferences & <span className="text-accent">Business Summits</span>
-            </sup>
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-            A globally recognised technology and innovation platform bringing together innovators, entrepreneurs,
-            researchers, technology leaders, investors, businesses and policymakers, from Africa to the United Kingdom
-            and beyond.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8"><Link to="/about">Register interest <ArrowRight /></Link></Button>
-            <Button asChild variant="outline" size="lg" className="h-12 rounded-sm bg-transparent px-4 sm:px-8"><Link to="/about">Partner with VX <ArrowUpRight /></Link></Button>
+          <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+            <div>
+              <h1 className="animate-rise flex items-start gap-3 sm:gap-4">
+                <img src={logo.url} alt="VX" className="h-14 w-auto sm:h-20 lg:h-24" />
+                <sup className="font-display-x top-0 pt-1 text-sm uppercase tracking-[0.18em] text-foreground sm:pt-2 sm:text-lg lg:text-xl">
+                  Tech Conferences & <span className="text-accent">Business Summits</span>
+                </sup>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+                A globally recognised technology and innovation platform bringing together innovators, entrepreneurs,
+                researchers, technology leaders, investors, businesses and policymakers, from Africa to the United Kingdom
+                and beyond.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8"><Link to="/about">Register interest <ArrowRight /></Link></Button>
+                <Button asChild variant="outline" size="lg" className="h-12 rounded-sm bg-transparent px-4 sm:px-8"><Link to="/about">Partner with VX <ArrowUpRight /></Link></Button>
+              </div>
+            </div>
+
+            {/* Upcoming summit card */}
+            <a
+              href="#summit"
+              aria-label="Scroll down to the VX Tech Conference flyer section"
+              className="editorial-card group block w-full max-w-sm p-6 transition-colors hover:border-accent/60 sm:p-7 lg:w-80"
+            >
+              <p className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                Coming soon
+              </p>
+              <p className="mt-4 font-display-x text-2xl leading-snug sm:text-3xl">
+                VX Tech Conference
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Manchester · Live · <span className="text-foreground">10 December 2026</span>
+              </p>
+              <p className="mt-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors group-hover:text-foreground">
+                Scroll down
+                <ArrowDown className="blink-down h-4 w-4 text-accent" aria-hidden />
+              </p>
+            </a>
           </div>
         </div>
       </section>

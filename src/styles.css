@@ -282,3 +282,13 @@
 .tech-marquee::before { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
 .tech-marquee::after { right: 0; background: linear-gradient(to left, var(--ink), transparent); }
 @media (prefers-reduced-motion: reduce) { .tech-marquee-track { animation: none; } }
+
+/* Blinking scroll-down arrow in the hero */
+@keyframes vx-blink-down {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(6px); }
+}
+@utility blink-down {
+  animation: vx-blink-down 1.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
