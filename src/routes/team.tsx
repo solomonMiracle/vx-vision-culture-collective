@@ -78,8 +78,27 @@ const groups: { title: string; members: Member[] }[] = [
     {
       name: "Michael Ejim",
       role: "Vice Chair",
-      note: "Founder & CEO, TISG (Technology Innovation Sustainability Group)",
+      note: "CEO & Co-founder, TISG Ltd (Technology Innovation & Sustainability Group). Technology Entrepreneur. Product & Innovation Leader.",
       photo: michaelPhoto.url,
+      bio: [
+        "Michael Ejim is a technology entrepreneur and strategic leader with over a decade of experience driving technology enabled transformation, product development, business strategy and complex programme delivery. As CEO and Co-founder of TISG Ltd (Technology Innovation & Sustainability Group), he is building innovative solutions in wireless communications, intelligent sensing and reliable connected systems for a more resilient, sustainable and connected future.",
+        "At TISG, Michael leads the company's vision, business development, strategic partnerships, funding and growth, turning emerging technologies and research into commercially viable innovations. He works closely with technical experts, academic institutions and industry partners, fostering industry academia collaboration and developing intellectual property.",
+        "He brings multidisciplinary expertise in product strategy, business analysis, project management, process optimisation and stakeholder engagement. His career spans enterprise transformation, digital product implementations and international technology deployments, including work with organisations such as SITA, Roche, Tech Mahindra, ProPharma and the UK Office for National Statistics. He holds CBAP, CSPO and SMC certifications.",
+        "Michael is passionate about mentorship and creating opportunities for emerging innovators. His leadership is grounded in purposeful innovation, collaboration, continuous learning and execution, driven by a vision of building technology businesses that create measurable value.",
+      ],
+      stats: [
+        { value: "NiTA 2026", label: "Most Outstanding Tech & Innovation Executive of the Year, Nigeria Technology Awards" },
+        { value: "SITA 2026", label: "Euro Geo Award for Best Customer Experience, Manchester Airport Group transformation" },
+        { value: "Innovate UK", label: "Winner, Growth Catalyst Early Stage: New Innovators 2025" },
+        { value: "CBAP", label: "Certified, with CSPO and SMC" },
+      ],
+      roles: [
+        { label: "TISG Ltd", detail: "CEO and Co-founder. Leads vision, business development, strategic partnerships, funding and growth" },
+        { label: "Manchester Metropolitan University", detail: "Member of the Communication and Space Systems Engineering Research Team (CaSSE RT)" },
+        { label: "ASSET Conference", detail: "Session chair and keynote speaker, 2023 to 2026" },
+        { label: "AgroSolar ASTIC", detail: "Winner of a British funded grant for the AgroSolar Technopreneurship Innovation Center Project" },
+        { label: "Industry experience", detail: "Enterprise transformation and technology deployments with SITA, Roche, Tech Mahindra, ProPharma and the UK Office for National Statistics" },
+      ],
     },
     {
       name: "Oluchi Imoh",
