@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio, Download } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import audiencePhoto from "@/assets/photos/conference_audience.jpg.asset.json";
@@ -164,7 +165,8 @@ function Index() {
       {/* Upcoming event gallery */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
         <SectionHeading number="01" label="Upcoming events" title={<>Our upcoming <span className="text-accent">innovation tech summit.</span></>} description="Where ideas move beyond conversations into practical solutions." />
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid items-start gap-8 md:grid-cols-3">
+          <div className="min-w-0">
           <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
             <img src={pitch} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 to-ink/40" />
@@ -182,6 +184,21 @@ function Index() {
             <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">VX International Tech Conference UK</h3>
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
           </a>
+          <Button asChild variant="outline" size="lg" className="mt-4 w-full rounded-sm">
+            <a href={flyer.url} download="VX-International-Tech-Conference-2026-Flyer.jpg"><Download /> Download flyer</a>
+          </Button>
+          </div>
+          <div className="min-w-0 py-4 md:col-span-2 md:pl-6">
+            <p className="eyebrow text-accent">Manchester · 10 December 2026</p>
+            <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">Join the conference</h3>
+            <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" aria-label="Eventbrite registration QR code" className="mt-6 block w-fit">
+              <QRCodeSVG value={EVENTBRITE_URL} size={224} level="M" marginSize={4} title="Eventbrite registration for VX International Tech Conference 2026" className="h-56 w-56 max-w-full" />
+            </a>
+            <p className="mt-3 text-sm text-muted-foreground">Eventbrite registration</p>
+            <Button asChild className="mt-5 rounded-sm">
+              <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">Register free <ArrowUpRight /></a>
+            </Button>
+          </div>
         </div>
         <p className="mt-6 text-sm text-muted-foreground">Registration is free. Secure your place on Eventbrite.</p>
       </section>

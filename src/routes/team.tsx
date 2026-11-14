@@ -8,6 +8,7 @@ import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
 import socialLeadPhoto from "@/assets/social_media_lead.png.asset.json";
 import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
 import stanislusPhoto from "@/assets/stanislus_ukwuani.jpg.asset.json";
+import ruthPhoto from "@/assets/ruth-sylvester-okon.jpg.asset.json";
 import vxLogo from "@/assets/vx-logo.png.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
@@ -77,13 +78,13 @@ const groups: { title: string; members: Member[] }[] = [
     {
       name: "Michael Ejim",
       role: "Vice Chair",
-      note: "CEO & Co-founder, TISG Ltd (Technology Innovation & Sustainability Group). Technology Entrepreneur. Product & Innovation Leader.",
+      note: "CEO & Co-founder, TISG Ltd. Technology entrepreneur and product innovation leader.",
       photo: michaelPhoto.url,
       bio: [
         "Michael Ejim is a technology entrepreneur and strategic leader with over a decade of experience driving technology enabled transformation, product development, business strategy and complex programme delivery. As CEO and Co-founder of TISG Ltd (Technology Innovation & Sustainability Group), he is building innovative solutions in wireless communications, intelligent sensing and reliable connected systems for a more resilient, sustainable and connected future.",
         "At TISG, Michael leads the company's vision, business development, strategic partnerships, funding and growth, turning emerging technologies and research into commercially viable innovations. He works closely with technical experts, academic institutions and industry partners, fostering industry academia collaboration and developing intellectual property.",
         "He brings multidisciplinary expertise in product strategy, business analysis, project management, process optimisation and stakeholder engagement. His career spans enterprise transformation, digital product implementations and international technology deployments, including work with organisations such as SITA, Roche, Tech Mahindra, ProPharma and the UK Office for National Statistics. He holds CBAP, CSPO and SMC certifications.",
-        "Michael is passionate about mentorship and creating opportunities for emerging innovators. His leadership is grounded in purposeful innovation, collaboration, continuous learning and execution, driven by a vision of building technology businesses that create measurable value.",
+        "His work also includes mentorship and support for emerging innovators, connecting business strategy, technical expertise and industry collaboration to create opportunities for sustainable growth.",
       ],
       stats: [
         { value: "NiTA 2026", label: "Most Outstanding Tech & Innovation Executive of the Year, Nigeria Technology Awards" },
@@ -105,10 +106,10 @@ const groups: { title: string; members: Member[] }[] = [
       note: "Founder of Confidée. Author of Visible by Design.",
       photo: oluchiPhoto.url,
       bio: [
-        "Oluchi Imoh is a UK based digital entrepreneur, author, international speaker, product manager, product designer, AI literacy coach and mentor passionate about technology, innovation and empowering people to thrive in an increasingly digital world.",
+        "Oluchi Imoh is a UK based digital entrepreneur, author and international speaker whose work spans product management, product design and AI literacy. She combines digital innovation with mentorship and professional development.",
         "She is the founder of Confidée, a CareerTech platform helping women in tech build confidence, increase their visibility and access career opportunities, and the author of Visible by Design. Her work cuts across technology, digital transformation, entrepreneurship, education and personal development, with a focus on creating practical solutions that drive meaningful impact.",
         "Oluchi has built a digital community of over 91,000 followers, generated almost 3 million YouTube views and mentored over 500 entrepreneurs and professionals. Her work has been featured across international and national media platforms, including BBC, EbonyLife TV, TVC and techSPARK. She was also shortlisted for the 2026 SPARKies Mentor of the Year Award and the 2026 Social Media Marketing Awards in the Industry Educator & Advocate category.",
-        "Through her speaking engagements, writing, mentorship and product innovations, Oluchi continues to champion inclusive innovation, confidence, visibility and opportunities for individuals and communities to thrive.",
+        "Her speaking, writing and mentorship focus on inclusive innovation, professional visibility and access to opportunities for women and emerging technology professionals.",
       ],
       stats: [
         { value: "91,000+", label: "Digital community" },
@@ -157,18 +158,24 @@ const groups: { title: string; members: Member[] }[] = [
     {
       name: "Darlyn Okojie",
       role: "Head of Publicity",
-      note: "Founder, Humaine Solutions. Change Analyst, Primark.",
+      note: "Founder, Humaine Solutions. AI adoption and organisational change.",
       photo: darlynPhoto.url,
       bio: [
-        "Darlyn Okojie is a UK based entrepreneur, change management professional and AI innovation leader. She is the Founder of Humaine Solutions, a company focused on integrating artificial intelligence, human centred change management and digital transformation across the UK and Africa.",
-        "She previously co-founded Memo Africa, a technology enabled employee welfare and engagement platform, and founded Rugs & Floors Africa. Her professional interests span AI adoption, organisational transformation, business strategy, digital innovation and enterprise development.",
-        "She is a Change Analyst at Primark and serves as a Co-Lead within the Chartered Management Institute North West community.",
+        "Darlyn Okojie is a UK based entrepreneur and change management professional. She is the Founder of Humaine Solutions, her current company, which brings together artificial intelligence, human centred change management and digital transformation across the United Kingdom and Africa.",
+        "Her expertise spans AI adoption, organisational transformation, business strategy and enterprise development. Her earlier ventures include Memo Africa, a technology enabled employee welfare and engagement platform that she co-founded, and Rugs & Floors Africa, which she founded.",
+        "She serves as a Co-Lead within the Chartered Management Institute North West community. As VX Head of Publicity, she brings her experience in communication, stakeholder engagement and organisational change to the platform's public engagement.",
       ],
       stats: [
         { value: "Founder", label: "Humaine Solutions" },
-        { value: "Co-founder", label: "Memo Africa" },
-        { value: "Change Analyst", label: "Primark" },
+        { value: "AI", label: "Adoption and digital transformation" },
+        { value: "Change", label: "Human centred organisational change" },
         { value: "Co-Lead", label: "Chartered Management Institute, North West" },
+      ],
+      roles: [
+        { label: "Humaine Solutions", detail: "Founder. Current company focused on AI adoption, human centred change management and digital transformation" },
+        { label: "VX", detail: "Head of Publicity" },
+        { label: "Chartered Management Institute", detail: "Co-Lead, North West community" },
+        { label: "Previous ventures", detail: "Co-founder of Memo Africa and founder of Rugs & Floors Africa" },
       ],
     },
     {
@@ -247,6 +254,31 @@ const groups: { title: string; members: Member[] }[] = [
       ],
     },
     { name: "Member Name", role: "Production & AV" },
+    {
+      name: "Ruth Sylvester Okon",
+      role: "Head of Fashion Tech & Sustainability",
+      note: "Founder, Ruvees. Wearable Technology and RF Materials Specialist.",
+      photo: ruthPhoto.url,
+      bio: [
+        "Ruth Sylvester Okon is a Manchester based textile scientist, researcher and innovator working at the intersection of RF sensing, smart textiles and sustainable fashion. She is a Wearable Technology and RF Materials Specialist and carries out research with Manchester Metropolitan University.",
+        "She is the founder of Ruvees, an independent research and development venture developing antenna integrated textile systems that detect and reduce microfibre shedding for energy efficient washing machines and smart wearables. Its working prototype has been tested in a university laboratory.",
+        "In 2026, Ruth was first author of five papers in the Springer Nature proceedings of ASSET 2026. She received the conference's Innovator Award and serves on its Technical Programme Committee.",
+        "She holds a BSc in Textile Science and Technology from the University of Uyo and postgraduate qualifications in Textiles and Fashion Design from Manchester Metropolitan University and Heriot-Watt University. Her research interests include circular fashion, explainable AI for sustainable fabric selection and electronic textiles.",
+        "Alongside her research, Ruth brings experience in project and programme support, including governance, stakeholder management and process improvement. As VX Head of Fashion Tech and Sustainability, she connects the platform's fashion, technology and innovation agenda through smart materials, wearable systems and sustainable creative practice.",
+      ],
+      stats: [
+        { value: "5", label: "First author papers, ASSET 2026 proceedings" },
+        { value: "2026", label: "ASSET Innovator Award" },
+        { value: "RF", label: "Sensing and smart textile systems" },
+        { value: "Ruvees", label: "Founder, independent R&D venture" },
+      ],
+      roles: [
+        { label: "VX", detail: "Head of Fashion Tech & Sustainability" },
+        { label: "Ruvees", detail: "Founder. Antenna integrated textiles, microfibre monitoring and smart wearables" },
+        { label: "Manchester Metropolitan University", detail: "Research collaboration in wearable technology and RF materials" },
+        { label: "ASSET 2026", detail: "Technical Programme Committee member, Innovator Award recipient and first author of five proceedings papers" },
+      ],
+    },
   ] },
   { title: "Events & Partnerships", members: [
     {
@@ -255,7 +287,7 @@ const groups: { title: string; members: Member[] }[] = [
       note: "Project Director and Head of Innovation, Josh Metro Ltd",
       photo: josephPhoto.url,
       bio: [
-        "Joseph Sanusi is the Project Director and Head of Innovation at Josh Metro Ltd, a UK construction company delivering innovative, sustainable and future focused construction solutions across the residential, commercial, industrial and public sectors. With over 15 years in the construction industry and more than a decade leading multidisciplinary projects throughout the United Kingdom, he has built a reputation for combining practical construction expertise with strategic leadership.",
+        "Joseph Sanusi is the Project Director and Head of Innovation at Josh Metro Ltd, a UK construction company working across residential, commercial, industrial and public sector projects. He brings over 15 years of construction experience and more than a decade leading multidisciplinary projects throughout the United Kingdom.",
         "Throughout his career, Joseph has led the delivery of complex construction projects from concept through to completion, with expertise spanning project delivery, construction management, stakeholder engagement, procurement, quality assurance, commercial management, regulatory compliance and sustainable construction practices.",
         "He leads Josh Metro Ltd's innovation programme, focused on next generation construction technologies that challenge conventional building methods. His work explores decarbonising concrete and advancing modular construction systems that reduce embodied carbon, improve energy efficiency, accelerate housing delivery, enhance build quality and increase the affordability of sustainable homes.",
         "Through Josh Metro Ltd's collaboration with Manchester Metropolitan University and other strategic industry partners, he helps bridge the gap between academic research and commercial implementation, turning emerging ideas into scalable construction solutions with meaningful environmental, economic and social impact.",
