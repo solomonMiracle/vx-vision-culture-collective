@@ -5,15 +5,18 @@ import panelPhoto from "@/assets/photos/conference_audience.jpg.asset.json";
 const panel = panelPhoto.url;
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "About VX | Our Vision & Mission" },
       { name: "description", content: "VX brings together innovators, entrepreneurs, investors and creators from around the world to turn ideas into impact." },
       { property: "og:title", content: "About VX | Our Vision & Mission" },
       { property: "og:description", content: "VX brings together innovators, entrepreneurs, investors and creators from around the world." },
+      { property: "og:url", content: "https://vxsummit.com/about" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://vxsummit.com/about" }],
   }),
   component: About,
 });

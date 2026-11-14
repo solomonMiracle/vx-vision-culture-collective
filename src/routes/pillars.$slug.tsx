@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getPillar, pillars } from "@/lib/pillars";
 
 export const Route = createFileRoute("/pillars/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const pillar = getPillar(params.slug);
     if (!pillar) throw notFound();
@@ -19,10 +20,12 @@ export const Route = createFileRoute("/pillars/$slug")({
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
+        ...(p ? [{ property: "og:url", content: `https://vxsummit.com/pillars/${p.slug}` }] : []),
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
         ...(p ? [] : [{ name: "robots", content: "noindex" }]),
       ],
+      links: p ? [{ rel: "canonical", href: `https://vxsummit.com/pillars/${p.slug}` }] : [],
     };
   },
   component: PillarPage,

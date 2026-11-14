@@ -76,6 +76,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -83,14 +84,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VX | Vision. Experience. Expectation. Expression." },
-      { name: "description", content: "VX is a global platform for tech, business, innovation, art & culture and fashion." },
       { name: "author", content: "VX" },
-      { property: "og:title", content: "VX | Vision. Experience. Expectation. Expression." },
-      { property: "og:description", content: "VX is a global platform for tech, business, innovation, art & culture and fashion." },
+      { property: "og:site_name", content: "VX" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", "@id": "https://vxsummit.com/#organization", name: "VX", alternateName: "VX Tech Conferences and Business Summits", url: "https://vxsummit.com/", description: "VX organises tech conferences and business summits across technology, business, innovation, art and culture, and fashion." }) }],
     links: [
       {
         rel: "stylesheet",

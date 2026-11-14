@@ -34,3 +34,9 @@ use the editor.
 - Use the shared SectionHeading and editorial-card styles for content sections and repeated cards so the numbered, outlined presentation stays consistent across VX pages.
 - Keep pillar imagery in the shared pillar data so the homepage and each pillar page show the same subject specific gallery image.
 - Render registration QR codes with qrcode.react from the shared Eventbrite URL and offer flyer downloads through the same origin asset URL so both stay aligned with the event.
+
+## Search discovery
+
+- Keep team biographies in the shared team data and render named members at dedicated profile URLs so crawlers can read their VX affiliation without clicking a dialog.
+- Use explicit sitemap decisions on every route and the router-derived sitemap helper, adding public dynamic destinations from the same local content sources.
+- Put self-referencing canonical URLs and page-specific metadata on leaf routes only to prevent duplicated or inherited page identity.

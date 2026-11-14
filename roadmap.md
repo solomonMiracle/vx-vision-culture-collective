@@ -1,5 +1,8 @@
 # VX design upgrade
 
+- [x] Improve VX search metadata, crawlable team profiles and sitemap; verified 19 public URLs, server-rendered VX affiliations, desktop and phone navigation, and passing tests.
+- [ ] Google indexing and ranking verification waits on a connected Google Search Console account.
+
 - [x] Reduce repetitive website copy and consolidate the event section to one Register free button while retaining the QR code and flyer download. Verified desktop, phone and all content pages.
 
 - [x] Add direct flyer downloads and an Eventbrite QR code; verified JPEG download and decoded the QR to the exact event URL.

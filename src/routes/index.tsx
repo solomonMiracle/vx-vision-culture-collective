@@ -22,15 +22,19 @@ import { Button } from "@/components/ui/button";
 import { EVENTBRITE_URL } from "@/lib/links";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "VX | Tech & Business Summits and Conferences" },
       { name: "description", content: "VX organises global tech and business summits and conferences across innovation, art & culture and fashion. Next summit: Manchester, 10 December 2026." },
       { property: "og:title", content: "VX | Tech & Business Summits and Conferences" },
       { property: "og:description", content: "A global tech and business conference platform reaching every part of the world, from Africa to the UK and beyond." },
+      { property: "og:url", content: "https://vxsummit.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://vxsummit.com/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", "@id": "https://vxsummit.com/#website", name: "VX Tech Conferences and Business Summits", url: "https://vxsummit.com/", publisher: { "@id": "https://vxsummit.com/#organization" } }) }],
   }),
   component: Index,
 });
