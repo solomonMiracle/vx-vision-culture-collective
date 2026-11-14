@@ -196,7 +196,7 @@ const groups: { title: string; members: Member[] }[] = [
     { name: "Member Name", role: "Web & Platform Developer" },
     {
       name: "Engr. Stanislus Tochukwu Ukwuani",
-      role: "Engineer & Technology Entrepreneur",
+      role: "Head of Engineering & Innovation",
       note: "Founder & Director, TOCHBLIZ TECHNOLOGIES LTD. Founder & Managing Director, TOAN Engineering and Services Limited.",
       photo: stanislusPhoto.url,
       bio: [
