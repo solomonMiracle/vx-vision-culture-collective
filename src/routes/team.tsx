@@ -50,7 +50,7 @@ const groups: { title: string; members: Member[] }[] = [
       bio: [
         "Miracle Agholor is a UK based deep tech entrepreneur, technology leader and author with over nine years of experience across artificial intelligence, telecommunications, IoT and regulated digital services. He is the Founder and Chief Executive Officer of VizionMinds Ltd, a UK incorporated company building agentic AI systems and AI enabled decision infrastructure, and Co-Founder of Vision Labs Ltd in Nigeria.",
         "He sits as a contributing expert on IEEE P3718, the IEEE standard for hardware security covering attack landscape and protection requirements. His contribution centres on AI assisted security assessment, deployment specific profiles for IoT, edge and Open RAN hardware, assurance for AI enabled hardware, and governance that turns ratings into practical requirements for regulators, procurers and growing businesses.",
-        "He leads the AI and Data workstream on the PEST-SHIELD Horizon Europe Research and Innovation Action proposal, a €6 million programme across 11 partners, and advises awarded projects including the Innovate UK hybrid RF and FSO low noise amplifier for Wi-Fi 7 with TISG Ltd, the British Council AgroSolar ASTIC programme with the University of Uyo, and the Horizon Europe EIC Pathfinder EcoSentinel project with Manchester Metropolitan University. He is also a Technical Project Specialist at TISG Ltd.",
+        "He is a member of Manchester Metropolitan University's Communication and Space Systems Engineering Research Team (CaSSE RT), and advises awarded projects including the Innovate UK hybrid RF and FSO low noise amplifier for Wi-Fi 7 with TISG Ltd and the British Council AgroSolar ASTIC programme with the University of Uyo. He is also a Technical Project Specialist at TISG Ltd.",
         "His research spans agentic AI systems, Open RAN and 6G resilience, IoT energy autonomy and digital trust. He has published first author and sole author papers in IEEE venues and at the ASSET conference, has five further first author papers in preparation for the MDPI Telecom Special Issue, and is the author of two books on agentic intelligence and responsible innovation.",
         "He is a Professional Member of the British Computer Society. He sits on the Planning and Technical Programme Committee of the IEEE affiliated ASSET conference, has keynoted the ASSET Technical Programme and spoken at the European Microwave International Conference and Innovate UK, and received the Africa Under 40 CEOs Award in 2025.",
       ],
@@ -62,11 +62,10 @@ const groups: { title: string; members: Member[] }[] = [
       ],
       roles: [
         { label: "IEEE P3718", detail: "Contributing expert, hardware security attack landscape and protection requirements" },
-        { label: "PEST-SHIELD", detail: "AI and Data Work Package Lead, Horizon Europe Research and Innovation Action proposal, €6 million, 11 partners" },
-        { label: "EcoSentinel", detail: "Technical Consultant, Horizon Europe EIC Pathfinder, environmental RF sensing" },
+        { label: "Manchester Metropolitan University", detail: "Member of the Communication and Space Systems Engineering Research Team (CaSSE RT)" },
         { label: "AgroSolar ASTIC", detail: "Technical Research Consultant, British Council programme with the University of Uyo" },
         { label: "Wi-Fi 7 low noise amplifier", detail: "Technical Consultant, Innovate UK project with TISG Ltd" },
-        { label: "ASSET Conference", detail: "Planning and Technical Programme Committee, Keynote Speaker 2026, Invited Speaker 2025" },
+        { label: "ASSET Conference", detail: "Session chair and keynote speaker, 2023 to 2026. Planning and Technical Programme Committee" },
       ],
       links: [
         { label: "IEEE P3718 standard overview", url: "https://standards.ieee.org/ieee/3718/12093/" },
@@ -133,7 +132,7 @@ const groups: { title: string; members: Member[] }[] = [
         "At VX he is the bridge to the ASSET Conference community, connecting the summit with its keynote speakers and international collaborators across academia, industry and government.",
         "With over two decades of academic, industrial and consultancy experience, his work sits at the intersection of advanced connectivity, space systems, intelligent infrastructure, sustainability and international development. His research leadership has generated more than 150 research outputs and built a globally connected ecosystem spanning academia, industry, government and international development agencies.",
         "He chairs the IEEE P3718 Hardware Security Working Group's Security and Assurance Ratings and Assessment Framework Pathway, building a global, multidisciplinary community to define the future of hardware security assurance. He is the General Chair of the ASSET 2027 international conference and a Special Session Chair and Organiser at the 29th European Microwave Week 2026 and the IEEE Asia Pacific Conference on Circuits and Systems 2026.",
-        "He is a Senior Member of the IEEE, a Senior Fellow of the Higher Education Academy, a Scientific Advisory Board Member of the Horizon Europe EcoSentinel project and a British Council Stakeholder for the Innovation for African Universities Programme. He also serves on several IEEE standards committees spanning AI ethics, autonomous agent alignment, electromagnetic safety and flexible and wearable circuits.",
+        "He is a Senior Member of the IEEE, a Senior Fellow of the Higher Education Academy and a British Council Stakeholder for the Innovation for African Universities Programme. He also serves on several IEEE standards committees spanning AI ethics, autonomous agent alignment, electromagnetic safety and flexible and wearable circuits.",
       ],
       stats: [
         { value: "Top 2%", label: "World's Top Scientists, 2025 and 2026" },
@@ -146,13 +145,11 @@ const groups: { title: string; members: Member[] }[] = [
         { label: "ASSET 2027", detail: "General Chair, international academic conference" },
         { label: "European Microwave Week 2026", detail: "Special Session and Panel Session Chair and Organiser, 56th European Microwave Conference" },
         { label: "IEEE APCCAS 2026", detail: "Special Session Chair and Organiser, Machine Learning Circuits and Systems" },
-        { label: "EcoSentinel", detail: "Scientific Advisory Board Member, Horizon Europe project" },
         { label: "British Council", detail: "Stakeholder, Innovation for African Universities Programme" },
       ],
       links: [
         { label: "Manchester Metropolitan University staff profile", url: "https://www.mmu.ac.uk/staff/profile/dr-sunday-cookey-ekpo" },
         { label: "ORCID research record", url: "https://orcid.org/0000-0001-9219-3759" },
-        { label: "EcoSentinel project", url: "https://ecosentinel.eu/" },
       ],
     },
   ] },
