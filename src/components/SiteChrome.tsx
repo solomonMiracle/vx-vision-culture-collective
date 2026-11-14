@@ -101,7 +101,7 @@ export function SiteHeader() {
 const footerCols = [
   { n: "01", label: "Pillars", links: pillars.map((p) => ({ label: p.name, slug: p.slug })) },
   { n: "02", label: "Organisation", links: [{ label: "About VX", to: "/about" }, { label: "Our team", to: "/team" }] },
-  { n: "03", label: "Get involved", links: [{ label: "Partner with us", to: "/about" }, { label: "Speak at VX", to: "/about" }, { label: "Register interest", to: "/about" }] },
+  { n: "03", label: "Get involved", links: [{ label: "Partnerships & speaking", to: "/about" }] },
 ] as const;
 
 export function SiteFooter() {
@@ -127,7 +127,7 @@ export function SiteFooter() {
             <img src={logo.url} alt="VX" className="h-14 w-auto" />
             <MeaningLine className="mt-6 text-base md:text-lg" neutral="text-ink-foreground" dot="text-ink-foreground/30" />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/85">
-              VX organises summits and conferences that bring innovators, founders, investors and creators together on a global stage.
+              Independent perspectives. Practical innovation. Lasting connections.
             </p>
           </div>
           {footerCols.map((c, i) => (
@@ -162,7 +162,6 @@ export function SiteFooter() {
           <div>
             <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">Global outreach</p>
             <p className="mt-3">Africa, the United Kingdom and beyond</p>
-            <p className="mt-1 text-ink-foreground/55">Summits, conferences and live media</p>
           </div>
           <div className="md:text-right">
             <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">© {new Date().getFullYear()}</p>

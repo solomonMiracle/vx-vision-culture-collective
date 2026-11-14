@@ -84,7 +84,7 @@ const groups: { title: string; members: Member[] }[] = [
         "Michael Ejim is a technology entrepreneur and strategic leader with over a decade of experience driving technology enabled transformation, product development, business strategy and complex programme delivery. As CEO and Co-founder of TISG Ltd (Technology Innovation & Sustainability Group), he is building innovative solutions in wireless communications, intelligent sensing and reliable connected systems for a more resilient, sustainable and connected future.",
         "At TISG, Michael leads the company's vision, business development, strategic partnerships, funding and growth, turning emerging technologies and research into commercially viable innovations. He works closely with technical experts, academic institutions and industry partners, fostering industry academia collaboration and developing intellectual property.",
         "He brings multidisciplinary expertise in product strategy, business analysis, project management, process optimisation and stakeholder engagement. His career spans enterprise transformation, digital product implementations and international technology deployments, including work with organisations such as SITA, Roche, Tech Mahindra, ProPharma and the UK Office for National Statistics. He holds CBAP, CSPO and SMC certifications.",
-        "His work also includes mentorship and support for emerging innovators, connecting business strategy, technical expertise and industry collaboration to create opportunities for sustainable growth.",
+        "He also mentors emerging innovators.",
       ],
       stats: [
         { value: "NiTA 2026", label: "Most Outstanding Tech & Innovation Executive of the Year, Nigeria Technology Awards" },
@@ -107,9 +107,8 @@ const groups: { title: string; members: Member[] }[] = [
       photo: oluchiPhoto.url,
       bio: [
         "Oluchi Imoh is a UK based digital entrepreneur, author and international speaker whose work spans product management, product design and AI literacy. She combines digital innovation with mentorship and professional development.",
-        "She is the founder of Confidée, a CareerTech platform helping women in tech build confidence, increase their visibility and access career opportunities, and the author of Visible by Design. Her work cuts across technology, digital transformation, entrepreneurship, education and personal development, with a focus on creating practical solutions that drive meaningful impact.",
+        "She is the founder of Confidée, a CareerTech platform helping women in tech build confidence, increase their visibility and access career opportunities, and the author of Visible by Design.",
         "Oluchi has built a digital community of over 91,000 followers, generated almost 3 million YouTube views and mentored over 500 entrepreneurs and professionals. Her work has been featured across international and national media platforms, including BBC, EbonyLife TV, TVC and techSPARK. She was also shortlisted for the 2026 SPARKies Mentor of the Year Award and the 2026 Social Media Marketing Awards in the Industry Educator & Advocate category.",
-        "Her speaking, writing and mentorship focus on inclusive innovation, professional visibility and access to opportunities for women and emerging technology professionals.",
       ],
       stats: [
         { value: "91,000+", label: "Digital community" },
@@ -131,7 +130,7 @@ const groups: { title: string; members: Member[] }[] = [
       bio: [
         "Dr. Sunday Ekpo is a UK based academic leader, Chartered Engineer, researcher and innovation strategist, recognised as a World's Top 2% Scientist in 2025 and 2026 in the field of Information and Communication Technology. He is a Senior Lecturer in Electrical and Electronic Engineering at Manchester Metropolitan University, where he leads the Communication and Space Systems Engineering Research Team.",
         "At VX he is the bridge to the ASSET Conference community, connecting the summit with its keynote speakers and international collaborators across academia, industry and government.",
-        "With over two decades of academic, industrial and consultancy experience, his work sits at the intersection of advanced connectivity, space systems, intelligent infrastructure, sustainability and international development. His research leadership has generated more than 150 research outputs and built a globally connected ecosystem spanning academia, industry, government and international development agencies.",
+        "With over two decades of academic, industrial and consultancy experience, his work spans advanced connectivity, space systems, intelligent infrastructure, sustainability and international development. He has produced more than 150 research outputs.",
         "He chairs the IEEE P3718 Hardware Security Working Group's Security and Assurance Ratings and Assessment Framework Pathway, building a global, multidisciplinary community to define the future of hardware security assurance. He is the General Chair of the ASSET 2027 international conference and a Special Session Chair and Organiser at the 29th European Microwave Week 2026 and the IEEE Asia Pacific Conference on Circuits and Systems 2026.",
         "He is a Senior Member of the IEEE, a Senior Fellow of the Higher Education Academy and a British Council Stakeholder for the Innovation for African Universities Programme. He also serves on several IEEE standards committees spanning AI ethics, autonomous agent alignment, electromagnetic safety and flexible and wearable circuits.",
       ],
@@ -161,7 +160,7 @@ const groups: { title: string; members: Member[] }[] = [
       note: "Founder, Humaine Solutions. AI adoption and organisational change.",
       photo: darlynPhoto.url,
       bio: [
-        "Darlyn Okojie is a UK based entrepreneur and change management professional. She is the Founder of Humaine Solutions, her current company, which brings together artificial intelligence, human centred change management and digital transformation across the United Kingdom and Africa.",
+        "Darlyn Okojie is a UK based entrepreneur and Founder of Humaine Solutions, working across artificial intelligence, human centred change management and digital transformation in the United Kingdom and Africa.",
         "Her expertise spans AI adoption, organisational transformation, business strategy and enterprise development. Her earlier ventures include Memo Africa, a technology enabled employee welfare and engagement platform that she co-founded, and Rugs & Floors Africa, which she founded.",
         "She serves as a Co-Lead within the Chartered Management Institute North West community. As VX Head of Publicity, she brings her experience in communication, stakeholder engagement and organisational change to the platform's public engagement.",
       ],
@@ -172,7 +171,7 @@ const groups: { title: string; members: Member[] }[] = [
         { value: "Co-Lead", label: "Chartered Management Institute, North West" },
       ],
       roles: [
-        { label: "Humaine Solutions", detail: "Founder. Current company focused on AI adoption, human centred change management and digital transformation" },
+        { label: "Humaine Solutions", detail: "Founder" },
         { label: "VX", detail: "Head of Publicity" },
         { label: "Chartered Management Institute", detail: "Co-Lead, North West community" },
         { label: "Previous ventures", detail: "Co-founder of Memo Africa and founder of Rugs & Floors Africa" },
@@ -228,7 +227,7 @@ const groups: { title: string; members: Member[] }[] = [
         "He is the Founder and Director of TOCHBLIZ TECHNOLOGIES LTD, a UK based engineering research and technology development company specialising in advanced materials, RFID antenna sensors, structural health monitoring, electromagnetic modelling and intelligent industrial monitoring solutions.",
         "He is also the Founder and Managing Director of TOAN Engineering and Services Limited, working across mechanical engineering design, industrial maintenance, equipment fabrication, prototype development, agro processing machinery and technical engineering services.",
         "His professional leadership includes serving as Chairman of the Nigerian Institution of Mechanical Engineers (NIMechE), Enugu Chapter from 2019 to 2021, a member of the NIMechE National Council from 2018 to 2021, and Secretary of the NIMechE Enugu Chapter from 2017 to 2019. He also served as Publicity Secretary of the Nigerian Society of Engineers (NSE), Enugu Branch from 2016 to 2019, contributing to professional engagement, engineering advocacy and institutional development.",
-        "His professional and research interests bring together advanced engineering materials, intelligent sensing, machine learning and innovative manufacturing technologies to improve industrial reliability, enable early fault detection, reduce equipment downtime and support sustainable engineering solutions.",
+        "He applies machine learning and innovative manufacturing methods to early fault detection, industrial reliability and sustainable engineering.",
         "The ASSET 2026 technical programme lists him on the Steering Committee with a Manchester Metropolitan University affiliation, and as a coauthor of contributions on fish feed processing optimisation, holographic metasurface beamformers and radio frequency communication for UAVs and drones. He is also named as a coauthor of 2026 preprints on AI enabled wake scheduling, security benchmarks and wireless power transfer for FR3 ultra massive MIMO systems and IoT networks.",
       ],
       stats: [
@@ -264,7 +263,7 @@ const groups: { title: string; members: Member[] }[] = [
         "She is the founder of Ruvees, an independent research and development venture developing antenna integrated textile systems that detect and reduce microfibre shedding for energy efficient washing machines and smart wearables. Its working prototype has been tested in a university laboratory.",
         "In 2026, Ruth was first author of five papers in the Springer Nature proceedings of ASSET 2026. She received the conference's Innovator Award and serves on its Technical Programme Committee.",
         "She holds a BSc in Textile Science and Technology from the University of Uyo and postgraduate qualifications in Textiles and Fashion Design from Manchester Metropolitan University and Heriot-Watt University. Her research interests include circular fashion, explainable AI for sustainable fabric selection and electronic textiles.",
-        "Alongside her research, Ruth brings experience in project and programme support, including governance, stakeholder management and process improvement. As VX Head of Fashion Tech and Sustainability, she connects the platform's fashion, technology and innovation agenda through smart materials, wearable systems and sustainable creative practice.",
+        "Ruth also brings experience in project and programme support, including governance, stakeholder management and process improvement. At VX, she connects fashion with smart materials and sustainable creative practice.",
       ],
       stats: [
         { value: "5", label: "First author papers, ASSET 2026 proceedings" },
@@ -291,7 +290,7 @@ const groups: { title: string; members: Member[] }[] = [
         "Throughout his career, Joseph has led the delivery of complex construction projects from concept through to completion, with expertise spanning project delivery, construction management, stakeholder engagement, procurement, quality assurance, commercial management, regulatory compliance and sustainable construction practices.",
         "He leads Josh Metro Ltd's innovation programme, focused on next generation construction technologies that challenge conventional building methods. His work explores decarbonising concrete and advancing modular construction systems that reduce embodied carbon, improve energy efficiency, accelerate housing delivery, enhance build quality and increase the affordability of sustainable homes.",
         "Through Josh Metro Ltd's collaboration with Manchester Metropolitan University and other strategic industry partners, he helps bridge the gap between academic research and commercial implementation, turning emerging ideas into scalable construction solutions with meaningful environmental, economic and social impact.",
-        "At the 5th International Adaptive and Sustainable Science, Engineering and Technology (ASSETS) Conference, Joseph presents Josh Metro Ltd's vision for transforming the future of construction through low carbon concrete technologies and modular building systems, showing how research led innovation can drive decarbonisation, productivity, affordability and more resilient and sustainable communities.",
+        "He is a speaker at the 5th International Adaptive and Sustainable Science, Engineering and Technology (ASSETS) Conference.",
       ],
       stats: [
         { value: "15+", label: "Years in the construction industry" },

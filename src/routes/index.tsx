@@ -98,12 +98,11 @@ function Index() {
                 </sup>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-                A globally recognised technology and innovation platform bringing together innovators, entrepreneurs,
-                researchers, technology leaders, investors, businesses and policymakers, from Africa to the United Kingdom
+                Connecting innovators, business leaders, researchers and policymakers from Africa to the United Kingdom
                 and beyond.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8"><Link to="/about">Register interest <ArrowRight /></Link></Button>
+                <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8"><Link to="/about">Discover VX <ArrowRight /></Link></Button>
                 <Button asChild variant="outline" size="lg" className="h-12 rounded-sm bg-transparent px-4 sm:px-8"><Link to="/about">Partner with VX <ArrowUpRight /></Link></Button>
               </div>
             </div>
@@ -164,10 +163,10 @@ function Index() {
 
       {/* Upcoming event gallery */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
-        <SectionHeading number="01" label="Upcoming events" title={<>Our upcoming <span className="text-accent">innovation tech summit.</span></>} description="Where ideas move beyond conversations into practical solutions." />
+        <SectionHeading number="01" label="Upcoming" title={<>VX International <span className="text-accent">Tech Conference UK</span></>} />
         <div className="grid items-start gap-8 md:grid-cols-3">
           <div className="min-w-0">
-          <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
+          <div className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
             <img src={pitch} alt="" aria-hidden loading="lazy" className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 to-ink/40" />
             <div className="flex items-start justify-between gap-4">
@@ -180,33 +179,27 @@ function Index() {
               loading="lazy"
               className="my-6 max-h-96 w-full flex-1 rounded-sm border border-foreground/20 object-contain"
             />
-            <p className="font-mono text-xs text-muted-foreground">01 · Manchester · 10 December 2026</p>
-            <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">VX International Tech Conference UK</h3>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Register on Eventbrite <ArrowUpRight className="h-4 w-4" /></span>
-          </a>
+          </div>
           <Button asChild variant="outline" size="lg" className="mt-4 w-full rounded-sm">
             <a href={flyer.url} download="VX-International-Tech-Conference-2026-Flyer.jpg"><Download /> Download flyer</a>
           </Button>
           </div>
           <div className="min-w-0 py-4 md:col-span-2 md:pl-6">
             <p className="eyebrow text-accent">Manchester · 10 December 2026</p>
-            <h3 className="mt-3 font-display-x text-2xl sm:text-3xl">Join the conference</h3>
             <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer" aria-label="Eventbrite registration QR code" className="mt-6 block w-fit">
               <QRCodeSVG value={EVENTBRITE_URL} size={224} level="M" marginSize={4} title="Eventbrite registration for VX International Tech Conference 2026" className="h-56 w-56 max-w-full" />
             </a>
-            <p className="mt-3 text-sm text-muted-foreground">Eventbrite registration</p>
             <Button asChild className="mt-5 rounded-sm">
               <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">Register free <ArrowUpRight /></a>
             </Button>
           </div>
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">Registration is free. Secure your place on Eventbrite.</p>
       </section>
 
       {/* Pillars */}
       <section className="border-y border-border bg-ink py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="02" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} description="Our programme brings together five areas of expertise, connecting technology with business and creative practice." />
+          <SectionHeading number="02" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} />
           <div className="grid gap-5 md:grid-cols-6">
             {pillars.map((p, i) => (
               <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className={`group relative overflow-hidden rounded-sm border border-border ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
@@ -228,7 +221,7 @@ function Index() {
 
       {/* Who should attend */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <SectionHeading number="03" label="Who should attend" title={<>Built for the people <span className="text-accent">shaping what comes next.</span></>} description="Every VX gathering is curated for senior conversations across technology, business and the creative industries." />
+        <SectionHeading number="03" label="Who should attend" title={<>People <span className="text-accent">shaping what comes next.</span></>} />
         <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {attendees.map((a, i) => (
             <div key={a.t} className="bg-background p-7 transition-colors hover:bg-card md:p-8">
@@ -267,13 +260,10 @@ function Index() {
         <img src={social} alt="Presentation and discussion at a VX session" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
         <div>
           <p className="section-label mb-5"><span className="text-accent">05</span>Global outreach</p>
-          <h2 className="font-display-x text-4xl md:text-5xl">One stage, <span className="text-accent">every</span> part of the world.</h2>
+          <h2 className="font-display-x text-4xl md:text-5xl">Opportunity <span className="text-accent">without borders.</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            VX is a global conference platform where people showcase emerging technologies, exchange knowledge, build
-            partnerships, discover opportunities, launch products and influence the future of their industries. Our
-            tech conferences and business summits reach audiences across Africa, the United Kingdom and every region
-            in between, creating opportunities for emerging innovators and underrepresented technology ecosystems to
-            join global conversations.
+            We open international conversations to emerging innovators and underrepresented technology ecosystems,
+            particularly across Africa, connecting local expertise with wider markets and collaborators.
           </p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {[["Showcase", "Launch products and emerging technology"], ["Connect", "Meet investors, partners and policymakers"], ["Follow", "Live coverage across our social channels"]].map(([t, d]) => (
@@ -303,7 +293,6 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background to-background/40" />
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="font-display-hero max-w-3xl text-4xl md:text-7xl">Speak. Exhibit. <span className="text-accent">Partner.</span></h2>
-          <p className="mt-6 max-w-xl text-lg text-foreground/75">Be part of the next VX tech conferences and business summits.</p>
           <Button asChild size="lg" className="mt-10 h-12 rounded-sm"><Link to="/about">Get involved <ArrowRight /></Link></Button>
         </div>
       </section>

@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Reduce repetitive website copy and consolidate the event section to one Register free button while retaining the QR code and flyer download. Verified desktop, phone and all content pages.
+
 - [x] Add direct flyer downloads and an Eventbrite QR code; verified JPEG download and decoded the QR to the exact event URL.
 - [x] Appoint Ruth Sylvester Okon as Head of Fashion Tech & Sustainability with her portrait and biography; correct Darlyn’s current company and refine profile wording. Verified desktop and phone profiles.
 

@@ -42,9 +42,8 @@ function About() {
           <span className="meaning-word text-primary">Expression</span>.
         </p>
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-          VX brings together innovators, entrepreneurs, researchers, technology leaders, investors, businesses and
-          policymakers from every part of the world. Our outreach is global, connecting communities across Africa,
-          the United Kingdom and beyond through one shared stage.
+          Our vision is a globally recognised platform where research, enterprise and creative practice meet.
+          We connect communities across Africa, the United Kingdom and beyond.
         </p>
         <img src={panel} alt="VX community discussion" className="mt-14 aspect-[16/9] w-full rounded-sm object-cover" />
       </section>
@@ -64,8 +63,8 @@ function About() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <SectionHeading number="02" label="Our impact" title={<>Ideas into <span className="text-accent">opportunity.</span></>} />
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-          Our events provide a place to showcase emerging technology, exchange knowledge, build partnerships and
-          explore opportunities. We connect people and organisations working on practical solutions across our five pillars.
+          Through demonstrations, knowledge exchange and partnerships, our events help turn emerging ideas into
+          practical solutions across technology, business, innovation, art and culture, and fashion.
         </p>
       </section>
     </>
