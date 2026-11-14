@@ -66,7 +66,7 @@ const leadership = [
   { name: "Michael Ejim", role: "Vice Chair", photo: michaelPhoto.url },
   { name: "Oluchi Imoh", role: "General Secretary", photo: oluchiPhoto.url },
   { name: "Miriam Ejim", role: "Finance Director", photo: miriamPhoto.url },
-  { name: "Dr. Sunday Ekpo", role: "Partnerships Lead & Strategic Advisor", photo: sundayPhoto.url },
+  { name: "Dr. Sunday Ekpo", role: "Partnerships Lead & Strategic Director", photo: sundayPhoto.url },
 ];
 
 function Index() {

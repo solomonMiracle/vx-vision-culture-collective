@@ -124,7 +124,7 @@ const groups: { title: string; members: Member[] }[] = [
     },
     {
       name: "Dr. Sunday Ekpo",
-      role: "Partnerships Lead & Strategic Advisor",
+      role: "Partnerships Lead & Strategic Director",
       note: "Chartered Engineer & Chair, IEEE Standard P3718 Hardware Security Pathway, Manchester Metropolitan University",
       photo: sundayPhoto.url,
       bio: [
