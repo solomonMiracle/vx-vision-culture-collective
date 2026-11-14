@@ -110,7 +110,7 @@ function Index() {
             <a
               href="#summit"
               aria-label="Scroll down to the VX Tech Conference flyer section"
-              className="editorial-card group block w-full max-w-sm p-6 transition-colors hover:border-accent/60 sm:p-7 lg:w-80"
+              className="group block w-full max-w-sm rounded-sm bg-ink/25 p-6 backdrop-blur-sm sm:p-7 lg:w-80"
             >
               <p className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
