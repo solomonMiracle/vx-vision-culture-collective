@@ -162,7 +162,7 @@ export function SiteFooter() {
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3">
           <div>
             <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">Next summit</p>
-            <p className="mt-3">VX Tech & Business Summit · Manchester, UK</p>
+            <p className="mt-3">VX International Tech Conference UK · Manchester</p>
             <p className="mt-1 text-ink-foreground/55">10 December 2026, live</p>
           </div>
           <div>
