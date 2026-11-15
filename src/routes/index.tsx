@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio, Download } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Presentation, Users, Radio, Download, Globe, Compass, Sparkles, Handshake, BriefcaseBusiness, MessagesSquare } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
@@ -71,6 +71,37 @@ const attendees = [
   { t: "Policymakers & regulators", d: "Shape the conversations on governance and trust." },
   { t: "Researchers & academics", d: "Present work and connect research with industry." },
   { t: "Creatives & fashion houses", d: "Explore where technology meets art, culture and fashion." },
+];
+
+const highlights = [
+  "AI & governance",
+  "Digital security & cyber resilience",
+  "Business innovation & R&D",
+  "University–industry collaboration",
+  "Global talent & careers",
+];
+
+const conversations = [
+  { icon: Globe, t: "Technology without borders", d: "Technology, innovation, sustainability and invention across the UK, Africa and the world, and how trust, ethics and security make it last." },
+  { icon: Compass, t: "Look inward, then act", d: "Recognising the opportunities already around you, in your communities, skills and sectors, and turning them into action." },
+  { icon: Sparkles, t: "Becoming a global talent", d: "What it takes to be recognised as a global talent, and how to build the distinct identity that sets you apart." },
+];
+
+const programme = [
+  ["3:00 – 3:15", "Registration, arrival & welcome networking"],
+  ["3:15 – 3:25", "Opening remarks"],
+  ["3:25 – 4:25", "Keynote session — four keynote addresses across technology, security, energy and innovation"],
+  ["4:25 – 5:10", "Expert panel & audience Q&A — Beyond AI Adoption: Building Trust, Managing Risk and Driving Real-World Impact"],
+  ["5:10 – 5:25", "Book launch & author spotlight"],
+  ["5:25 – 5:35", "Global talent & UK tech careers — the UK Global Talent route and endorsement pathways"],
+  ["5:35 – 5:45", "Closing reflections & call to action"],
+  ["5:45 – 6:00", "Networking, photographs & book signing"],
+];
+
+const experiences = [
+  { icon: Handshake, t: "Opportunity & Partnership Hub", d: "Businesses, universities and research organisations share opportunities and explore partnerships." },
+  { icon: BriefcaseBusiness, t: "Recruitment & Global Talent Point", d: "Recruiters and qualified specialists offer career information and reliable visa signposting." },
+  { icon: MessagesSquare, t: "Collaboration Board", d: "Post what you seek or offer: partners, funding, talent, expertise or jobs." },
 ];
 
 const leadership = [
@@ -202,14 +233,65 @@ function Index() {
             <Button asChild className="mt-5 rounded-sm">
               <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">Register free <ArrowUpRight /></a>
             </Button>
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {highlights.map((h) => (
+                <li key={h} className="rounded-sm border border-border px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">{h}</li>
+              ))}
+            </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Three conversations */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <SectionHeading number="02" label="Three conversations" title={<>Responsible innovation, <span className="text-accent">real opportunity.</span></>} description="AI and emerging technologies are reshaping every industry faster than trust can keep pace. VX 2026 asks how innovation can be responsible, secure and inclusive, and how people can turn that change into opportunity." />
+        <div className="grid gap-5 md:grid-cols-3">
+          {conversations.map(({ icon: Icon, t, d }, i) => (
+            <div key={t} className="editorial-card flex min-h-56 flex-col p-7 md:p-8">
+              <div className="flex items-start justify-between">
+                <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                <Icon className="h-5 w-5 text-foreground/70" strokeWidth={1.5} />
+              </div>
+              <h3 className="mt-auto pt-10 font-display-x text-2xl">{t}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Programme */}
+      <section className="border-y border-border bg-ink py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading number="03" label="Programme" title={<>The afternoon <span className="text-accent">at a glance.</span></>} description="Thursday 10 December 2026, 3:00 – 6:00 PM, 115 Fairfield Street, Manchester M12 6EL." />
+          <ol className="divide-y divide-border border-y border-border">
+            {programme.map(([time, item]) => (
+              <li key={time} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <span className="font-mono text-sm text-accent">{time}</span>
+                <span className="text-sm leading-relaxed text-foreground/85">{item}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* More than presentations */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <SectionHeading number="04" label="More than presentations" title={<>Where conversations <span className="text-accent">become connections.</span></>} />
+        <div className="grid gap-px border border-border bg-border md:grid-cols-3">
+          {experiences.map(({ icon: Icon, t, d }) => (
+            <div key={t} className="bg-background p-7 transition-colors hover:bg-card md:p-8">
+              <Icon className="h-5 w-5 text-accent" strokeWidth={1.5} />
+              <h3 className="mt-4 font-display-x text-xl">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Pillars */}
       <section className="border-y border-border bg-ink py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="02" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} />
+          <SectionHeading number="05" label="Programme tracks" title={<>Five pillars. <span className="text-accent">One stage.</span></>} />
           <div className="grid gap-5 md:grid-cols-6">
             {pillars.map((p, i) => (
               <Link key={p.slug} to="/pillars/$slug" params={{ slug: p.slug }} className={`group relative overflow-hidden rounded-sm border border-border ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
@@ -231,7 +313,7 @@ function Index() {
 
       {/* Who should attend */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <SectionHeading number="03" label="Who should attend" title={<>People <span className="text-accent">shaping what comes next.</span></>} />
+        <SectionHeading number="06" label="Who should attend" title={<>People <span className="text-accent">shaping what comes next.</span></>} />
         <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {attendees.map((a, i) => (
             <div key={a.t} className="bg-background p-7 transition-colors hover:bg-card md:p-8">
@@ -246,7 +328,7 @@ function Index() {
       {/* Leadership teaser */}
       <section className="border-t border-border py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="04" label="The team" title={<>The people behind <span className="text-accent">the stage.</span></>} description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa." />
+          <SectionHeading number="07" label="The team" title={<>The people behind <span className="text-accent">the stage.</span></>} description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {leadership.map((m, i) => (
               <Link key={m.name} to="/team" className="group relative overflow-hidden rounded-sm border border-border">
@@ -269,7 +351,7 @@ function Index() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <img src={social} alt="Presentation and discussion at a VX session" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
         <div>
-          <p className="section-label mb-5"><span className="text-accent">05</span>Global outreach</p>
+          <p className="section-label mb-5"><span className="text-accent">08</span>Global outreach</p>
           <h2 className="font-display-x text-4xl md:text-5xl">Opportunity <span className="text-accent">without borders.</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             We open international conversations to emerging innovators and underrepresented technology ecosystems,
