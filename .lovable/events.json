@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.document_downloaded": {
+      "event_schema_version": 1,
+      "description": "A visitor downloaded a conference document (flyer, bulletin or brochure).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document"
+        ],
+        "properties": {
+          "document": {
+            "type": "string",
+            "enum": [
+              "flyer",
+              "bulletin",
+              "brochure"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

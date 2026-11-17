@@ -357,23 +357,30 @@ function Index() {
                 className="my-6 max-h-96 w-full flex-1 rounded-sm border border-foreground/20 object-contain"
               />
             </div>
-            <Button asChild variant="outline" size="lg" className="mt-4 w-full rounded-sm">
-              <a href={flyer.url} download="VX-International-Tech-Conference-2026-Flyer.jpg">
-                <Download /> Download flyer
-              </a>
-            </Button>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-1">
-              <Button asChild variant="outline" size="lg" className="w-full rounded-sm">
-                <a href={bulletin.url} download="VX-Conference-Bulletin.pdf">
-                  <Download /> Download bulletin
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="w-full rounded-sm">
-                <a href={brochure.url} download="VX-Conference-Brochure.pdf">
-                  <Download /> Download brochure
-                </a>
-              </Button>
-            </div>
+            <ul aria-label="Conference documents" className="mt-5 divide-y divide-border border-y border-border">
+              {[
+                { doc: "flyer", label: "Official flyer", meta: "JPG", href: flyer.url, file: "VX-International-Tech-Conference-2026-Flyer.jpg" },
+                { doc: "bulletin", label: "Conference bulletin", meta: "PDF", href: bulletin.url, file: "VX-Conference-Bulletin.pdf" },
+                { doc: "brochure", label: "Conference brochure", meta: "PDF", href: brochure.url, file: "VX-Conference-Brochure.pdf" },
+              ].map((d) => (
+                <li key={d.doc}>
+                  <a
+                    href={d.href}
+                    download={d.file}
+                    onClick={() =>
+                      window.__lovableEvents?.track?.("project.document_downloaded", { document: d.doc })
+                    }
+                    className="group/doc flex items-center justify-between gap-4 py-3.5 text-sm transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+                  >
+                    <span className="min-w-0">{d.label}</span>
+                    <span className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground group-hover/doc:text-accent">
+                      {d.meta}
+                      <Download className="h-4 w-4" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="min-w-0 py-4 md:col-span-2 md:pl-6">
             <p className="eyebrow text-accent">Manchester · 10 December 2026</p>

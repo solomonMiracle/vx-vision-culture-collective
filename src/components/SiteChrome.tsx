@@ -36,7 +36,7 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
     >
-      <div className="mx-auto grid min-h-24 max-w-7xl grid-cols-[auto_1fr] items-center gap-x-6 gap-y-3 px-6 py-4 lg:grid-cols-[auto_1fr_auto]">
+      <div className="mx-auto grid min-h-16 max-w-7xl lg:min-h-24 grid-cols-[auto_1fr] items-center gap-x-6 gap-y-3 px-6 py-4 lg:grid-cols-[auto_1fr_auto]">
         <Link
           to="/"
           className="shrink-0 lg:row-span-2"
@@ -44,7 +44,7 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
         >
           <img src={logo.url} alt="VX" className="h-8 w-auto lg:h-9" />
-          <MeaningLine compact className="mt-2 text-[0.625rem] leading-snug lg:text-xs" />
+          <MeaningLine compact className="mt-2 hidden text-xs leading-snug lg:flex" />
         </Link>
         <nav
           aria-label="Main navigation"
@@ -89,14 +89,14 @@ export function SiteHeader() {
           </Button>
           <Button
             variant="outline"
-            size="icon"
-            className="h-10 w-10 rounded-sm lg:hidden"
+            className="h-10 gap-2 rounded-sm px-3 text-sm font-medium lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span>{open ? "Close" : "Menu"}</span>
           </Button>
         </div>
       </div>
@@ -113,24 +113,24 @@ export function SiteHeader() {
                 to="/pillars/$slug"
                 params={{ slug: n.slug }}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-border py-4 text-2xl font-medium tracking-tight"
+                className="flex items-center justify-between border-b border-border py-3.5 text-lg font-medium"
               >
-                {n.label} <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+                {n.label} <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
               </Link>
             ))}
             <Link
               to="/about"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between py-4 text-2xl font-medium tracking-tight"
+              className="flex items-center justify-between py-3.5 text-lg font-medium"
             >
-              About <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+              About <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
             </Link>
             <Link
               to="/team"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-t border-border py-4 text-2xl font-medium tracking-tight"
+              className="flex items-center justify-between border-t border-border py-3.5 text-lg font-medium"
             >
-              Team <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+              Team <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
             </Link>
             <SummitCountdown className="mt-3 inline-flex w-fit" />
             <Button asChild className="mt-3 h-11 rounded-sm">
