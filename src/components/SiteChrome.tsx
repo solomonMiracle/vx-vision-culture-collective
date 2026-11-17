@@ -25,8 +25,16 @@ export function VXWatermark({ className = "" }: { className?: string }) {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    let lastY = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Tuck the header away while scrolling down, glide it back on scroll up.
+      setHidden(y > 160 && y > lastY);
+      lastY = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -34,17 +42,26 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
+      className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-transform duration-500 ease-out ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
     >
-      <div className="mx-auto grid min-h-16 max-w-7xl lg:min-h-24 grid-cols-[auto_1fr] items-center gap-x-6 gap-y-3 px-6 py-4 lg:grid-cols-[auto_1fr_auto]">
+      <div
+        className={`mx-auto grid max-w-7xl grid-cols-[auto_1fr] items-center gap-x-6 px-6 transition-all duration-500 ease-out lg:grid-cols-[auto_1fr_auto] ${scrolled ? "min-h-14 gap-y-0 py-2 lg:min-h-16" : "min-h-16 gap-y-3 py-4 lg:min-h-24"}`}
+      >
         <Link
           to="/"
           className="shrink-0 lg:row-span-2"
           aria-label="VX home"
           onClick={() => setOpen(false)}
         >
-          <img src={logo.url} alt="VX" className="h-8 w-auto lg:h-9" />
-          <MeaningLine compact className="mt-2 hidden text-xs leading-snug lg:flex" />
+          <img
+            src={logo.url}
+            alt="VX"
+            className={`w-auto transition-all duration-500 ease-out ${scrolled ? "h-7 lg:h-8" : "h-8 lg:h-9"}`}
+          />
+          <MeaningLine
+            compact
+            className={`hidden overflow-hidden text-xs leading-snug transition-all duration-500 ease-out lg:flex ${scrolled ? "mt-0 max-h-0 opacity-0" : "mt-2 max-h-16 opacity-100"}`}
+          />
         </Link>
         <nav
           aria-label="Main navigation"
@@ -55,10 +72,9 @@ export function SiteHeader() {
               key={n.slug}
               to="/pillars/$slug"
               params={{ slug: n.slug }}
-              className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors hover:text-foreground"
+              className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
               activeProps={{
-                className:
-                  "!text-foreground after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:bg-primary",
+                className: "!text-foreground after:scale-x-100",
               }}
             >
               {n.label}
