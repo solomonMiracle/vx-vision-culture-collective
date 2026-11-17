@@ -45,34 +45,41 @@ export function SiteHeader() {
       className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-transform duration-500 ease-out ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
     >
       <div
-        className={`mx-auto grid max-w-7xl grid-cols-[auto_1fr] items-center gap-x-6 px-6 transition-all duration-500 ease-out lg:grid-cols-[auto_1fr_auto] ${scrolled ? "min-h-14 gap-y-0 py-2 lg:min-h-16" : "min-h-16 gap-y-3 py-4 lg:min-h-24"}`}
+        className={`mx-auto flex max-w-7xl items-center gap-x-8 px-6 transition-all duration-500 ease-out ${scrolled ? "min-h-14 py-2" : "min-h-16 py-3 lg:min-h-20"}`}
       >
         <Link
           to="/"
-          className="shrink-0 lg:row-span-2"
+          className="shrink-0"
           aria-label="VX home"
           onClick={() => setOpen(false)}
         >
           <img
             src={logo.url}
             alt="VX"
-            className={`w-auto transition-all duration-500 ease-out ${scrolled ? "h-7 lg:h-8" : "h-8 lg:h-9"}`}
+            className={`w-auto transition-all duration-500 ease-out ${scrolled ? "h-7" : "h-8 lg:h-9"}`}
           />
-          <MeaningLine
-            compact
-            className={`hidden overflow-hidden text-xs leading-snug transition-all duration-500 ease-out lg:flex ${scrolled ? "mt-0 max-h-0 opacity-0" : "mt-2 max-h-16 opacity-100"}`}
-          />
+          <p
+            className={`mt-1 hidden overflow-hidden whitespace-nowrap font-mono text-[0.6rem] uppercase tracking-[0.14em] transition-all duration-500 ease-out sm:block ${scrolled ? "max-h-0 opacity-0" : "max-h-4 opacity-100"}`}
+          >
+            <span className="text-foreground/70">Vision</span>
+            <span className="text-foreground/30"> · </span>
+            <span className="text-accent">Experience</span>
+            <span className="text-foreground/30"> · </span>
+            <span className="text-foreground/70">Expectation</span>
+            <span className="text-foreground/30"> · </span>
+            <span className="text-primary">Expression</span>
+          </p>
         </Link>
         <nav
           aria-label="Main navigation"
-          className="hidden flex-wrap items-center justify-end gap-0.5 lg:col-span-2 lg:col-start-2 lg:row-start-2 lg:flex"
+          className="ml-auto hidden items-center gap-0.5 lg:flex"
         >
           {nav.map((n) => (
             <Link
               key={n.slug}
               to="/pillars/$slug"
               params={{ slug: n.slug }}
-              className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+              className="relative whitespace-nowrap px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
               activeProps={{
                 className: "!text-foreground after:scale-x-100",
               }}
@@ -83,21 +90,21 @@ export function SiteHeader() {
           <span className="mx-2 h-5 w-px bg-border" />
           <Link
             to="/about"
-            className="px-3 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground"
-            activeProps={{ className: "!text-foreground" }}
+            className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+            activeProps={{ className: "!text-foreground after:scale-x-100" }}
           >
             About
           </Link>
           <Link
             to="/team"
-            className="px-3 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground"
-            activeProps={{ className: "!text-foreground" }}
+            className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+            activeProps={{ className: "!text-foreground after:scale-x-100" }}
           >
             Team
           </Link>
         </nav>
-        <div className="col-start-2 row-start-1 flex items-center justify-end gap-3 lg:col-start-3">
-          <SummitCountdown className="hidden sm:inline-flex" />
+        <div className="ml-auto flex items-center gap-3 lg:ml-0 lg:border-l lg:border-border lg:pl-6">
+          <SummitCountdown className="hidden min-[1440px]:inline-flex" />
           <Button asChild className="hidden rounded-sm sm:inline-flex">
             <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
               Register <ArrowUpRight className="h-4 w-4" />
@@ -121,44 +128,34 @@ export function SiteHeader() {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="mx-auto flex max-w-7xl flex-col px-6 py-4"
+            className="mx-auto flex max-w-7xl flex-col px-6 py-3"
           >
-            {nav.map((n) => (
+            {[...nav.map((n) => ({ label: n.label, slug: n.slug as string | undefined })), { label: "About", slug: undefined, to: "/about" as const }, { label: "Team", slug: undefined, to: "/team" as const }].map((item, i) => (
               <Link
-                key={n.slug}
-                to="/pillars/$slug"
-                params={{ slug: n.slug }}
+                key={item.label}
+                to={item.slug ? "/pillars/$slug" : item.to!}
+                params={item.slug ? { slug: item.slug } : undefined}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-border py-3.5 text-lg font-medium"
+                className="flex items-baseline gap-4 border-b border-border/60 py-3.5 last:border-b-0"
               >
-                {n.label} <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                <span className="font-mono text-[0.65rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-base font-medium">{item.label}</span>
+                <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
               </Link>
             ))}
-            <Link
-              to="/about"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between py-3.5 text-lg font-medium"
-            >
-              About <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-            </Link>
-            <Link
-              to="/team"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-t border-border py-3.5 text-lg font-medium"
-            >
-              Team <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-            </Link>
-            <SummitCountdown className="mt-3 inline-flex w-fit" />
-            <Button asChild className="mt-3 h-11 rounded-sm">
-              <a
-                href={EVENTBRITE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-              >
-                Register
-              </a>
-            </Button>
+            <div className="flex items-center justify-between gap-3 py-4">
+              <SummitCountdown className="inline-flex" />
+              <Button asChild className="h-10 rounded-sm px-5">
+                <a
+                  href={EVENTBRITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  Register
+                </a>
+              </Button>
+            </div>
           </nav>
         </div>
       )}
