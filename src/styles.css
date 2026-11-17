@@ -351,3 +351,28 @@
   }
   &::after { right: 0; bottom: 0; width: 1.25rem; height: 1.25rem; background: var(--primary); }
 }
+
+/* Mobile menu opens like a page of a book swinging down from the header. */
+.book-menu {
+  transform: rotateX(-92deg);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.book-menu.is-open { transform: rotateX(0deg); opacity: 1; }
+.book-menu nav > * {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.book-menu.is-open nav > * { opacity: 1; transform: none; }
+.book-menu.is-open nav > *:nth-child(1) { transition-delay: 0.12s; }
+.book-menu.is-open nav > *:nth-child(2) { transition-delay: 0.16s; }
+.book-menu.is-open nav > *:nth-child(3) { transition-delay: 0.2s; }
+.book-menu.is-open nav > *:nth-child(4) { transition-delay: 0.24s; }
+.book-menu.is-open nav > *:nth-child(5) { transition-delay: 0.28s; }
+.book-menu.is-open nav > *:nth-child(6) { transition-delay: 0.32s; }
+.book-menu.is-open nav > *:nth-child(7) { transition-delay: 0.36s; }
+.book-menu.is-open nav > *:nth-child(8) { transition-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .book-menu, .book-menu nav > * { transition: none; }
+}

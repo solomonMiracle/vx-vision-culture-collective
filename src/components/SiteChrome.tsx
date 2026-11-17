@@ -1,7 +1,7 @@
 import { EVENTBRITE_URL, SOCIAL_LINKS } from "@/lib/links";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X, Instagram, Facebook, Linkedin } from "lucide-react";
+import { ArrowUpRight, Instagram, Facebook, Linkedin } from "lucide-react";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
 import { SummitCountdown } from "@/components/SummitCountdown";
@@ -110,21 +110,28 @@ export function SiteHeader() {
               Register <ArrowUpRight className="h-4 w-4" />
             </a>
           </Button>
-          <Button
-            variant="outline"
-            className="h-10 gap-2 rounded-sm px-3 text-sm font-medium lg:hidden"
+          <button
+            type="button"
+            className="group flex h-10 items-center gap-3 rounded-sm bg-primary pl-3 pr-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-colors hover:bg-primary/90 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            <span>{open ? "Close" : "Menu"}</span>
-          </Button>
+            <span className="relative block h-3 w-5" aria-hidden>
+              <span className={`absolute left-0 h-0.5 w-5 bg-current transition-all duration-300 ${open ? "top-[5px] rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 top-[5px] h-0.5 bg-current transition-all duration-300 ${open ? "w-0 opacity-0" : "w-3.5"}`} />
+              <span className={`absolute left-0 h-0.5 w-5 bg-current transition-all duration-300 ${open ? "top-[5px] -rotate-45" : "top-[10px]"}`} />
+            </span>
+            <span className="text-[0.72rem]">{open ? "Close" : "Menu"}</span>
+          </button>
         </div>
       </div>
-      {open && (
-        <div className="border-t border-border bg-background lg:hidden">
+      <div className="absolute inset-x-0 top-full lg:hidden [perspective:1400px]">
+        <div
+          inert={!open}
+          className={`book-menu origin-top border-t border-border bg-background shadow-2xl ${open ? "is-open" : "pointer-events-none"}`}
+        >
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
@@ -176,7 +183,7 @@ export function SiteHeader() {
             </div>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }
