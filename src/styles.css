@@ -325,3 +325,25 @@
     }
   }
 }
+
+/* Mobile menu unfolds like pages turning: each line swings down in sequence. */
+.vx-menu nav { perspective: 900px; }
+.vx-menu nav > * {
+  opacity: 0;
+  transform: rotateX(-75deg) translateY(-12px);
+  transform-origin: top center;
+  transition: opacity 380ms ease, transform 520ms cubic-bezier(.2,.7,.2,1);
+}
+.vx-menu.is-open nav > * { opacity: 1; transform: none; }
+.vx-menu.is-open nav > *:nth-child(1) { transition-delay: 80ms; }
+.vx-menu.is-open nav > *:nth-child(2) { transition-delay: 130ms; }
+.vx-menu.is-open nav > *:nth-child(3) { transition-delay: 180ms; }
+.vx-menu.is-open nav > *:nth-child(4) { transition-delay: 230ms; }
+.vx-menu.is-open nav > *:nth-child(5) { transition-delay: 280ms; }
+.vx-menu.is-open nav > *:nth-child(6) { transition-delay: 330ms; }
+.vx-menu.is-open nav > *:nth-child(7) { transition-delay: 380ms; }
+.vx-menu.is-open nav > *:nth-child(8) { transition-delay: 430ms; }
+.vx-menu.is-open nav > *:nth-child(9) { transition-delay: 480ms; }
+@media (prefers-reduced-motion: reduce) {
+  .vx-menu nav > * { transition: none; transform: none; }
+}
