@@ -100,12 +100,8 @@ export function SiteHeader() {
           </Button>
         </div>
       </div>
-      <div
-        aria-hidden={!open}
-        inert={!open}
-        className={`grid bg-background transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none lg:hidden ${open ? "grid-rows-[1fr] border-t border-border" : "grid-rows-[0fr]"}`}
-      >
-        <div className={`vx-menu min-h-0 overflow-hidden ${open ? "is-open" : ""}`}>
+      {open && (
+        <div className="border-t border-border bg-background lg:hidden">
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
@@ -149,7 +145,7 @@ export function SiteHeader() {
             </Button>
           </nav>
         </div>
-      </div>
+      )}
     </header>
   );
 }
