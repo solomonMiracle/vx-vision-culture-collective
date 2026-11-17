@@ -52,7 +52,7 @@ export function MemberProfile({ member }: { member: Member }) {
             {member.stats && (
               <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-4">
                 {member.stats.map((s) => (
-                  <div key={s.label} className="bg-background p-4">
+                  <div key={s.label} className="bg-card p-4">
                     <p className="font-display-hero text-2xl text-accent">{s.value}</p>
                     <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{s.label}</p>
                   </div>

@@ -16,10 +16,10 @@ const initials = (role: string) => role.split(/\s+/).filter((w) => /^[A-Z]/.test
 
 /* Each team carries its own colour: names, profile links, initials and hover borders. */
 const teamAccent: Record<string, { text: string; hoverBorder: string }> = {
-  Leadership: { text: "text-team-leadership", hoverBorder: "" },
-  "Publicity Team": { text: "text-team-publicity", hoverBorder: "" },
-  "Tech Team": { text: "text-team-tech", hoverBorder: "" },
-  "Events & Partnerships": { text: "text-team-events", hoverBorder: "" },
+  Leadership: { text: "text-team-leadership", hoverBorder: "hover:[&_.editorial-card]:border-team-leadership" },
+  "Publicity Team": { text: "text-team-publicity", hoverBorder: "hover:[&_.editorial-card]:border-team-publicity" },
+  "Tech Team": { text: "text-team-tech", hoverBorder: "hover:[&_.editorial-card]:border-team-tech" },
+  "Events & Partnerships": { text: "text-team-events", hoverBorder: "hover:[&_.editorial-card]:border-team-events" },
 };
 
 function Team() {
@@ -32,7 +32,7 @@ function Team() {
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">From leadership to publicity and tech, these are the people who make every VX summit happen.</p>
       </section>
       {groups.map((g, groupIndex) => {
-        const accent = teamAccent[g.title] ?? { text: "text-accent", hoverBorder: "" };
+        const accent = teamAccent[g.title] ?? { text: "text-accent", hoverBorder: "hover:[&_.editorial-card]:border-accent" };
         return (
         <section key={g.title} className="mx-auto max-w-7xl px-6 py-12">
           <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} numberClass={accent.text} />
@@ -59,7 +59,7 @@ function Team() {
                       </span>
                     </div>
                   ) : (
-                    <div className={`flex h-28 w-full items-center justify-between border-b border-border pb-6 pt-6 text-4xl font-medium ${accent.text}`}>
+                    <div className={`flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium ${accent.text}`}>
                       {isLeadership ? (
                         <img src={vxLogo.url} alt="" aria-hidden className="h-10 w-auto" />
                       ) : (
@@ -68,7 +68,7 @@ function Team() {
                       <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col pt-5 pb-2">
+                  <div className="flex flex-1 flex-col p-6">
                     <p className="text-lg font-semibold">{m.role}</p>
                     {m.name && m.name !== "Member Name" && (
                       <p className={`mt-1 text-sm ${accent.text}`}>{m.name}</p>
