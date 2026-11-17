@@ -33,7 +33,7 @@ use the editor.
 
 - Present homepage category images above their editorial captions and reuse shared pillar images on detail pages; this keeps engineering subjects inspectable rather than hidden beneath text overlays.
 
-- Reuse MeaningLine's compact mode beneath the header logo so the header and footer share the same VX meaning and colour roles.
+- Show the VX meaning words beneath the header logo in the same Vision, Experience, Expectation, Expression order and colour roles as the footer's MeaningLine.
 
 - Use the shared SectionHeading and editorial-card styles for content sections and repeated cards so the numbered, outlined presentation stays consistent across VX pages.
 - Keep pillar imagery in the shared pillar data so the homepage and each pillar page show the same subject specific gallery image.
