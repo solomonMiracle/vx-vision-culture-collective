@@ -8,6 +8,7 @@ import {
   Users,
   Radio,
   Download,
+  ChevronRight,
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
@@ -220,6 +221,16 @@ function Index() {
                 Connecting innovators, business leaders, researchers and policymakers from Africa to
                 the United Kingdom and beyond.
               </p>
+              <div className="mt-6 grid max-w-md gap-2">
+                <p className="fm-band fm-band-red">
+                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />10 December 2026</span>
+                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />Manchester, United Kingdom</span>
+                </p>
+                <p className="fm-band fm-band-blue">
+                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />3:00 to 6:00 PM GMT</span>
+                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />Registration free</span>
+                </p>
+              </div>
               <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
                 <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8">
                   <a href="#summit">
@@ -272,9 +283,12 @@ function Index() {
             THE VX PLATFORM / 2026
           </span>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
           {formats.map(({ image, icon: Icon, t, d }, i) => (
-            <div key={t} className="editorial-card group overflow-hidden">
+            <div
+              key={t}
+              className={`fm-teeth group w-[82%] shrink-0 snap-start overflow-hidden sm:w-[45%] lg:w-auto ${i % 2 === 0 ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"}`}
+            >
               <img
                 src={image}
                 alt={
@@ -285,15 +299,15 @@ function Index() {
                       : t
                 }
                 loading="lazy"
-                className="img-zoom aspect-[4/3] w-full object-cover"
+                className="img-zoom aspect-[16/9] w-full object-cover"
               />
-              <div className="p-5">
+              <div className="p-6">
                 <div className="flex items-start justify-between">
-                  <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                  <Icon className="h-5 w-5 text-accent" strokeWidth={1.5} />
+                  <span className="font-mono text-xs opacity-80">0{i + 1}</span>
+                  <Icon className="h-5 w-5" strokeWidth={1.5} />
                 </div>
-                <h3 className="mt-5 font-display-x text-2xl">{t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                <h3 className="mt-4 font-display-hero text-2xl uppercase">{t}</h3>
+                <p className="mt-3 text-sm leading-relaxed opacity-90">{d}</p>
               </div>
             </div>
           ))}
@@ -479,15 +493,17 @@ function Index() {
             </>
           }
         />
-        <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {attendees.map((a, i) => (
-            <div key={a.t} className="bg-background p-7 transition-colors hover:bg-card md:p-8">
-              <p className="font-mono text-xs text-accent">0{i + 1}</p>
-              <h3 className="mt-4 font-display-x text-xl">{a.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.d}</p>
-            </div>
+        <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          {attendees.map((a) => (
+            <li key={a.t} className="flex gap-4">
+              <ChevronRight className="mt-1 h-6 w-6 shrink-0 text-primary" strokeWidth={2.5} />
+              <div>
+                <h3 className="font-display-x text-xl">{a.t}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{a.d}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Leadership teaser */}
@@ -505,22 +521,20 @@ function Index() {
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {leadership.map((m, i) => (
-              <Link
-                key={m.name}
-                to="/team"
-                className="group relative overflow-hidden rounded-sm border border-border"
-              >
-                <img
-                  src={m.photo}
-                  alt={m.name}
-                  loading="lazy"
-                  className="img-zoom aspect-[4/5] w-full object-cover object-top"
-                />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/95 via-ink/30 to-transparent p-5">
-                  <p className="font-mono text-xs text-accent">0{i + 1}</p>
-                  <h3 className="mt-1 font-display-x text-xl">{m.name}</h3>
-                  <p className="text-sm text-foreground/75">{m.role}</p>
+              <Link key={m.name} to="/team" className="group block">
+                <div className="pixel-corner overflow-hidden bg-muted">
+                  <img
+                    src={m.photo}
+                    alt={m.name}
+                    loading="lazy"
+                    className="img-zoom aspect-[4/5] w-full object-cover object-top"
+                  />
                 </div>
+                <h3 className="mt-4 font-display-x text-xl">{m.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{m.role}</p>
+                <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium uppercase text-accent">
+                  See more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </p>
               </Link>
             ))}
           </div>

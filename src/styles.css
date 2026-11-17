@@ -325,3 +325,30 @@
     }
   }
 }
+
+/* Event-style accents: gradient info bands, toothed card edges, pixel corners. */
+@utility fm-band {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  padding: 0.85rem 1.5rem 0.85rem 1.25rem;
+  font-family: var(--font-display); text-transform: uppercase; font-size: 0.95rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.25rem) 100%, 0 100%);
+}
+@utility fm-band-red { background-image: linear-gradient(90deg, var(--primary) 55%, transparent); color: var(--primary-foreground); }
+@utility fm-band-blue { background-image: linear-gradient(90deg, var(--accent) 55%, transparent); color: var(--accent-foreground); }
+@utility fm-teeth {
+  position: relative; padding-bottom: 2.5rem;
+  &::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 1rem;
+    background: linear-gradient(90deg, var(--background) 50%, transparent 50%) 0 0 / 1.5rem 100% repeat-x;
+  }
+}
+@utility pixel-corner {
+  position: relative;
+  &::before, &::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
+  &::before {
+    top: 0; left: 0; width: 28%; height: 14%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    box-shadow: 0 0 0 0 transparent;
+  }
+  &::after { right: 0; bottom: 0; width: 14%; height: 14%; background: var(--primary); }
+}
