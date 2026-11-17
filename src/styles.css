@@ -76,8 +76,8 @@
   --color-team-publicity: oklch(0.78 0.15 85);
   --color-team-tech: oklch(0.68 0.16 252);
   --color-team-events: oklch(0.72 0.14 195);
-  --font-display: "Sora", system-ui, sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 }
 
@@ -144,16 +144,16 @@
 @utility bg-scrim { background-image: var(--gradient-scrim); }
 @utility font-display-x {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 /* Heavier, tighter cut for the largest headlines. */
 @utility font-display-hero {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
 }
 /* The four words VX stands for: set bold in the display face. */
 @utility meaning-word {

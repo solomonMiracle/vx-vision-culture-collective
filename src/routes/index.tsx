@@ -203,21 +203,22 @@ function Index() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
-        <div className="mx-auto flex min-h-[min(680px,76svh)] max-w-7xl flex-col justify-end px-6 pb-8 pt-12 sm:pb-12 sm:pt-20">
+        <div className="mx-auto flex min-h-[min(760px,88svh)] max-w-7xl flex-col justify-end px-6 pb-8 pt-12 sm:pb-12 sm:pt-20">
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
             <div>
-              <div className="mb-4 flex items-start gap-3 sm:mb-6">
-                <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-12" />
-                <sup className="top-0 max-w-56 pt-1 text-xs uppercase leading-relaxed text-foreground">
-                  International Tech Conferences & Business Summits
-                </sup>
+              <div className="mb-6 flex items-center gap-4 sm:mb-8">
+                <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-11" />
+                <span className="h-8 w-px bg-foreground/30" aria-hidden />
+                <span className="max-w-60 font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.22em] text-foreground/80">
+                  International Tech Conferences &amp; Business Summits
+                </span>
               </div>
-              <h1 className="animate-rise max-w-3xl font-display-hero text-[2rem] leading-tight sm:text-6xl lg:text-7xl">
+              <h1 className="animate-rise max-w-4xl font-display-hero text-[2.6rem] sm:text-7xl lg:text-[5.5rem]">
                 Tech conferences.
                 <br />
-                <span className="text-accent">Business summits.</span>
+                <span className="serif-accent font-normal tracking-normal text-accent">Business summits.</span>
               </h1>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/80 sm:mt-6 sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/75 sm:mt-7 sm:text-lg">
                 Connecting innovators, business leaders, researchers and policymakers from Africa to
                 the United Kingdom and beyond.
               </p>
