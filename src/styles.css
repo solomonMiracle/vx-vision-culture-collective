@@ -145,26 +145,26 @@
 @utility font-display-x {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.05;
 }
 /* Heavier, tighter cut for the largest headlines. */
 @utility font-display-hero {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.02;
 }
 /* The four words VX stands for: set bold in the display face. */
 @utility meaning-word {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
 }
 @utility meaning-line {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
   line-height: 1.18;
 }
 @utility serif-accent {

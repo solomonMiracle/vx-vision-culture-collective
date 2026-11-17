@@ -1,5 +1,9 @@
 # VX design upgrade
 
+- [x] Redesign the homepage with a stronger technology editorial layout and subject specific category photographs; verified phone and desktop, downloads and navigation.
+- [x] Assess advertising readiness and save a first campaign proposal with an unapproved budget; no campaign created or spending started.
+- [ ] Campaign preparation awaits audience, market and rough budget approval, then research and channel choices; launch also needs account access and measurement appropriate to the selected objective.
+
 - [x] Add a website grounded conference assistant with one unsaved conversation; verified real answers, follow ups, unknown parking facts, phone layout and error recovery.
 - [x] Add Instagram, Facebook and LinkedIn links across the shared footer and organisation search identity.
 

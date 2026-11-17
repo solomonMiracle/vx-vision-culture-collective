@@ -31,6 +31,8 @@ use the editor.
 
 ## Presentation rules
 
+- Present homepage category images above their editorial captions and reuse shared pillar images on detail pages; this keeps engineering subjects inspectable rather than hidden beneath text overlays.
+
 - Reuse MeaningLine's compact mode beneath the header logo so the header and footer share the same VX meaning and colour roles.
 
 - Use the shared SectionHeading and editorial-card styles for content sections and repeated cards so the numbered, outlined presentation stays consistent across VX pages.
