@@ -292,3 +292,36 @@
   animation: vx-blink-down 1.6s ease-in-out infinite;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
+
+/* Scroll flow: sections glide into place as they enter, like slides advancing. */
+@keyframes vx-flow-in {
+  from { opacity: 0; transform: translateY(56px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vx-flow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section:not(:first-child) > * {
+      animation: vx-flow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    main section:not(:first-child) > * > * {
+      animation: vx-flow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    /* Thin red to blue reading-progress line along the top edge. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 2px;
+      z-index: 60;
+      transform-origin: left;
+      background-image: var(--gradient-vx);
+      animation: vx-flow-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
