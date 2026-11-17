@@ -130,19 +130,37 @@ export function SiteHeader() {
             aria-label="Mobile navigation"
             className="mx-auto flex max-w-7xl flex-col px-6 py-3"
           >
-            {[...nav.map((n) => ({ label: n.label, slug: n.slug as string | undefined })), { label: "About", slug: undefined, to: "/about" as const }, { label: "Team", slug: undefined, to: "/team" as const }].map((item, i) => (
+            {nav.map((n, i) => (
               <Link
-                key={item.label}
-                to={item.slug ? "/pillars/$slug" : item.to!}
-                params={item.slug ? { slug: item.slug } : undefined}
+                key={n.slug}
+                to="/pillars/$slug"
+                params={{ slug: n.slug }}
                 onClick={() => setOpen(false)}
-                className="flex items-baseline gap-4 border-b border-border/60 py-3.5 last:border-b-0"
+                className="flex items-baseline gap-4 border-b border-border/60 py-3.5"
               >
                 <span className="font-mono text-[0.65rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-base font-medium">{item.label}</span>
+                <span className="text-base font-medium">{n.label}</span>
                 <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
               </Link>
             ))}
+            <Link
+              to="/about"
+              onClick={() => setOpen(false)}
+              className="flex items-baseline gap-4 border-b border-border/60 py-3.5"
+            >
+              <span className="font-mono text-[0.65rem] text-accent">06</span>
+              <span className="text-base font-medium">About</span>
+              <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
+            </Link>
+            <Link
+              to="/team"
+              onClick={() => setOpen(false)}
+              className="flex items-baseline gap-4 py-3.5"
+            >
+              <span className="font-mono text-[0.65rem] text-accent">07</span>
+              <span className="text-base font-medium">Team</span>
+              <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
+            </Link>
             <div className="flex items-center justify-between gap-3 py-4">
               <SummitCountdown className="inline-flex" />
               <Button asChild className="h-10 rounded-sm px-5">
