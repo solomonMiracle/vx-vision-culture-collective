@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as ApiConferenceChatRouteImport } from './routes/api/conference-chat'
 import { Route as PeopleSlugRouteImport } from './routes/people.$slug'
 import { Route as PillarsSlugRouteImport } from './routes/pillars.$slug'
 
@@ -36,6 +37,11 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiConferenceChatRoute = ApiConferenceChatRouteImport.update({
+  id: '/api/conference-chat',
+  path: '/api/conference-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PeopleSlugRoute = PeopleSlugRouteImport.update({
   id: '/people/$slug',
   path: '/people/$slug',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
+  '/api/conference-chat': typeof ApiConferenceChatRoute
   '/people/$slug': typeof PeopleSlugRoute
   '/pillars/$slug': typeof PillarsSlugRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
+  '/api/conference-chat': typeof ApiConferenceChatRoute
   '/people/$slug': typeof PeopleSlugRoute
   '/pillars/$slug': typeof PillarsSlugRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/team': typeof TeamRoute
+  '/api/conference-chat': typeof ApiConferenceChatRoute
   '/people/$slug': typeof PeopleSlugRoute
   '/pillars/$slug': typeof PillarsSlugRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/team'
+    | '/api/conference-chat'
     | '/people/$slug'
     | '/pillars/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/team'
+    | '/api/conference-chat'
     | '/people/$slug'
     | '/pillars/$slug'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/team'
+    | '/api/conference-chat'
     | '/people/$slug'
     | '/pillars/$slug'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TeamRoute: typeof TeamRoute
+  ApiConferenceChatRoute: typeof ApiConferenceChatRoute
   PeopleSlugRoute: typeof PeopleSlugRoute
   PillarsSlugRoute: typeof PillarsSlugRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/conference-chat': {
+      id: '/api/conference-chat'
+      path: '/api/conference-chat'
+      fullPath: '/api/conference-chat'
+      preLoaderRoute: typeof ApiConferenceChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/people/$slug': {
       id: '/people/$slug'
       path: '/people/$slug'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TeamRoute: TeamRoute,
+  ApiConferenceChatRoute: ApiConferenceChatRoute,
   PeopleSlugRoute: PeopleSlugRoute,
   PillarsSlugRoute: PillarsSlugRoute,
 }

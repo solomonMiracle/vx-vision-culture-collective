@@ -39,6 +39,9 @@ use the editor.
 
 ## Search discovery
 
+- Ground the public conference assistant in shared local website data and a reviewed document programme, and adapt Gateway Responses events into UIMessage text parts without saved history; this prevents invented details and keeps model credentials server side.
+- Use the shared social link list for visible links and Organization sameAs so attendee navigation and search identity remain aligned.
+
 - Keep team biographies in the shared team data and render named members at dedicated profile URLs so crawlers can read their VX affiliation without clicking a dialog.
 - Use explicit sitemap decisions on every route and the router-derived sitemap helper, adding public dynamic destinations from the same local content sources.
 - Put self-referencing canonical URLs and page-specific metadata on leaf routes only to prevent duplicated or inherited page identity.

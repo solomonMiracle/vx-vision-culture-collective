@@ -1,5 +1,8 @@
 # VX design upgrade
 
+- [x] Add a website grounded conference assistant with one unsaved conversation; verified real answers, follow ups, unknown parking facts, phone layout and error recovery.
+- [x] Add Instagram, Facebook and LinkedIn links across the shared footer and organisation search identity.
+
 - [x] Add supplied JoshMetro and Tochbliz sponsor and partner logos; refine the header with the VX meaning beneath the logo. Verified desktop and phone header, images, menu and flyer arrow; four tests passed.
 
 - [x] Improve VX search metadata, crawlable team profiles and sitemap; verified 19 public URLs, server-rendered VX affiliations, desktop and phone navigation, and passing tests.
@@ -19,7 +22,7 @@
 - [x] Verify navigation and layouts on desktop and mobile.
 - [x] Give each team group its own colour identity on the Team page (Leadership red, Publicity gold, Tech blue, Events & Partnerships teal); verify and commit.
 - [x] Study the FM Summit London homepage, compare with VX, apply improvements (hero date/venue strip, Who should attend, team teaser added).
-- [ ] Waiting on the user: brochure PDF, ticket prices, exact Manchester venue name, agenda/schedule, confirmed speaker list and social media handles. Flyer and Eventbrite event link have been supplied.
+- [ ] Exact Manchester venue building name and X account await the user; brochure, programme, free registration and three social pages have been supplied.
 - [x] Add ASSET Conference keynote voices to the homepage, replace generated images with real photos, add key figures strip.
 - [x] Chair profile: drop "First Class"; Dr. Mfonobong: title Dr., remove postdoctoral researcher mentions.
 - [x] Dr. Sunday headline set, moved into Leadership and homepage; new photo for Dr. Mfonobong.

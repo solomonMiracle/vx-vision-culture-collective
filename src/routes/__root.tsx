@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { PartnerStrip } from "../components/PartnerStrip";
+import { ConferenceAssistant } from "../components/ConferenceAssistant";
+import { SOCIAL_LINKS, EVENTBRITE_URL } from "@/lib/links";
 
 function NotFoundComponent() {
   return (
@@ -85,11 +87,42 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "VX" },
-      { property: "og:site_name", content: "VX International Tech Conferences and Business Summits" },
+      {
+        property: "og:site_name",
+        content: "VX International Tech Conferences and Business Summits",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", "@id": "https://vxsummit.com/#organization", name: "VX International Tech Conferences and Business Summits", alternateName: ["VX", "VX Summit", "VXSummit", "VX Tech Conferences and Business Summits"], sameAs: ["https://www.eventbrite.com/e/international-tech-conference-2026-tickets-2004617989369"], knowsAbout: ["Tech conferences", "Business summits", "Innovation", "Art and culture", "Fashion technology"], logo: "https://vxsummit.com/favicon.png", url: "https://vxsummit.com/", description: "VX organises tech conferences and business summits across technology, business, innovation, art and culture, and fashion." }) }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://vxsummit.com/#organization",
+          name: "VX International Tech Conferences and Business Summits",
+          alternateName: [
+            "VX",
+            "VX Summit",
+            "VXSummit",
+            "VX Tech Conferences and Business Summits",
+          ],
+          sameAs: [EVENTBRITE_URL, ...SOCIAL_LINKS.map((link) => link.url)],
+          knowsAbout: [
+            "Tech conferences",
+            "Business summits",
+            "Innovation",
+            "Art and culture",
+            "Fashion technology",
+          ],
+          logo: "https://vxsummit.com/favicon.png",
+          url: "https://vxsummit.com/",
+          description:
+            "VX organises tech conferences and business summits across technology, business, innovation, art and culture, and fashion.",
+        }),
+      },
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -136,6 +169,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <PartnerStrip />
+      <ConferenceAssistant />
     </QueryClientProvider>
   );
 }
