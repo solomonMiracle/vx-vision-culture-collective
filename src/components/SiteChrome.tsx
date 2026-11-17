@@ -44,7 +44,7 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
         >
           <img src={logo.url} alt="VX" className="h-8 w-auto lg:h-9" />
-          <MeaningLine className="mt-1 hidden text-[0.62rem] font-medium uppercase tracking-[0.18em] lg:flex" />
+          <MeaningLine compact className="mt-2 hidden text-xs leading-snug lg:flex" />
         </Link>
         <nav
           aria-label="Main navigation"
