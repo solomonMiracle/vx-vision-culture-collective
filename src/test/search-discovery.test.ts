@@ -20,6 +20,9 @@ describe("Public team search discovery", () => {
   it("appoints Chidiogo as Head of Media and Publicity", () => {
     expect(getMember("chidiogo-maureen-maduka")?.role).toBe("Head of Media and Publicity");
   });
+  it("appoints Darlyn to lead global relations and diaspora engagement", () => {
+    expect(getMember("darlyn-okojie")?.role).toBe("Head of Global Relations & Diaspora Engagement");
+  });
   it("removes all unfilled seats from public team groups", () => {
     expect(groups.flatMap(group => group.members).filter(member => !member.name || member.name === "Member Name")).toEqual([]);
   });

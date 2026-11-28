@@ -138,29 +138,6 @@ export const groups: { title: string; members: Member[] }[] = [
   ] },
   { title: "Publicity Team", members: [
     {
-      name: "Darlyn Okojie",
-      role: "Head of Publicity",
-      note: "Founder, Humaine Solutions. AI adoption and organisational change.",
-      photo: darlynPhoto.url,
-      bio: [
-        "Darlyn Okojie is a UK based entrepreneur and Founder of Humaine Solutions, working across artificial intelligence, human centred change management and digital transformation in the United Kingdom and Africa.",
-        "Her expertise spans AI adoption, organisational transformation, business strategy and enterprise development. Her earlier ventures include Memo Africa, a technology enabled employee welfare and engagement platform that she co-founded, and Rugs & Floors Africa, which she founded.",
-        "She serves as a Co-Lead within the Chartered Management Institute North West community. As VX Head of Publicity, she brings her experience in communication, stakeholder engagement and organisational change to the platform's public engagement.",
-      ],
-      stats: [
-        { value: "Founder", label: "Humaine Solutions" },
-        { value: "AI", label: "Adoption and digital transformation" },
-        { value: "Change", label: "Human centred organisational change" },
-        { value: "Co-Lead", label: "Chartered Management Institute, North West" },
-      ],
-      roles: [
-        { label: "Humaine Solutions", detail: "Founder" },
-        { label: "VX", detail: "Head of Publicity" },
-        { label: "Chartered Management Institute", detail: "Co-Lead, North West community" },
-        { label: "Previous ventures", detail: "Co-founder of Memo Africa and founder of Rugs & Floors Africa" },
-      ],
-    },
-    {
       name: "Chidiogo Maureen Maduka",
       role: "Head of Media and Publicity",
       note: "Lead Data Scientist and AI Specialist, VizionMinds Technology Group",
@@ -283,6 +260,31 @@ export const groups: { title: string; members: Member[] }[] = [
         { label: "Innovation programme", detail: "Low carbon concrete technologies and modular construction systems for sustainable, affordable housing" },
         { label: "Manchester Metropolitan University", detail: "Industry collaboration bridging academic research and commercial implementation" },
         { label: "ASSETS Conference", detail: "Speaker, 5th International Adaptive and Sustainable Science, Engineering and Technology Conference" },
+      ],
+    },
+  ] },
+  { title: "Global Relations & Diaspora", members: [
+    {
+      name: "Darlyn Okojie",
+      role: "Head of Global Relations & Diaspora Engagement",
+      note: "Founder, Humaine Solutions. International partners and diaspora networks.",
+      photo: darlynPhoto.url,
+      bio: [
+        "Darlyn Okojie is a UK based entrepreneur and Founder of Humaine Solutions, working across artificial intelligence, human centred change management and digital transformation in the United Kingdom and Africa.",
+        "Her expertise spans AI adoption, organisational transformation, business strategy and enterprise development. Her earlier ventures include Memo Africa, a technology enabled employee welfare and engagement platform that she co-founded, and Rugs & Floors Africa, which she founded.",
+        "She serves as a Co-Lead within the Chartered Management Institute North West community. As VX Head of Global Relations & Diaspora Engagement, she builds the organisation's relationships with international partners, professional bodies and diaspora communities, connecting VX programmes to the people, institutions and markets on both sides of the UK and Africa corridor.",
+      ],
+      stats: [
+        { value: "Founder", label: "Humaine Solutions" },
+        { value: "Global", label: "Cross border networks and partnerships" },
+        { value: "Diaspora", label: "Community and institutional engagement" },
+        { value: "Co-Lead", label: "Chartered Management Institute, North West" },
+      ],
+      roles: [
+        { label: "Humaine Solutions", detail: "Founder" },
+        { label: "VX", detail: "Head of Global Relations & Diaspora Engagement" },
+        { label: "Chartered Management Institute", detail: "Co-Lead, North West community" },
+        { label: "Previous ventures", detail: "Co-founder of Memo Africa and founder of Rugs & Floors Africa" },
       ],
     },
   ] },

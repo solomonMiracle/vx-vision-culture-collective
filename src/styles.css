@@ -76,6 +76,7 @@
   --color-team-publicity: oklch(0.78 0.15 85);
   --color-team-tech: oklch(0.68 0.16 252);
   --color-team-events: oklch(0.72 0.14 195);
+  --color-team-global: oklch(0.70 0.14 152);
   --font-display: "Geist", system-ui, sans-serif;
   --font-sans: "Geist", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;

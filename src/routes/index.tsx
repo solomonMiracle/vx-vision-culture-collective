@@ -475,7 +475,7 @@ function Index() {
                 The people behind <span className="text-accent">the stage.</span>
               </>
             }
-            description="Leadership, publicity, technology and events teams working across the United Kingdom and Africa."
+            description="Leadership, global relations, publicity, technology and events teams working across the United Kingdom and Africa."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {leadership.map((m, i) => (
