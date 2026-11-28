@@ -8,7 +8,7 @@ export function SectionHeading({ number, label, title, description, numberClass 
   numberClass?: string;
 }) {
   return (
-    <div className="mb-10 grid gap-5 lg:mb-12 lg:grid-cols-[1fr_22rem] lg:items-end">
+    <div className={`mb-10 grid gap-5 lg:mb-12 lg:items-end ${description ? "lg:grid-cols-[1fr_22rem]" : ""}`}>
       <div>
         <p className="section-label mb-5"><span className={`font-mono ${numberClass}`}>{number}</span><span>{label}</span></p>
         <h2 className="font-display-x text-4xl leading-tight md:text-5xl">{title}</h2>

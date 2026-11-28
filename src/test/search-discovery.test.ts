@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getMember, members, memberSlug } from "@/lib/team";
+import { getMember, groups, members, memberSlug } from "@/lib/team";
 import { sitemapXML } from "@/lib/sitemap";
 
 describe("Public team search discovery", () => {
@@ -9,10 +9,19 @@ describe("Public team search discovery", () => {
   });
   it("gives every real team member a unique public destination", () => {
     const slugs = members.map(memberSlug);
-    expect(slugs.length).toBe(11);
+    expect(slugs.length).toBe(12);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(slugs).not.toContain("member-name");
     expect(slugs).not.toContain("");
+  });
+  it("appoints Mina Obeten to lead legal and stakeholder engagement", () => {
+    expect(getMember("mina-obeten")?.role).toBe("Head of Legal & Stakeholder Engagement");
+  });
+  it("appoints Chidiogo as Head of Media and Publicity", () => {
+    expect(getMember("chidiogo-maureen-maduka")?.role).toBe("Head of Media and Publicity");
+  });
+  it("removes all unfilled seats from public team groups", () => {
+    expect(groups.flatMap(group => group.members).filter(member => !member.name || member.name === "Member Name")).toEqual([]);
   });
   it("lists profiles on the public domain without artificial change dates", () => {
     const xml = sitemapXML("https://vxsummit.com", members.map(member => ({ path: "/people/" + memberSlug(member) })));

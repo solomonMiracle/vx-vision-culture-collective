@@ -1,5 +1,10 @@
 # VX design upgrade
 
+- [x] Add Mina Obeten with her portrait and legal leadership role; update Chidiogo's title and remove the four vacant team cards.
+- [x] Add the supplied website disclaimer as a dedicated page with accurate privacy disclosures and a footer link.
+- [x] Simplify the homepage opening while retaining the active video; adapt the supplied visual reference on About only.
+- [x] Verify team profiles, disclaimer navigation and homepage on desktop and phone; 12 tests passed and video playback confirmed.
+
 - [x] Redesign the homepage with a stronger technology editorial layout and subject specific category photographs; verified phone and desktop, downloads and navigation.
 - [x] Assess advertising readiness and save a first campaign proposal with an unapproved budget; no campaign created or spending started.
 - [ ] Campaign preparation awaits audience, market and rough budget approval, then research and channel choices; launch also needs account access and measurement appropriate to the selected objective.

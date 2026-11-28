@@ -47,3 +47,4 @@ use the editor.
 - Keep team biographies in the shared team data and render named members at dedicated profile URLs so crawlers can read their VX affiliation without clicking a dialog.
 - Use explicit sitemap decisions on every route and the router-derived sitemap helper, adding public dynamic destinations from the same local content sources.
 - Put self-referencing canonical URLs and page-specific metadata on leaf routes only to prevent duplicated or inherited page identity.
+- Keep the website disclaimer on a dedicated public leaf route linked from the footer; describe only the privacy and tracking behaviour actually used by the site.

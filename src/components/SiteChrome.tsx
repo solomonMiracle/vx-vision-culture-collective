@@ -104,7 +104,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="ml-auto flex items-center gap-3 lg:ml-0 lg:border-l lg:border-border lg:pl-6">
-          <SummitCountdown className="hidden min-[1440px]:inline-flex" />
+          <SummitCountdown className="hidden min-[1600px]:inline-flex" />
           <Button asChild className="hidden rounded-sm sm:inline-flex">
             <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
               Register <ArrowUpRight className="h-4 w-4" />
@@ -127,7 +127,7 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <div className="absolute inset-x-0 top-full lg:hidden [perspective:1400px]">
+      <div className={`absolute inset-x-0 top-full lg:hidden [perspective:1400px] ${open ? "" : "pointer-events-none"}`}>
         <div
           inert={!open}
           className={`book-menu origin-top border-t border-border bg-background shadow-2xl ${open ? "is-open" : "pointer-events-none"}`}
@@ -196,6 +196,7 @@ const footerCols = [
     links: [
       { label: "About VX", to: "/about" },
       { label: "Our team", to: "/team" },
+      { label: "Disclaimer & legal notice", to: "/disclaimer" },
     ],
   },
   { n: "03", label: "Get involved", links: [{ label: "Partnerships & speaking", to: "/about" }] },

@@ -9,6 +9,7 @@ import socialLeadPhoto from "@/assets/social_media_lead.png.asset.json";
 import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
 import stanislusPhoto from "@/assets/stanislus_ukwuani.jpg.asset.json";
 import ruthPhoto from "@/assets/ruth-sylvester-okon.jpg.asset.json";
+import minaPhoto from "@/assets/mina-obeten.jpg.asset.json";
 
 type Stat = { value: string; label: string };
 export type Member = {
@@ -161,11 +162,10 @@ export const groups: { title: string; members: Member[] }[] = [
     },
     {
       name: "Chidiogo Maureen Maduka",
-      role: "Social Media Lead",
+      role: "Head of Media and Publicity",
       note: "Lead Data Scientist and AI Specialist, VizionMinds Technology Group",
       photo: socialLeadPhoto.url,
     },
-    { name: "Member Name", role: "Content & Media" },
   ] },
   { title: "Tech Team", members: [
     {
@@ -197,7 +197,6 @@ export const groups: { title: string; members: Member[] }[] = [
         { label: "MSc by Research thesis, Manchester Metropolitan University", url: "https://e-space.mmu.ac.uk/632229/" },
       ],
     },
-    { name: "Member Name", role: "Web & Platform Developer" },
     {
       name: "Engr. Stanislus Tochukwu Ukwuani",
       role: "Head of Engineering & Innovation",
@@ -234,7 +233,6 @@ export const groups: { title: string; members: Member[] }[] = [
         { label: "AI enabled wireless power transfer preprint", url: "https://doi.org/10.20944/preprints202610.1799.v1" },
       ],
     },
-    { name: "Member Name", role: "Production & AV" },
     {
       name: "Ruth Sylvester Okon",
       role: "Head of Fashion Tech & Sustainability",
@@ -287,7 +285,19 @@ export const groups: { title: string; members: Member[] }[] = [
         { label: "ASSETS Conference", detail: "Speaker, 5th International Adaptive and Sustainable Science, Engineering and Technology Conference" },
       ],
     },
-    { name: "Member Name", role: "Volunteer Coordinator" },
+  ] },
+  { title: "Legal & Stakeholder Engagement", members: [
+    {
+      name: "Mina Obeten",
+      role: "Head of Legal & Stakeholder Engagement",
+      note: "Founder, E-Lawyer Nigeria. LegalTech, communications and strategic partnerships.",
+      photo: minaPhoto.url,
+      bio: [
+        "Mina Obeten is the Founder of E-Lawyer Nigeria, a LegalTech platform focused on expanding access to legal knowledge and professional development opportunities.",
+        "She is a communications and stakeholder engagement professional with over seven years of experience leading strategic partnerships and brand initiatives across law, technology and social impact. Her work brings together technology, storytelling and innovation to create opportunities and drive positive change in society.",
+        "As VX Head of Legal & Stakeholder Engagement, Mina leads the coordination of the organisation's legal concerns and supports responsible partnerships and stakeholder relationships, engaging appropriate professional advice where needed.",
+      ],
+    },
   ] },
 ];
 

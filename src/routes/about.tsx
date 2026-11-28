@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
 import panelPhoto from "@/assets/photos/conference_audience.jpg.asset.json";
+import { VXWatermark } from "@/components/SiteChrome";
 
 const panel = panelPhoto.url;
 
@@ -33,7 +34,10 @@ const values = [
 function About() {
   return (
     <>
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      <section className="relative isolate overflow-hidden border-b border-border bg-ink">
+        <VXWatermark className="absolute right-0 top-0 -z-10 h-[36rem] w-auto translate-x-1/3 opacity-10" />
+        <div aria-hidden className="absolute -right-24 top-0 -z-10 h-[36rem] w-48 rotate-[30deg] border-x border-primary/30 bg-primary/5" />
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24">
         <p className="eyebrow mb-5 text-primary">Our vision</p>
         <h1 className="font-display-hero max-w-5xl text-5xl sm:text-7xl">
           A global institution for <span className="serif-accent text-primary">bold ideas.</span>
@@ -48,8 +52,11 @@ function About() {
           Our vision is a globally recognised platform where research, enterprise and creative practice meet.
           We connect communities across Africa, the United Kingdom and beyond.
         </p>
-        <img src={panel} alt="VX community discussion" className="mt-14 aspect-[16/9] w-full rounded-sm object-cover" />
+        </div>
       </section>
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <img src={panel} alt="Conference audience in a professional event setting" className="aspect-[16/9] w-full rounded-sm object-cover" />
+      </div>
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-7xl px-6 py-20">
           <SectionHeading number="01" label="Our principles" title={<>What we <span className="text-accent">stand for.</span></>} />

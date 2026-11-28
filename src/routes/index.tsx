@@ -203,74 +203,31 @@ function Index() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
-        <div className="mx-auto flex min-h-[min(760px,88svh)] max-w-7xl flex-col justify-end px-6 pb-8 pt-12 sm:pb-12 sm:pt-20">
-          <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-            <div>
-              <div className="mb-6 flex items-center gap-4 sm:mb-8">
-                <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-11" />
-                <span className="h-8 w-px bg-foreground/30" aria-hidden />
-                <span className="max-w-60 font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.22em] text-foreground/80">
-                  International Tech Conferences &amp; Business Summits
-                </span>
-              </div>
-              <h1 className="animate-rise max-w-4xl font-display-hero text-[2.6rem] sm:text-7xl lg:text-[5.5rem]">
-                Tech conferences.
-                <br />
-                <span className="serif-accent font-normal tracking-normal text-accent">Business summits.</span>
-              </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/75 sm:mt-7 sm:text-lg">
-                Connecting innovators, business leaders, researchers and policymakers from Africa to
-                the United Kingdom and beyond.
-              </p>
-              <div className="mt-6 grid max-w-md gap-2">
-                <p className="fm-band fm-band-red">
-                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />10 December 2026</span>
-                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />Manchester, United Kingdom</span>
-                </p>
-                <p className="fm-band fm-band-blue">
-                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />3:00 to 6:00 PM GMT</span>
-                  <span className="flex items-center gap-2"><ChevronRight className="h-4 w-4" />Registration free</span>
-                </p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
-                <Button asChild size="lg" className="h-12 rounded-sm px-4 sm:px-8">
-                  <a href="#summit">
-                    Explore the conference <ArrowDown />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="h-12 rounded-sm bg-transparent px-4 sm:px-8"
-                >
-                  <Link to="/about">
-                    Discover VX <ArrowUpRight />
-                  </Link>
-                </Button>
-              </div>
+        <div className="mx-auto flex min-h-[min(640px,76svh)] max-w-7xl flex-col justify-center px-6 py-14 sm:py-20">
+          <div className="max-w-4xl">
+            <div className="mb-7 flex items-center gap-4">
+              <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-11" />
+              <span className="h-8 w-px bg-foreground/30" aria-hidden />
+              <p className="eyebrow text-foreground/80">VX International</p>
             </div>
-
-            {/* Upcoming summit card */}
+            <h1 className="animate-rise font-display-hero text-[2.6rem] tracking-normal sm:text-6xl lg:text-7xl">
+              Tech conferences.
+              <br />
+              <span className="serif-accent font-normal text-accent">Business summits.</span>
+            </h1>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground/80 sm:text-lg">
+              Connecting ideas, people and opportunity across borders.
+            </p>
             <a
               href="#summit"
-              aria-label="Scroll down to the VX Tech Conference flyer section"
-              className="group block w-full border-t border-foreground/30 pt-5 lg:w-72 lg:border-l lg:border-t-0 lg:pl-7"
+              aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
+              className="group mt-10 flex max-w-md items-center justify-between gap-5 border-t border-foreground/30 pt-5 text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              <p className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-                Coming soon
-              </p>
-              <p className="mt-4 font-display-x text-2xl leading-snug sm:text-3xl">
-                VX Tech Conference
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Manchester · Live · <span className="text-foreground">10 December 2026</span>
-              </p>
-              <p className="mt-6 flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors group-hover:text-foreground">
-                Scroll down
-                <ArrowDown className="blink-down h-4 w-4 text-accent" aria-hidden />
-              </p>
+              <span>
+                <span className="block text-sm font-medium">Next conference</span>
+                <span className="mt-1 block text-sm text-foreground/70">10 December 2026 · Manchester</span>
+              </span>
+              <ArrowDown className="blink-down h-5 w-5 shrink-0 text-accent" aria-hidden />
             </a>
           </div>
         </div>
