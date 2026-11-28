@@ -394,6 +394,9 @@ function Index() {
                 Register free <ArrowUpRight />
               </a>
             </Button>
+            <Link to="/programme" className="mt-5 flex w-fit items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-foreground">
+              View conference programme <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

@@ -196,6 +196,7 @@ const footerCols = [
     links: [
       { label: "About VX", to: "/about" },
       { label: "Our team", to: "/team" },
+      { label: "Conference programme", to: "/programme" },
       { label: "Disclaimer & legal notice", to: "/disclaimer" },
     ],
   },

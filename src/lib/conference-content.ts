@@ -5,6 +5,7 @@ import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
 import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
 import { groups, memberSlug } from "@/lib/team";
 import { pillars } from "@/lib/pillars";
+import { programmeEntries, programmeURL } from "@/lib/conference-programme";
 
 export const conferenceChatSchema = z
   .object({
@@ -39,25 +40,8 @@ export function conferenceSources() {
     },
     programme: {
       source: brochure.url,
-      entries: [
-        ["15:00 to 15:15", "Registration, arrival and welcome networking"],
-        ["15:15 to 15:25", "Opening remarks"],
-        [
-          "15:25 to 16:25",
-          "Keynote session: four keynote addresses on technology, security, energy and innovation",
-        ],
-        [
-          "16:25 to 17:10",
-          "Expert panel and audience Q&A: Beyond AI Adoption, Building Trust, Managing Risk and Driving Real World Impact",
-        ],
-        ["17:10 to 17:25", "Book launch and author spotlight"],
-        [
-          "17:25 to 17:35",
-          "Global talent and UK tech careers, the UK Global Talent route and endorsement pathways",
-        ],
-        ["17:35 to 17:45", "Closing reflections and call to action"],
-        ["17:45 to 18:00", "Networking, photographs and book signing"],
-      ],
+      url: programmeURL,
+      entries: programmeEntries,
       conversations: [
         "Technology without borders",
         "Look inward, then act",

@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Create a mobile friendly conference programme at /programme with the reviewed document schedule, attendee essentials and tracked download links; verified phone and desktop, contributor navigation and /program and /agenda redirects; 17 tests passed.
+
 - [x] Add Mina Obeten with her portrait and legal leadership role; update Chidiogo's title and remove the four vacant team cards.
 - [x] Add the supplied website disclaimer as a dedicated page with accurate privacy disclosures and a footer link.
 - [x] Simplify the homepage opening while retaining the active video; adapt the supplied visual reference on About only.

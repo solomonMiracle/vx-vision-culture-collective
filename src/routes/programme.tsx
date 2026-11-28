@@ -1,0 +1,99 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, CalendarDays, Clock3, Download, Mail, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/SectionHeading";
+import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakers } from "@/lib/conference-programme";
+import { pageHead } from "@/lib/seo";
+import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
+
+export const Route = createFileRoute("/programme")({
+  staticData: { sitemap: true },
+  head: () => pageHead(
+    "Conference Programme | VX International Tech Conference UK 2026",
+    "The official VX conference programme for 10 December 2026 in Manchester. Session times, speakers, venue directions and conference documents, from 15:00 to 18:00 GMT.",
+    "/programme",
+  ),
+  component: ProgrammePage,
+});
+
+function ProgrammePage() {
+  return (
+    <>
+      <section className="border-b border-border bg-ink">
+        <div className="mx-auto max-w-7xl px-6 py-10 sm:py-14">
+          <p className="eyebrow text-accent">{conferenceEvent.name}</p>
+          <h1 className="mt-4 font-display-hero text-4xl tracking-normal sm:text-6xl">Conference programme<span className="text-primary">.</span></h1>
+          <p className="mt-4 text-lg text-muted-foreground">{conferenceEvent.theme}</p>
+          <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-accent" />{conferenceEvent.date}</p>
+            <p className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-accent" />{conferenceEvent.time}</p>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border pt-5">
+            <p className="flex max-w-lg items-start gap-2 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{conferenceEvent.address}</p>
+            <a href="#schedule" className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-foreground">View schedule <ArrowDown className="h-4 w-4" /></a>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 lg:py-16">
+        <section id="schedule" className="min-w-0 scroll-mt-24">
+          <SectionHeading number="01" label="Thursday · GMT" title="The afternoon, in order." />
+          <ol className="border-t border-border">
+            {programmeEntries.map(([time, title], i) => (
+              <li key={time} className="grid gap-3 border-b border-border py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <div className="flex items-center gap-3 sm:items-start">
+                  <span className="h-2 w-2 shrink-0 bg-primary sm:mt-1.5" aria-hidden />
+                  <p className="whitespace-nowrap font-mono text-sm text-accent">{time}</p>
+                </div>
+                <div>
+                  <p className="mb-2 font-mono text-xs text-muted-foreground">SESSION {String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="text-lg font-medium leading-relaxed sm:text-xl">{title}</h3>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Published programme. Timings may change on the day. UK Global Talent discussions are not immigration advice.</p>
+
+          <div className="mt-14">
+            <SectionHeading number="02" label="On the programme" title="Speakers & contributors" />
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {programmeSpeakers.map((speaker) => (
+                <li key={speaker.name} className="border-b border-border py-4">
+                  {"slug" in speaker ? (
+                    <Link to="/people/$slug" params={{ slug: speaker.slug }} className="flex items-center justify-between gap-3 font-medium transition-colors hover:text-accent">{speaker.name}<ArrowUpRight className="h-4 w-4 shrink-0 text-accent" /></Link>
+                  ) : <p className="font-medium">{speaker.name}</p>}
+                  {"role" in speaker && <p className="mt-1 text-sm text-accent">{speaker.role}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <aside className="min-w-0 lg:border-l lg:border-border lg:pl-8" aria-label="Attendee essentials">
+          <p className="eyebrow text-accent">Attendee essentials</p>
+          <h2 className="mt-4 text-2xl font-medium">Find the venue</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{conferenceEvent.address}</p>
+          <Button asChild variant="outline" className="mt-5">
+            <a href={conferenceEvent.mapsURL} target="_blank" rel="noopener noreferrer"><MapPin />Open in Maps<ArrowUpRight /></a>
+          </Button>
+          <img src={flyer.url} alt="Official VX International Tech Conference UK flyer" className="mt-10 w-full max-w-80 border border-border object-contain" loading="lazy" />
+          <h2 className="mt-8 text-xl font-medium">Conference documents</h2>
+          <ul className="mt-4 divide-y divide-border border-y border-border">
+            {conferenceDocuments.map((document) => (
+              <li key={document.doc}>
+                <a href={document.href} download={document.file}
+                  onClick={() => window.__lovableEvents?.track?.("project.document_downloaded", { document: document.doc })}
+                  className="group flex items-center justify-between gap-3 py-4 text-sm transition-colors hover:text-accent">
+                  <span>{document.label}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground group-hover:text-accent">{document.meta}<Download className="h-4 w-4" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-8 text-xl font-medium">Need assistance?</h2>
+          <a href="mailto:info@vxsummit.com" className="mt-3 inline-flex items-center gap-2 text-sm text-accent hover:text-foreground"><Mail className="h-4 w-4" />info@vxsummit.com</a>
+        </aside>
+      </div>
+    </>
+  );
+}

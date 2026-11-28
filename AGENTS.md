@@ -42,6 +42,7 @@ use the editor.
 ## Search discovery
 
 - Ground the public conference assistant in shared local website data and a reviewed document programme, and adapt Gateway Responses events into UIMessage text parts without saved history; this prevents invented details and keeps model credentials server side.
+- Keep the badge programme page and assistant schedule in the shared conference programme data, with /programme as the canonical destination; printed QR codes must remain stable when event details change.
 - Use the shared social link list for visible links and Organization sameAs so attendee navigation and search identity remain aligned.
 
 - Keep team biographies in the shared team data and render named members at dedicated profile URLs so crawlers can read their VX affiliation without clicking a dialog.
