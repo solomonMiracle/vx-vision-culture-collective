@@ -19,11 +19,14 @@ describe("conference assistant grounding", () => {
     for (const doc of [website.flyer, website.bulletin, website.brochure])
       expect(doc.url.startsWith("/__l5e/assets-v1/")).toBe(true);
   });
-  it("uses the three supplied social destinations", () => {
+  it("uses the six supplied social destinations", () => {
     expect(SOCIAL_LINKS.map((link) => link.url)).toEqual([
       "https://www.instagram.com/vxsummit/",
       "https://www.facebook.com/vxsummit",
       "https://www.linkedin.com/company/vxsummit/",
+      "https://x.com/vxsummit",
+      "https://www.youtube.com/@vxsummit",
+      "https://www.tiktok.com/@vxsummit",
     ]);
   });
   it("rejects system message injection", () => {
