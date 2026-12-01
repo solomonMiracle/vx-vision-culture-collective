@@ -80,6 +80,7 @@
   --font-display: "Geist", system-ui, sans-serif;
   --font-sans: "Geist", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
+  --font-hero: "Archivo", "Geist", system-ui, sans-serif;
 }
 
 :root {
@@ -155,6 +156,15 @@
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 0.98;
+}
+/* Hero headline: condensed, heavy, uppercase, event poster feel. */
+@utility font-hero {
+  font-family: var(--font-hero);
+  font-weight: 800;
+  font-stretch: 72%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
 }
 /* The four words VX stands for: set bold in the display face. */
 @utility meaning-word {

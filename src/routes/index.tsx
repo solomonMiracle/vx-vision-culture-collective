@@ -201,35 +201,35 @@ function Index() {
           playsInline
           aria-label="Audience under stage lights at a technology summit"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
-        <div className="mx-auto flex min-h-[min(640px,76svh)] max-w-7xl flex-col justify-center px-6 py-14 sm:py-20">
-          <div className="max-w-4xl">
-            <div className="mb-7 flex items-center gap-4">
-              <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-11" />
-              <span className="h-8 w-px bg-foreground/30" aria-hidden />
-              <p className="eyebrow text-foreground/80">VX International</p>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/55 to-background/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/85 via-background/30 to-transparent" />
+        <div className="mx-auto flex min-h-[min(700px,82svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-20 sm:pb-14">
+          <div className="max-w-5xl">
+            <div className="mb-8 flex items-center gap-4">
+              <img src={logo.url} alt="VX" className="h-8 w-auto sm:h-10" />
+              <span className="h-7 w-px bg-foreground/30" aria-hidden />
+              <p className="eyebrow tracking-[0.2em] text-foreground/75">VX International</p>
             </div>
-            <h1 className="animate-rise font-display-hero text-[2.6rem] tracking-normal sm:text-6xl lg:text-7xl">
-              Tech conferences.
-              <br />
-              <span className="serif-accent font-normal text-accent">Business summits.</span>
+            <h1 className="animate-rise font-hero text-[3.4rem] sm:text-7xl lg:text-[7.5rem]">
+              Tech conferences
+              <span className="mt-2 block font-serif text-[0.62em] font-normal normal-case italic leading-none tracking-normal text-accent [font-stretch:100%]">
+                and business summits.
+              </span>
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground/80 sm:text-lg">
+            <p className="mt-7 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg">
               Connecting ideas, people and opportunity across borders.
             </p>
-            <a
-              href="#summit"
-              aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
-              className="group mt-10 flex max-w-md items-center justify-between gap-5 border-t border-foreground/30 pt-5 text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              <span>
-                <span className="block text-sm font-medium">Next conference</span>
-                <span className="mt-1 block text-sm text-foreground/70">10 December 2026 · Manchester</span>
-              </span>
-              <ArrowDown className="blink-down h-5 w-5 shrink-0 text-accent" aria-hidden />
-            </a>
           </div>
+          <a
+            href="#summit"
+            aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
+            className="group mt-12 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-t border-foreground/25 pt-5 text-foreground transition-colors hover:border-accent sm:grid-cols-[auto_auto_1fr_auto]"
+          >
+            <span className="eyebrow col-span-2 tracking-[0.2em] text-primary sm:col-span-1">Next conference</span>
+            <span className="text-sm font-medium sm:text-base">10 December 2026</span>
+            <span className="hidden text-sm text-foreground/70 sm:block sm:text-base">Manchester, United Kingdom</span>
+            <ArrowDown className="blink-down h-5 w-5 justify-self-end text-accent" aria-hidden />
+          </a>
         </div>
       </section>
 
