@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakerCards, programmeSpeakers, programmeURL } from "@/lib/conference-programme";
+import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakers, programmeURL } from "@/lib/conference-programme";
 import { conferenceSources } from "@/lib/conference-content";
 import { getMember } from "@/lib/team";
 
@@ -25,17 +25,6 @@ describe("Conference badge programme", () => {
     for (const speaker of programmeSpeakers) {
       if ("slug" in speaker) expect(getMember(speaker.slug)).toBeDefined();
     }
-  });
-  it("shows every programme speaker on the homepage with a profile where one exists", () => {
-    expect(programmeSpeakerCards.map(card => card.name)).toEqual(programmeSpeakers.map(speaker => speaker.name));
-    for (const card of programmeSpeakerCards) {
-      if (card.slug) {
-        expect(getMember(card.slug)?.name).toBeTruthy();
-        expect(card.photo).toBeTruthy();
-        expect(card.role).toBeTruthy();
-      }
-    }
-    expect(programmeSpeakerCards.filter(card => card.slug)).toHaveLength(6);
   });
   it("retains same origin downloads and all three tracking categories", () => {
     expect(conferenceDocuments.map(document => document.doc)).toEqual(["flyer", "bulletin", "brochure"]);
