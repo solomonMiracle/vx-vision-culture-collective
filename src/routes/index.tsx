@@ -201,49 +201,40 @@ function Index() {
           playsInline
           aria-label="Audience under stage lights at a technology summit"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/70 to-background/30" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
-        <div className="lux-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
-        <div className="lux-orb absolute -left-32 top-10 -z-10 h-96 w-96 rounded-full bg-primary/25 blur-3xl" aria-hidden />
-        <div className="lux-orb absolute -right-24 bottom-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/20 blur-3xl [animation-delay:-7s]" aria-hidden />
-        <div className="mx-auto flex min-h-[min(700px,82svh)] max-w-7xl flex-col justify-center px-6 py-16 sm:py-24">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/80 to-transparent" />
+        <div className="mx-auto flex min-h-[min(640px,76svh)] max-w-7xl flex-col justify-center px-6 py-14 sm:py-20">
           <div className="max-w-4xl">
-            <div className="animate-rise mb-8 flex flex-wrap items-center gap-3">
-              <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-10" />
-              <span className="lux-chip text-foreground/85">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
-                10.DEC.2026 // Manchester
-              </span>
+            <div className="mb-7 flex items-center gap-4">
+              <img src={logo.url} alt="VX" className="h-9 w-auto sm:h-11" />
+              <span className="h-8 w-px bg-foreground/30" aria-hidden />
+              <p className="eyebrow text-foreground/80">VX International</p>
             </div>
-            <h1 className="animate-rise font-display-hero text-[2.8rem] tracking-normal sm:text-7xl lg:text-[5.5rem]">
+            <h1 className="animate-rise font-display-hero text-[2.6rem] tracking-normal sm:text-6xl lg:text-7xl">
               Tech conferences.
               <br />
-              <span className="serif-accent lux-text font-normal">Business summits.</span>
+              <span className="serif-accent font-normal text-accent">Business summits.</span>
             </h1>
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-foreground/75 sm:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground/80 sm:text-lg">
               Connecting ideas, people and opportunity across borders.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="h-12 rounded-full px-7 shadow-[0_10px_40px_-10px_var(--primary)]">
-                <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
-                  Register free <ArrowUpRight />
-                </a>
-              </Button>
-              <a
-                href="#summit"
-                aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
-                className="lux-chip h-12 gap-3 px-6 text-foreground transition-colors hover:border-accent hover:text-accent"
-              >
-                Next conference
-                <ArrowDown className="blink-down h-4 w-4 text-accent" aria-hidden />
-              </a>
-            </div>
+            <a
+              href="#summit"
+              aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
+              className="group mt-10 flex max-w-md items-center justify-between gap-5 border-t border-foreground/30 pt-5 text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              <span>
+                <span className="block text-sm font-medium">Next conference</span>
+                <span className="mt-1 block text-sm text-foreground/70">10 December 2026 · Manchester</span>
+              </span>
+              <ArrowDown className="blink-down h-5 w-5 shrink-0 text-accent" aria-hidden />
+            </a>
           </div>
         </div>
       </section>
 
       {/* Formats */}
-      <section className="lux-glow mx-auto max-w-7xl px-6 pt-16 md:pt-20">
+      <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
         <div className="mb-7 flex items-end justify-between gap-4 border-b border-border pb-5">
           <h2 className="font-display-x text-2xl sm:text-3xl">Ideas. Engineering. Enterprise.</h2>
           <span className="hidden font-mono text-xs text-accent sm:block">
@@ -254,7 +245,7 @@ function Index() {
           {formats.map(({ image, icon: Icon, t, d }, i) => (
             <div
               key={t}
-              className="lux-card group w-[82%] shrink-0 snap-start overflow-hidden sm:w-[45%] lg:w-auto"
+              className={`fm-teeth group w-[82%] shrink-0 snap-start overflow-hidden sm:w-[45%] lg:w-auto ${i % 2 === 0 ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"}`}
             >
               <img
                 src={image}
@@ -270,11 +261,11 @@ function Index() {
               />
               <div className="p-6">
                 <div className="flex items-start justify-between">
-                  <span className={`font-mono text-xs ${i % 2 === 0 ? "text-primary" : "text-accent"}`}>0{i + 1}</span>
-                  <Icon className={`h-5 w-5 ${i % 2 === 0 ? "text-primary" : "text-accent"}`} strokeWidth={1.5} />
+                  <span className="font-mono text-xs opacity-80">0{i + 1}</span>
+                  <Icon className="h-5 w-5" strokeWidth={1.5} />
                 </div>
-                <h3 className="mt-4 font-display-hero text-2xl">{t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                <h3 className="mt-4 font-display-hero text-2xl uppercase">{t}</h3>
+                <p className="mt-3 text-sm leading-relaxed opacity-90">{d}</p>
               </div>
             </div>
           ))}
@@ -306,7 +297,7 @@ function Index() {
       </section>
 
       {/* Upcoming event gallery */}
-      <section id="summit" className="lux-glow mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
+      <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
         <SectionHeading
           number="01"
           label="Upcoming"
@@ -318,7 +309,7 @@ function Index() {
         />
         <div className="grid items-start gap-8 md:grid-cols-3">
           <div className="min-w-0">
-            <div className="lux-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
+            <div className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
               <img
                 src={pitch}
                 alt=""
@@ -398,7 +389,7 @@ function Index() {
                 className="h-56 w-56 max-w-full"
               />
             </a>
-            <Button asChild className="mt-5 rounded-full px-6">
+            <Button asChild className="mt-5 rounded-sm">
               <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
                 Register free <ArrowUpRight />
               </a>
@@ -428,7 +419,7 @@ function Index() {
                 key={p.slug}
                 to="/pillars/$slug"
                 params={{ slug: p.slug }}
-                className={`lux-card group overflow-hidden ${i === 0 ? "lg:col-span-2" : ""}`}
+                className={`editorial-card group overflow-hidden ${i === 0 ? "lg:col-span-2" : ""}`}
               >
                 <img
                   src={p.image}
@@ -523,7 +514,7 @@ function Index() {
           src={social}
           alt="Engineer developing an automated industrial system"
           loading="lazy"
-          className="aspect-[4/3] w-full rounded-2xl border border-border object-cover"
+          className="aspect-[4/3] w-full rounded-sm object-cover"
         />
         <div>
           <p className="section-label mb-5">
@@ -576,7 +567,7 @@ function Index() {
           <h2 className="font-display-hero max-w-3xl text-4xl md:text-7xl">
             Speak. Exhibit. <span className="text-accent">Partner.</span>
           </h2>
-          <Button asChild size="lg" className="mt-10 h-12 rounded-full px-7">
+          <Button asChild size="lg" className="mt-10 h-12 rounded-sm">
             <Link to="/about">
               Get involved <ArrowRight />
             </Link>
