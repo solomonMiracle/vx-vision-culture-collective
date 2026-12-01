@@ -1,6 +1,7 @@
 import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
 import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
 import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
+import { getMember } from "@/lib/team";
 
 export const programmeURL = "https://vxsummit.com/programme";
 export const conferenceEvent = {
@@ -35,6 +36,20 @@ export const programmeSpeakers = [
   { name: "Darlyn Okojie", slug: "darlyn-okojie" },
   { name: "Chidiogo Maduka", slug: "chidiogo-maureen-maduka" },
 ] as const;
+
+// Speaker cards for public pages: profile link, portrait and role come from the
+// shared team data so a name never appears with two different titles.
+export type ProgrammeSpeakerCard = { name: string; slug?: string; role?: string; photo?: string };
+
+export const programmeSpeakerCards: ProgrammeSpeakerCard[] = programmeSpeakers.map((speaker) => {
+  const member = "slug" in speaker ? getMember(speaker.slug) : undefined;
+  const card: ProgrammeSpeakerCard = { name: speaker.name };
+  if ("slug" in speaker) card.slug = speaker.slug;
+  const role = "role" in speaker ? speaker.role : member?.role;
+  if (role) card.role = role;
+  if (member?.photo) card.photo = member.photo;
+  return card;
+});
 
 export const conferenceDocuments = [
   { doc: "flyer", label: "Official flyer", meta: "JPG", href: flyer.url, file: "VX-International-Tech-Conference-2026-Flyer.jpg" },

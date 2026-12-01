@@ -29,6 +29,7 @@ import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { MeaningLine } from "@/components/MeaningLine";
 import { pillars } from "@/lib/pillars";
+import { programmeSpeakerCards } from "@/lib/conference-programme";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { EVENTBRITE_URL } from "@/lib/links";
@@ -106,6 +107,15 @@ export const Route = createFileRoute("/")({
                 },
               },
               organizer: { "@id": "https://vxsummit.com/#organization" },
+              performer: programmeSpeakerCards.flatMap((speaker) =>
+                speaker.slug
+                  ? [{
+                      "@type": "Person",
+                      name: speaker.name,
+                      url: `https://vxsummit.com/people/${speaker.slug}`,
+                    }]
+                  : [],
+              ),
               offers: {
                 "@type": "Offer",
                 price: "0",
@@ -185,6 +195,15 @@ const leadership = [
     photo: sundayPhoto.url,
   },
 ];
+
+const speakerInitials = (name: string) =>
+  name
+    .replace(/^(Dr\.?|Engr\.?)\s*/i, "")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0] ?? "")
+    .join("")
+    .toUpperCase();
 
 function Index() {
   return (
@@ -398,6 +417,66 @@ function Index() {
               View conference programme <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        </div>
+
+        {/* Speakers on the programme */}
+        <div className="mt-16 border-t border-border pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-accent">On the programme</p>
+              <h3 className="mt-4 font-display-x text-2xl sm:text-3xl">
+                Speakers <span className="text-accent">&amp; contributors</span>
+              </h3>
+            </div>
+            <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              {programmeSpeakerCards.length} confirmed
+            </span>
+          </div>
+          <ul
+            aria-label="Conference speakers and contributors"
+            className="mt-9 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"
+          >
+            {programmeSpeakerCards.map((speaker) => (
+              <li key={speaker.name}>
+                {speaker.slug && speaker.photo ? (
+                  <Link
+                    to="/people/$slug"
+                    params={{ slug: speaker.slug }}
+                    className="group block"
+                  >
+                    <div className="pixel-corner overflow-hidden bg-muted">
+                      <img
+                        src={speaker.photo}
+                        alt={speaker.name}
+                        loading="lazy"
+                        className="img-zoom aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                    <h4 className="mt-4 font-display-x text-lg leading-snug">{speaker.name}</h4>
+                    {speaker.role && (
+                      <p className="mt-1 text-sm text-muted-foreground">{speaker.role}</p>
+                    )}
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium uppercase text-accent">
+                      See more
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </p>
+                  </Link>
+                ) : (
+                  <div>
+                    <div className="pixel-corner flex aspect-[4/5] items-center justify-center border border-border bg-secondary">
+                      <span className="font-display-hero text-3xl text-primary">
+                        {speakerInitials(speaker.name)}
+                      </span>
+                    </div>
+                    <h4 className="mt-4 font-display-x text-lg leading-snug">{speaker.name}</h4>
+                    {speaker.role && (
+                      <p className="mt-1 text-sm text-muted-foreground">{speaker.role}</p>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
