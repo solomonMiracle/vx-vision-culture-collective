@@ -38,3 +38,5 @@
 - [x] Chair profile: drop "First Class"; Dr. Mfonobong: title Dr., remove postdoctoral researcher mentions.
 - [x] Dr. Sunday headline set, moved into Leadership and homepage; new photo for Dr. Mfonobong.
 - [x] Apply chosen fonts, colours and homepage layout; restore the earlier stage video as requested.
+
+- [x] Remove the homepage leadership portraits, names and roles; renumber the remaining sections 01-04. Verified phone and desktop, no page errors, 18 tests passed.

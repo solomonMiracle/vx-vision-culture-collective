@@ -21,11 +21,6 @@ import logo from "@/assets/vx-logo.png.asset.json";
 import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
 import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
 import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
-import miraclePhoto from "@/assets/miracle_agholor.png.asset.json";
-import michaelPhoto from "@/assets/michael_ejim.jpg.asset.json";
-import oluchiPhoto from "@/assets/oluchi_imoh.jpg.asset.json";
-import miriamPhoto from "@/assets/miriam_ejim.jpg.asset.json";
-import sundayPhoto from "@/assets/sunday_ekpo.jpg.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { MeaningLine } from "@/components/MeaningLine";
 import { pillars } from "@/lib/pillars";
@@ -171,18 +166,6 @@ const attendees = [
   {
     t: "Creatives & fashion houses",
     d: "Explore where technology meets art, culture and fashion.",
-  },
-];
-
-const leadership = [
-  { name: "Miracle Agholor", role: "Chair", photo: miraclePhoto.url },
-  { name: "Michael Ejim", role: "Vice Chair", photo: michaelPhoto.url },
-  { name: "Oluchi Imoh", role: "General Secretary", photo: oluchiPhoto.url },
-  { name: "Miriam Ejim", role: "Finance Director", photo: miriamPhoto.url },
-  {
-    name: "Dr. Sunday Ekpo",
-    role: "Partnerships Lead & Strategic Director",
-    photo: sundayPhoto.url,
   },
 ];
 
@@ -467,47 +450,6 @@ function Index() {
         </ul>
       </section>
 
-      {/* Leadership teaser */}
-      <section className="border-t border-border py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading
-            number="04"
-            label="The team"
-            title={
-              <>
-                The people behind <span className="text-accent">the stage.</span>
-              </>
-            }
-            description="Leadership, global relations, publicity, technology and events teams working across the United Kingdom and Africa."
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {leadership.map((m, i) => (
-              <Link key={m.name} to="/team" className="group block">
-                <div className="pixel-corner overflow-hidden bg-muted">
-                  <img
-                    src={m.photo}
-                    alt={m.name}
-                    loading="lazy"
-                    className="img-zoom aspect-[4/5] w-full object-cover object-top"
-                  />
-                </div>
-                <h3 className="mt-4 font-display-x text-xl">{m.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{m.role}</p>
-                <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium uppercase text-accent">
-                  See more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </p>
-              </Link>
-            ))}
-          </div>
-          <Link
-            to="/team"
-            className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
-          >
-            Meet the full team <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
       {/* Social / why */}
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <img
@@ -518,7 +460,7 @@ function Index() {
         />
         <div>
           <p className="section-label mb-5">
-            <span className="text-accent">05</span>Global outreach
+            <span className="text-accent">04</span>Global outreach
           </p>
           <h2 className="font-display-x text-4xl md:text-5xl">
             Opportunity <span className="text-accent">without borders.</span>
