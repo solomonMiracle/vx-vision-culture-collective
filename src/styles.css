@@ -185,7 +185,7 @@
   .summit-hero-title { font-size: 54px; }
 }
 @media (max-width: 359px) {
-  .summit-hero-title { font-size: 44px; }
+  .summit-hero-title { font-size: 42px; }
   .summit-hero-accent { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .summit-hero-copy { animation: none; } }
