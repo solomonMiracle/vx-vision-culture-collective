@@ -173,7 +173,7 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate -mt-px overflow-hidden">
+      <section className="summit-hero relative isolate -mt-px overflow-hidden" aria-labelledby="summit-hero-title">
         <video
           className="absolute inset-0 -z-10 h-full w-full object-cover"
           src={heroVideo.url}
@@ -184,34 +184,40 @@ function Index() {
           playsInline
           aria-label="Audience under stage lights at a technology summit"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/55 to-background/10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/85 via-background/30 to-transparent" />
-        <div className="mx-auto flex min-h-[min(700px,82svh)] max-w-7xl flex-col justify-end px-6 pb-10 pt-20 sm:pb-14">
-          <div className="max-w-5xl">
-            <div className="mb-8 flex items-center gap-4">
-              <img src={logo.url} alt="VX" className="h-8 w-auto sm:h-10" />
-              <span className="h-7 w-px bg-foreground/30" aria-hidden />
-              <p className="eyebrow tracking-[0.2em] text-foreground/75">VX International</p>
+        <div className="summit-hero-scrim absolute inset-0 -z-10" />
+        <div className="summit-hero-layout mx-auto flex max-w-7xl flex-col justify-end px-6 sm:px-10 lg:px-6">
+          <div className="summit-hero-copy max-w-5xl">
+            <div className="mb-7 flex items-center gap-3 sm:mb-9">
+              <span className="h-2 w-2 bg-primary" aria-hidden />
+              <p className="text-sm font-medium text-foreground sm:text-base">VX International</p>
+              <span className="h-px w-12 bg-foreground/40" aria-hidden />
             </div>
-            <h1 className="animate-rise font-hero text-[3.4rem] sm:text-7xl lg:text-[7.5rem]">
-              Tech conferences
-              <span className="mt-2 block font-serif text-[0.62em] font-normal normal-case italic leading-none tracking-normal text-accent [font-stretch:100%]">
-                and business summits.
+            <h1 id="summit-hero-title" className="summit-hero-title font-hero">
+              <span className="block">Tech</span>
+              <span className="block">conferences.</span>
+              <span className="summit-hero-accent mt-3 block font-serif font-normal normal-case italic text-accent sm:mt-4">
+                &amp; business summits.
               </span>
             </h1>
-            <p className="mt-7 max-w-md text-base leading-relaxed text-foreground/80 sm:text-lg">
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-foreground/80 sm:mt-8 sm:max-w-md sm:text-base">
               Connecting ideas, people and opportunity across borders.
             </p>
           </div>
           <a
             href="#summit"
             aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
-            className="group mt-12 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-t border-foreground/25 pt-5 text-foreground transition-colors hover:border-accent sm:grid-cols-[auto_auto_1fr_auto]"
+            className="group mt-9 flex items-center justify-between gap-5 border-t border-foreground/30 py-5 text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:mt-12 sm:py-6"
           >
-            <span className="eyebrow col-span-2 tracking-[0.2em] text-primary sm:col-span-1">Next conference</span>
-            <span className="text-sm font-medium sm:text-base">10 December 2026</span>
-            <span className="hidden text-sm text-foreground/70 sm:block sm:text-base">Manchester, United Kingdom</span>
-            <ArrowDown className="blink-down h-5 w-5 justify-self-end text-accent" aria-hidden />
+            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-8">
+              <span className="eyebrow text-accent">Next conference</span>
+              <span className="text-sm font-medium sm:text-base">10 December 2026 <span className="mx-1 text-foreground/40">/</span> Manchester</span>
+            </div>
+            <span className="flex shrink-0 items-center gap-4">
+              <span className="hidden text-sm text-foreground/70 md:block">Explore the event</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+                <ArrowDown className="blink-down h-5 w-5" aria-hidden />
+              </span>
+            </span>
           </a>
         </div>
       </section>

@@ -163,9 +163,32 @@
   font-weight: 800;
   font-stretch: 72%;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 0.9;
 }
+/* Homepage opening: poster typography over an uninterrupted conference scene. */
+.summit-hero-scrim {
+  background: linear-gradient(90deg, color-mix(in oklch, var(--ink) 88%, transparent), color-mix(in oklch, var(--ink) 38%, transparent) 65%, color-mix(in oklch, var(--ink) 12%, transparent)),
+    linear-gradient(0deg, var(--background), transparent 45%);
+}
+.summit-hero-layout { min-height: min(710px, 80svh); padding-top: 64px; }
+.summit-hero-title { font-size: 104px; }
+.summit-hero-accent { font-size: 56px; line-height: 1.08; letter-spacing: 0; font-stretch: normal; }
+.summit-hero-copy { animation: vx-rise 900ms cubic-bezier(.2,.7,.2,1) both; }
+@media (min-width: 1280px) { .summit-hero-title { font-size: 120px; } }
+@media (max-width: 639px) {
+  .summit-hero-layout { min-height: min(550px, 78svh); padding-top: 48px; }
+  .summit-hero-title { font-size: 60px; }
+  .summit-hero-accent { font-size: 36px; }
+}
+@media (min-width: 360px) and (max-width: 399px) {
+  .summit-hero-title { font-size: 54px; }
+}
+@media (max-width: 359px) {
+  .summit-hero-title { font-size: 44px; }
+  .summit-hero-accent { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .summit-hero-copy { animation: none; } }
 /* The four words VX stands for: set bold in the display face. */
 @utility meaning-word {
   font-family: var(--font-display);
