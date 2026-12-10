@@ -351,7 +351,7 @@ function Index() {
             <dl className="mt-6 grid gap-5 border-y border-border py-5 sm:grid-cols-2">
               <div>
                 <dt className="text-xs uppercase text-muted-foreground">Time</dt>
-                <dd className="mt-2 text-sm">3:00 to 6:00 PM GMT</dd>
+                <dd className="mt-2 text-sm">2:45 to 6:00 PM GMT</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase text-muted-foreground">Venue</dt>

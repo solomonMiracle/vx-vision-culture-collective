@@ -8,17 +8,17 @@ describe("Conference badge programme", () => {
     expect(programmeURL).toBe("https://vxsummit.com/programme");
   });
   it("publishes the documented afternoon schedule without gaps", () => {
-    expect(programmeEntries).toHaveLength(8);
-    expect(programmeEntries[0]?.[0]).toBe("15:00 to 15:15");
-    expect(programmeEntries.at(-1)?.[0]).toBe("17:45 to 18:00");
+    expect(programmeEntries).toHaveLength(7);
+    expect(programmeEntries[0]?.time).toBe("14:45 to 15:00");
+    expect(programmeEntries.at(-1)?.time).toBe("17:47 to 18:00");
     for (let i = 1; i < programmeEntries.length; i++) {
-      expect(programmeEntries[i]?.[0].split(" to ")[0]).toBe(programmeEntries[i - 1]?.[0].split(" to ")[1]);
+      expect(programmeEntries[i]?.time.split(" to ")[0]).toBe(programmeEntries[i - 1]?.time.split(" to ")[1]);
     }
     expect(conferenceSources().programme.entries).toEqual(programmeEntries);
   });
   it("uses the confirmed date and exact venue address for directions", () => {
     expect(conferenceEvent.date).toBe("Thursday 10 December 2026");
-    expect(conferenceEvent.time).toBe("15:00 to 18:00 GMT");
+    expect(conferenceEvent.time).toBe("14:45 to 18:00 GMT");
     expect(new URL(conferenceEvent.mapsURL).searchParams.get("query")).toBe(conferenceEvent.address);
   });
   it("links named contributors only to existing profiles", () => {

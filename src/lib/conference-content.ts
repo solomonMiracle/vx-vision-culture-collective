@@ -5,7 +5,7 @@ import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
 import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
 import { groups, memberSlug } from "@/lib/team";
 import { pillars } from "@/lib/pillars";
-import { programmeEntries, programmeURL } from "@/lib/conference-programme";
+import { programmeEntries, programmeSpeakers, programmeURL } from "@/lib/conference-programme";
 
 export const conferenceChatSchema = z
   .object({
@@ -30,7 +30,7 @@ export function conferenceSources() {
       event: "VX International Tech Conference UK",
       theme: "Building Trust in an AI Driven World",
       date: "Thursday 10 December 2026",
-      time: "15:00 to 18:00 Europe/London (GMT)",
+      time: "14:45 to 18:00 Europe/London (GMT), registration from 14:45",
       address: "115 Fairfield Street, Manchester M12 6EL, United Kingdom",
       registration: { price: "Free", url: EVENTBRITE_URL },
       flyer: { title: "Official flyer", url: flyer.url },
@@ -42,27 +42,8 @@ export function conferenceSources() {
       source: brochure.url,
       url: programmeURL,
       entries: programmeEntries,
-      conversations: [
-        "Technology without borders",
-        "Look inward, then act",
-        "Becoming a global talent",
-      ],
-      networking: [
-        "Opportunity and Partnership Hub",
-        "Recruitment and Global Talent Point",
-        "Collaboration Board",
-      ],
-      speakersListedInDocuments: [
-        "Dr Shaheen Khatoon (keynote)",
-        "Dr Sunday Ekpo",
-        "Miracle Agholor",
-        "Deyrick Allen",
-        "Oluchi Imoh",
-        "Paul Sheedy",
-        "Michael Ejim",
-        "Darlyn Okojie",
-        "Chidiogo Maduka",
-      ],
+      speakers: programmeSpeakers,
+      partners: ["Manchester Metropolitan University", "VizionMinds Technology"],
     },
     about: {
       url: "https://vxsummit.com/about",

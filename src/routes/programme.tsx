@@ -10,7 +10,7 @@ export const Route = createFileRoute("/programme")({
   staticData: { sitemap: true },
   head: () => pageHead(
     "Conference Programme | VX International Tech Conference UK 2026",
-    "The official VX conference programme for 10 December 2026 in Manchester. Session times, speakers, venue directions and conference documents, from 15:00 to 18:00 GMT.",
+    "The official VX conference programme for 10 December 2026 in Manchester. Session times, speakers, venue directions and conference documents, from 14:45 to 18:00 GMT.",
     "/programme",
   ),
   component: ProgrammePage,
@@ -39,20 +39,40 @@ function ProgrammePage() {
         <section id="schedule" className="min-w-0 scroll-mt-24">
           <SectionHeading number="01" label="Thursday · GMT" title="The afternoon, in order." />
           <ol className="border-t border-border">
-            {programmeEntries.map(([time, title], i) => (
-              <li key={time} className="grid gap-3 border-b border-border py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            {programmeEntries.map((entry) => (
+              <li key={entry.time} className={`grid gap-3 border-b border-border sm:grid-cols-[9rem_1fr] sm:gap-6 ${entry.kind === "break" ? "py-4" : "py-6"}`}>
                 <div className="flex items-center gap-3 sm:items-start">
-                  <span className="h-2 w-2 shrink-0 bg-primary sm:mt-1.5" aria-hidden />
-                  <p className="whitespace-nowrap font-mono text-sm text-accent">{time}</p>
+                  <span className={`h-2 w-2 shrink-0 sm:mt-1.5 ${entry.kind === "break" ? "bg-muted-foreground" : "bg-primary"}`} aria-hidden />
+                  <p className="whitespace-nowrap font-mono text-sm text-accent">{entry.time}</p>
                 </div>
-                <div>
-                  <p className="mb-2 font-mono text-xs text-muted-foreground">SESSION {String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="text-lg font-medium leading-relaxed sm:text-xl">{title}</h3>
+                <div className="min-w-0">
+                  <h3 className={entry.kind === "break" ? "text-base font-medium text-muted-foreground" : "text-lg font-medium leading-relaxed sm:text-xl"}>{entry.title}</h3>
+                  {entry.detail && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{entry.detail}</p>}
+                  {entry.items && (
+                    <ul className="mt-4 space-y-3 border-l border-border pl-4">
+                      {entry.items.map((item) => (
+                        <li key={item.time} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-4">
+                          <span className="font-mono text-xs text-muted-foreground sm:pt-1">{item.time}</span>
+                          <span><span className="font-medium">{item.name}</span>{item.role && <span className="block text-sm text-muted-foreground">{item.role}</span>}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {entry.panel && (
+                    <div className="mt-4 border-l border-border pl-4">
+                      <ul className="grid gap-3 sm:grid-cols-2">
+                        {entry.panel.members.map((m) => (
+                          <li key={m.name}><span className="font-medium">{m.name}</span><span className="block text-sm text-muted-foreground">{m.org}</span></li>
+                        ))}
+                      </ul>
+                      <p className="mt-4 text-sm"><span className="mr-2 font-mono text-xs tracking-widest text-accent">MODERATOR</span><span className="font-medium">{entry.panel.moderator.name}</span><span className="text-muted-foreground"> · {entry.panel.moderator.role}</span></p>
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Published programme. Timings may change on the day. UK Global Talent discussions are not immigration advice.</p>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Official conference programme. Timings may change on the day. Event partners: Manchester Metropolitan University and VizionMinds Technology.</p>
 
           <div className="mt-14">
             <SectionHeading number="02" label="On the programme" title="Speakers & contributors" />

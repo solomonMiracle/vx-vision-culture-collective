@@ -9,10 +9,9 @@ describe("conference assistant grounding", () => {
     expect(website.address).toBe("115 Fairfield Street, Manchester M12 6EL, United Kingdom");
   });
   it("uses the document programme times", () => {
-    expect(conferenceSources().programme.entries[2]).toEqual([
-      "15:25 to 16:25",
-      "Keynote session: four keynote addresses on technology, security, energy and innovation",
-    ]);
+    const keynote = conferenceSources().programme.entries[1];
+    expect(keynote?.time).toBe("15:00 to 15:43");
+    expect(keynote?.items?.[1]?.name).toBe("Nicky Verd");
   });
   it("keeps all three downloads on the same origin asset paths", () => {
     const { website } = conferenceSources();
