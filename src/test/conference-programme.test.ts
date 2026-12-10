@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakers, programmeURL } from "@/lib/conference-programme";
+import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakers, programmeURL, slidoURL } from "@/lib/conference-programme";
 import { conferenceSources } from "@/lib/conference-content";
 import { getMember } from "@/lib/team";
 
@@ -25,6 +25,10 @@ describe("Conference badge programme", () => {
     for (const speaker of programmeSpeakers) {
       if ("slug" in speaker) expect(getMember(speaker.slug)).toBeDefined();
     }
+  });
+  it("publishes the scanned live Q&A destination on the programme page", () => {
+    expect(slidoURL).toBe("https://qr.sli.do/6eYvY5mWGDG41VEJxcJDHF");
+    expect(conferenceSources().website.liveQuestions.url).toBe(slidoURL);
   });
   it("retains same origin downloads and all three tracking categories", () => {
     expect(conferenceDocuments.map(document => document.doc)).toEqual(["flyer", "bulletin", "brochure"]);

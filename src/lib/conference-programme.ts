@@ -3,6 +3,8 @@ import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
 import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
 
 export const programmeURL = "https://vxsummit.com/programme";
+// Attendee Q&A destination, scanned from the programme page and the conference pass.
+export const slidoURL = "https://qr.sli.do/6eYvY5mWGDG41VEJxcJDHF";
 export const conferenceEvent = {
   name: "VX International Tech Conference UK",
   theme: "Building Trust in an AI Driven World",

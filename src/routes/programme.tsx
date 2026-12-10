@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { QRCodeSVG } from "qrcode.react";
 import { ArrowDown, ArrowUpRight, CalendarDays, Clock3, Download, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
-import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakers } from "@/lib/conference-programme";
+import { conferenceDocuments, conferenceEvent, programmeEntries, programmeSpeakers, slidoURL } from "@/lib/conference-programme";
 import { pageHead } from "@/lib/seo";
 import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
 
@@ -96,6 +97,35 @@ function ProgrammePage() {
           <Button asChild variant="outline" className="mt-5">
             <a href={conferenceEvent.mapsURL} target="_blank" rel="noopener noreferrer"><MapPin />Open in Maps<ArrowUpRight /></a>
           </Button>
+
+          <h2 className="mt-10 text-xl font-medium">Ask a question</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Scan this code to open the live Q&A page, then send your question or vote on the
+            questions you would most like answered.
+          </p>
+          <a
+            href={slidoURL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open the VX conference live Q&A page"
+            className="mt-5 block w-fit border border-border bg-white p-4"
+          >
+            <QRCodeSVG
+              value={slidoURL}
+              size={176}
+              level="M"
+              marginSize={2}
+              title="VX conference live Q&A"
+              className="h-44 w-44 max-w-full"
+            />
+          </a>
+          <Button asChild variant="outline" className="mt-4">
+            <a href={slidoURL} target="_blank" rel="noopener noreferrer">
+              Open live Q&amp;A
+              <ArrowUpRight />
+            </a>
+          </Button>
+
           <img src={flyer.url} alt="Official VX International Tech Conference UK flyer" className="mt-10 w-full max-w-80 border border-border object-contain" loading="lazy" />
           <h2 className="mt-8 text-xl font-medium">Conference documents</h2>
           <ul className="mt-4 divide-y divide-border border-y border-border">
