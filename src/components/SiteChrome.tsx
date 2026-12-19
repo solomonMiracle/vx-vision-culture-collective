@@ -46,7 +46,7 @@ export function SiteHeader() {
       className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-transform duration-500 ease-out ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
     >
       <div
-        className={`mx-auto flex max-w-7xl items-center gap-x-5 px-6 transition-all duration-500 ease-out ${scrolled ? "min-h-14 py-2" : "min-h-16 py-3 lg:min-h-20"}`}
+        className={`mx-auto flex max-w-7xl items-center gap-x-8 px-6 transition-all duration-500 ease-out ${scrolled ? "min-h-14 py-2" : "min-h-16 py-3 lg:min-h-20"}`}
       >
         <Link
           to="/"
@@ -80,7 +80,7 @@ export function SiteHeader() {
               key={n.slug}
               to="/pillars/$slug"
               params={{ slug: n.slug }}
-              className="relative whitespace-nowrap px-2 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+              className="relative whitespace-nowrap px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
               activeProps={{
                 className: "!text-foreground after:scale-x-100",
               }}
@@ -103,7 +103,6 @@ export function SiteHeader() {
           >
             Team
           </Link>
-          <Link to="/highlights" className="px-2 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-accent" }}>Highlights</Link>
         </nav>
         <div className="ml-auto flex items-center gap-3 lg:ml-0 lg:border-l lg:border-border lg:pl-6">
           <SummitCountdown className="hidden min-[1600px]:inline-flex" />
@@ -170,11 +169,6 @@ export function SiteHeader() {
               <span className="text-base font-medium">Team</span>
               <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
             </Link>
-            <Link to="/highlights" onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-t border-border/60 py-3.5">
-              <span className="font-mono text-[0.65rem] text-accent">08</span>
-              <span className="text-base font-medium">Highlights</span>
-              <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
-            </Link>
             <div className="flex items-center justify-between gap-3 py-4">
               <SummitCountdown className="inline-flex" />
               <Button asChild className="h-10 rounded-sm px-5">
@@ -232,7 +226,6 @@ const footerCols = [
       { label: "About VX", to: "/about" },
       { label: "Our team", to: "/team" },
       { label: "Conference programme", to: "/programme" },
-      { label: "Conference highlights", to: "/highlights" },
       { label: "Disclaimer & legal notice", to: "/disclaimer" },
     ],
   },
