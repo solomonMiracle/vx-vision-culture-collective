@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
-import { awardHighlights, conferenceHighlights } from "@/lib/highlights";
+import { awardHighlights, conferenceHighlights, founderRecognition, keynoteVoices } from "@/lib/highlights";
 import { pageHead, siteURL, organizationId } from "@/lib/seo";
 export const Route = createFileRoute("/highlights")({
   staticData: { sitemap: true },
@@ -21,16 +21,31 @@ function HighlightsPage() {
         <p className="eyebrow text-accent">Manchester · 10 December 2026</p>
         <h1 className="mt-6 max-w-4xl font-display-hero text-5xl sm:text-7xl">The moments.<br /><span className="text-accent">The recognition.</span></h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">Highlights from the VX International Tech Conference UK. Celebrating the people and contributions behind a shared vision for technology and business.</p>
-        <nav aria-label="Highlights sections" className="mt-8 flex flex-wrap gap-5 text-sm font-medium"><a href="#awards" className="text-accent underline underline-offset-4">Awards &amp; honours</a><a href="#on-stage" className="text-accent underline underline-offset-4">On stage</a></nav>
+        <nav aria-label="Highlights sections" className="mt-8 flex flex-wrap gap-5 text-sm font-medium"><a href="#awards" className="text-accent underline underline-offset-4">Awards &amp; honours</a><a href="#on-stage" className="text-accent underline underline-offset-4">On stage</a><a href="#books" className="text-accent underline underline-offset-4">Book launch</a><a href="#keynotes" className="text-accent underline underline-offset-4">Keynote voices</a></nav>
       </div>
     </section>
     <section id="awards" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHeading number="01" label="Awards & honours" title={<>Recognising <span className="text-accent">contributions.</span></>} description="Moments from the award ceremony. Select any photograph to view it in full." />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{awardHighlights.map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+      <div className="mb-10 grid items-center gap-8 lg:grid-cols-2">
+        <HighlightPhoto photo={founderRecognition} />
+        <div><p className="eyebrow text-accent">Founder recognition</p><h2 className="mt-4 font-display-x text-3xl">Miracle Agholor</h2><p className="mt-2 text-accent">Founder and Chair, VX International Tech Conferences and Business Summits</p><p className="mt-5 leading-relaxed text-muted-foreground">Recognised for founding VX and bringing together technology, business and international perspectives. Miracle is also the founder of ASSET Vision Alliance.</p><Link to="/people/$slug" params={{ slug: "miracle-agholor" }} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">Read Miracle’s profile <ArrowRight className="h-4 w-4" /></Link></div>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{awardHighlights.filter(photo => photo.id !== founderRecognition.id).map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
     </section>
     <section id="on-stage" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24"><div className="mx-auto max-w-7xl px-6">
       <SectionHeading number="02" label="On stage" title={<>Voices from <span className="text-accent">the conference.</span></>} />
       <div className="grid gap-5 sm:grid-cols-2">{conferenceHighlights.filter(photo => photo.category === "speaking").map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+    </div></section>
+    <section id="books" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:py-24">
+      <SectionHeading number="03" label="Book launch" title={<>Ideas beyond <span className="text-accent">the stage.</span></>} description="Oluchi Imoh presents Visible by Design." />
+      <div className="max-w-3xl">{conferenceHighlights.filter(photo => photo.category === "books").map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+    </section>
+    <section id="keynotes" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24"><div className="mx-auto max-w-7xl px-6">
+      <SectionHeading number="04" label="Keynote voices" title={<>Perspectives on <span className="text-accent">trust.</span></>} description="Meet two of the keynote contributors from the official conference programme." />
+      <div className="grid gap-6 md:grid-cols-2">{keynoteVoices.map(voice => <article key={voice.name} className="editorial-card overflow-hidden">
+        {"photo" in voice && <img src={voice.photo} alt="Nicky Verd, keynote speaker" width={400} height={422} loading="lazy" className="h-72 w-full object-contain bg-background" />}
+        <div className="p-6"><p className="eyebrow text-accent">{voice.role}</p><h3 className="mt-3 font-display-x text-2xl">{voice.name}</h3><p className="mt-4 leading-relaxed text-muted-foreground">{voice.bio}</p><a href={voice.source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read the conference reflection <ArrowRight className="h-4 w-4" /></a></div>
+      </article>)}</div>
     </div></section>
     <div className="mx-auto max-w-7xl px-6 py-12"><Link to="/programme" className="inline-flex items-center gap-2 text-sm font-medium text-accent">Explore the conference programme <ArrowRight className="h-4 w-4" /></Link></div>
   </>;

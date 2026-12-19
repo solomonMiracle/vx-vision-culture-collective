@@ -42,3 +42,9 @@
 - [x] Remove the homepage leadership portraits, names and roles; renumber the remaining sections 01-04. Verified phone and desktop, no page errors, 18 tests passed.
 
 - [x] Add both batches of conference photos at /highlights, a homepage awards preview, photo background and navigation; verified 20 photos, enlargement and closing on phone and desktop; 19 tests passed.
+
+- [x] Organise named conference photographs, keynote introductions and founder recognition; verified enlargement, named captions and founder profile on desktop and phone; 22 tests passed.
+- [ ] Deyrick Allen photograph awaits the owner’s upload.
+- [x] Keep the new UK poster off the website for later, as requested.
+
+- [ ] Further ASSET Vision Alliance research awaits a readable official page; the supplied domain returned no substantive content. Founder affiliation uses the owner’s supplied information.
