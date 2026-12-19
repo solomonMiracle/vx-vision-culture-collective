@@ -1,8 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { destinations, dispatches } from "@/lib/platform";
+import { destinations, dispatches, alliancePartner, assetCouncilPartner, academicCollaboration, vxPodcast, nextEdition } from "@/lib/platform";
+import { conferenceSources } from "@/lib/conference-content";
 import { parseHeadlines } from "@/lib/insights";
 
 describe("VX platform positioning", () => {
+  it("grounds the assistant in the same approved alliance and planned collaboration as the website", () => {
+    const sources = conferenceSources();
+    expect(sources.partnerships.alliance).toEqual(alliancePartner);
+    expect(sources.partnerships.alliance.url).toBe("https://vizionalliance.org/");
+    expect(sources.partnerships.academicCollaboration.status).toBe("In planning");
+    expect(academicCollaboration.symposium).toContain("will be announced once agreed");
+    expect(sources.insights.podcast).toEqual(vxPodcast);
+    expect(nextEdition.date).toBe("To be announced");
+    expect(nextEdition.location).toBe("To be announced");
+  });
+  it("keeps the separate ASSET Council distinct from the Alliance Academic Council", () => {
+    const sources = conferenceSources();
+    expect(sources.partnerships.assetCouncil).toEqual(assetCouncilPartner);
+    expect(assetCouncilPartner.url).toBe("https://assetgrp.org/");
+    expect(alliancePartner.council.url).toBe("https://vizionalliance.org/governance");
+    expect(assetCouncilPartner.distinction).toContain("separate from ASSET VIZION ALLIANCE");
+  });
   it("presents only Manchester as an event that has taken place", () => {
     expect(destinations.filter((d) => d.status.startsWith("Held")).map((d) => d.place)).toEqual(["Manchester"]);
     expect(destinations.map((d) => d.place)).toEqual(expect.arrayContaining(["Birmingham", "Nigeria", "China", "Japan"]));

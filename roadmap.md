@@ -49,7 +49,7 @@
 - [x] Deyrick Allen photograph supplied and added.
 - [x] Keep the new UK poster off the website for later, as requested.
 
-- [ ] Further ASSET Vision Alliance research awaits a readable official page; the supplied domain returned no substantive content. Founder affiliation uses the owner’s supplied information.
+- [x] Read the now available official ASSET Vizion Alliance website and governance; incorporated verified purpose, logo and founding leadership.
 
 - [x] Verify confirmed award captions, removal of the unclear stage photograph, and the mixed homepage selection on phone and desktop; enlargement works and all 22 tests pass.
 - [x] Owner confirmed presentation 03 stays unnamed; Ruth Fortune Donatus is identified in presentation 11.
@@ -69,3 +69,7 @@
 
 - [x] Replace the opening video with a ten contributor photo carousel starting with Nicky Verd, retain VX 2027 context and video asset, and verify desktop, 408px and 320px phones, profile navigation, automatic advancement, pause and reduced motion; all 30 tests passed.
 - [x] Remove the homepage voice playback button and destination cards; replace the city list with a restrained international vision statement. Verified phone and desktop, manual navigation and reduced motion; all 30 tests passed.
+
+- [x] Add official Alliance and ASSET logos, partner profiles, distinct ecosystem roles, planned academic collaboration and podcast/publication direction; verified desktop and phone, Homepage, About, Partners and Insights, with 32 tests passing.
+- [x] Owner clarified ASSET Council means the separate ASSET conference organisation; linked its official site and kept it distinct from the Alliance Academic Council.
+- [x] Add separately confirmed ASSET Council academic collaboration and official logo, clearly distinguished from the Alliance Academic Council.

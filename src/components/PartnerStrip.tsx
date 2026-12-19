@@ -4,6 +4,7 @@ import vizionminds from "@/assets/partner_vizionminds.png.asset.json";
 import mmu from "@/assets/partner_mmu.png.asset.json";
 import joshmetro from "@/assets/partner-joshmetro.jpg.asset.json";
 import tochbliz from "@/assets/partner-tochbliz.jpg.asset.json";
+import { alliancePartner, assetCouncilPartner } from "@/lib/platform";
 
 const partners = [
   {
@@ -43,13 +44,21 @@ export function PartnerStrip() {
           </p>
         </div>
         <Link
-          to="/about"
+          to="/partners"
           className="shrink-0 text-sm font-medium text-primary transition-opacity hover:opacity-80"
         >
           Become a partner
         </Link>
       </div>
 
+      <a href={alliancePartner.url} target="_blank" rel="noopener noreferrer" className="mx-auto mb-9 flex w-fit max-w-full flex-col items-center gap-3 px-6 text-center transition-opacity hover:opacity-80 sm:flex-row sm:text-left">
+        <img src={alliancePartner.logo} alt="ASSET Vizion Alliance emblem" width={1160} height={320} loading="lazy" className="h-auto w-52 object-contain" />
+        <span><span className="block font-display-x text-lg">{alliancePartner.name}</span><span className="mt-1 block text-xs text-muted-foreground">{alliancePartner.designation}</span></span>
+      </a>
+      <a href={assetCouncilPartner.url} target="_blank" rel="noopener noreferrer" className="mx-auto mb-9 flex w-fit max-w-full flex-col items-center gap-3 px-6 text-center transition-opacity hover:opacity-80 sm:flex-row sm:text-left">
+        <img src={assetCouncilPartner.logo} alt="ASSET Council logo" width={600} height={150} loading="lazy" className="h-auto w-52 object-contain" />
+        <span><span className="block font-display-x text-lg">{assetCouncilPartner.name}</span><span className="mt-1 block text-xs text-muted-foreground">{assetCouncilPartner.designation}</span></span>
+      </a>
       <div className="vx-marquee-mask pb-14">
         <div className="vx-marquee-track items-center">
           {Array.from({ length: COPIES }).map((_, copy) =>

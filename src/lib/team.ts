@@ -32,7 +32,7 @@ export const groups: { title: string; members: Member[] }[] = [
       note: "Founder & CEO, VizionMinds Technology Group · Contributing expert, IEEE P3718",
       photo: miraclePhoto.url,
       bio: [
-        "Miracle Agholor is the Founder and Chair of VX International Tech Conferences and Business Summits. He is also the founder of ASSET Vision Alliance, an international organisation. At the Manchester conference in December 2026, he received certificate recognition for founding VX.",
+        "Miracle Agholor is the Founder and Chair of VX International Tech Conferences and Business Summits. He is also the Founder and Global Coordinator of ASSET VIZION ALLIANCE, an international research, innovation and collaboration network. VX and the Alliance retain distinct identities. At the Manchester conference in December 2026, he received certificate recognition for founding VX.",
         "A UK based deep tech entrepreneur, technology leader and author, he has over nine years of experience across artificial intelligence, telecommunications, IoT and regulated digital services. He is the Founder and Chief Executive Officer of VizionMinds Ltd, a UK incorporated company building agentic AI systems and AI enabled decision infrastructure, and Co-Founder of Vision Labs Ltd in Nigeria.",
         "He sits as a contributing expert on IEEE P3718, the IEEE standard for hardware security covering attack landscape and protection requirements. His contribution centres on AI assisted security assessment, deployment specific profiles for IoT, edge and Open RAN hardware, assurance for AI enabled hardware, and governance that turns ratings into practical requirements for regulators, procurers and growing businesses.",
         "He is a member of Manchester Metropolitan University's Communication and Space Systems Engineering Research Team (CaSSE RT), and advises awarded projects including the Innovate UK hybrid RF and FSO low noise amplifier for Wi-Fi 7 with TISG Ltd and the British Council AgroSolar ASTIC programme with the University of Uyo. He is also a Technical Project Specialist at TISG Ltd.",
@@ -53,6 +53,7 @@ export const groups: { title: string; members: Member[] }[] = [
         { label: "ASSET Conference", detail: "Session chair and keynote speaker, 2023 to 2026. Planning and Technical Programme Committee" },
       ],
       links: [
+        { label: "ASSET Vizion Alliance founding leadership", url: "https://vizionalliance.org/governance" },
         { label: "IEEE P3718 standard overview", url: "https://standards.ieee.org/ieee/3718/12093/" },
         { label: "ASSET Conference professional profile", url: "https://assetgrp.mmu.ac.uk/profiles/" },
         { label: "BusinessDay interview and feature", url: "https://businessday.ng/bd-weekender/article/designing-ai-for-people-miracle-agholor-on-responsibility-and-innovation-across-continents/" },

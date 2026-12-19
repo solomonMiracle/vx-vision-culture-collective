@@ -5,7 +5,7 @@ import { DispatchCard } from "@/components/DispatchCard";
 import { Button } from "@/components/ui/button";
 import { getInsightTopics } from "@/lib/insights.functions";
 import { HEADLINES_PER_PILLAR } from "@/lib/insights";
-import { dispatches } from "@/lib/platform";
+import { dispatches, vxPodcast, academicCollaboration } from "@/lib/platform";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/insights")({
@@ -100,7 +100,9 @@ function InsightsPage() {
         <div className="editorial-card grid items-center gap-6 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-8">
           <span className="flex h-14 w-14 items-center justify-center bg-primary text-primary-foreground"><Mic className="h-6 w-6" aria-hidden /></span>
           <div>
-            <p className="text-lg leading-relaxed">The VX podcast is in preparation.{podcastGuest && <> {podcastGuest.name}, an {podcastGuest.role}, will be among the first guests.</>}</p>
+            <p className="text-lg leading-relaxed">{vxPodcast.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{vxPodcast.release}{podcastGuest && <> {podcastGuest.name}, an {podcastGuest.role}, will be among the first guests.</>}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{academicCollaboration.publication}</p>
             <Link to="/partners" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Propose a guest or topic <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>

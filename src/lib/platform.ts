@@ -10,9 +10,54 @@ import mfonobong from "@/assets/highlights/mfonobong-on-stage.webp.asset.json";
 import sunday from "@/assets/highlights/sunday-ekpo-keynote.webp.asset.json";
 import michael from "@/assets/michael_ejim.jpg.asset.json";
 import { getMember } from "@/lib/team";
+import allianceEmblem from "@/assets/partner-asset-vizion-emblem.webp.asset.json";
+import assetCouncilLogo from "@/assets/partner-asset-council.png.asset.json";
 
 export const CONTACT_EMAIL = "info@vxsummit.com";
 export const partnerMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Partnering with VX")}`;
+
+export const alliancePartner = {
+  name: "ASSET VIZION ALLIANCE",
+  designation: "Founding research and academic partner",
+  url: "https://vizionalliance.org/",
+  logo: allianceEmblem.url,
+  description: "An international research, innovation and collaboration network connecting academics, researchers, engineers, entrepreneurs, businesses and institutions. The Alliance launched at the VX International Tech Conference in Manchester in December 2026.",
+  council: {
+    name: "Academic Council",
+    url: "https://vizionalliance.org/governance",
+    description: "The Alliance’s Academic Council provides academic leadership, research direction and scholarly collaboration, with responsibilities for academic quality, publications, events and researcher development.",
+  },
+} as const;
+
+export const innovationEcosystem = [
+  { name: alliancePartner.name, purpose: "The research network", detail: "Connects expertise across disciplines and institutions to develop research and innovation collaborations." },
+  { name: "VizionMinds Technology Group", purpose: "The technology enterprise", detail: "Brings technology development, agentic AI and commercial expertise. VizionMinds Ltd provides administrative and operational support to the Alliance during its founding phase." },
+  { name: "VX International", purpose: "The international stage", detail: "Brings research, enterprise and creative practice to conferences, business summits, exhibitions and public conversations." },
+] as const;
+
+export const assetCouncilPartner = {
+  name: "ASSET Council",
+  designation: "Academic collaboration partner",
+  url: "https://assetgrp.org/",
+  logo: assetCouncilLogo.url,
+  description: "ASSET stands for Adaptive and Sustainable Science, Engineering and Technology. Its Council connects experts and professionals through knowledge exchange and multidisciplinary research, while the ASSET conference provides a forum for researchers, practitioners and educators to share ideas and findings.",
+  distinction: "ASSET Council and the ASSET conference organisation are separate from ASSET VIZION ALLIANCE and its Academic Council.",
+} as const;
+
+export const academicCollaboration = {
+  title: "Research meets the international stage.",
+  status: "In planning",
+  description: "VX plans to work with the separate ASSET Council and conference organisation on ASSET VX Week and academic talks, alongside its own tech conference and business summit. Together with ASSET VIZION ALLIANCE, we aim to connect researchers with industry through presentations, research showcases and knowledge exchange.",
+  symposium: "An ASSET research symposium is being explored as part of this collaboration. Its format, academic review arrangements, hosts, dates and programme will be announced once agreed.",
+  independence: "The Alliance, VizionMinds and VX retain distinct identities and responsibilities. Collaboration does not imply shared ownership, automatic appointments or endorsement by participating institutions.",
+  publication: "A joint research and innovation review is under consideration. No publication date or call for papers has been announced.",
+} as const;
+
+export const vxPodcast = {
+  description: "A monthly VX podcast is planned to connect research, technology and enterprise through conversations with researchers, innovators and business leaders, including voices from the Alliance.",
+  status: "In preparation",
+  release: "The first episode and release schedule will be announced.",
+} as const;
 
 // The next edition. Date and city stay unannounced until the owner confirms them.
 export const nextEdition = {

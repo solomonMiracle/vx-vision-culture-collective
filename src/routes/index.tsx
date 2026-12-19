@@ -21,6 +21,7 @@ import { homepageHighlights } from "@/lib/highlights";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
 import { DispatchCard } from "@/components/DispatchCard";
 import { VoicesHero } from "@/components/VoicesHero";
+import { AlliancePartnership } from "@/components/AlliancePartnership";
 import { dispatches, nextEdition } from "@/lib/platform";
 
 export const Route = createFileRoute("/")({
@@ -332,6 +333,8 @@ function Index() {
           </ul>
         </div>
       </section>
+
+      <AlliancePartnership />
 
       {/* Brand watermark */}
       <section className="relative isolate overflow-hidden border-y border-border bg-ink py-24 md:py-32">

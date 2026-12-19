@@ -3,7 +3,7 @@ import { SOCIAL_LINKS } from "@/lib/links";
 import { groups, memberSlug } from "@/lib/team";
 import { pillars } from "@/lib/pillars";
 import { conferenceEvent, programmeEntries, programmeSpeakers } from "@/lib/conference-programme";
-import { CONTACT_EMAIL, destinations, dispatches, nextEdition, partnerOpportunities } from "@/lib/platform";
+import { CONTACT_EMAIL, destinations, dispatches, nextEdition, partnerOpportunities, alliancePartner, assetCouncilPartner, academicCollaboration, innovationEcosystem, vxPodcast } from "@/lib/platform";
 
 export const conferenceChatSchema = z
   .object({
@@ -33,10 +33,15 @@ export function conferenceSources() {
       url: "https://vxsummit.com/partners",
       contact: CONTACT_EMAIL,
       opportunities: partnerOpportunities,
+      alliance: alliancePartner,
+      assetCouncil: assetCouncilPartner,
+      academicCollaboration,
+      ecosystem: innovationEcosystem,
     },
     insights: {
       url: "https://vxsummit.com/insights",
       description: "Automatically refreshed publisher headlines for each pillar, VX dispatches and news of the forthcoming VX podcast.",
+      podcast: vxPodcast,
     },
     pastEvent: {
       ...conferenceEvent,

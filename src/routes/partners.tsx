@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronRight, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight, Mail } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { CONTACT_EMAIL, destinations, nextEdition, partnerMailto, partnerOpportunities } from "@/lib/platform";
+import { CONTACT_EMAIL, destinations, nextEdition, partnerMailto, partnerOpportunities, alliancePartner, assetCouncilPartner, innovationEcosystem, academicCollaboration, vxPodcast } from "@/lib/platform";
 import { sundayRecognition } from "@/lib/highlights";
 import { pageHead } from "@/lib/seo";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/partners")({
   head: () =>
     pageHead(
       "Partner With VX: Sponsorship, Exhibition & Speaking | VX Summit",
-      "Sponsor, exhibit, speak or partner with VX International Tech Conferences and Business Summits. VX 2027 is in planning, following the VX International Tech Conference UK in Manchester.",
+      "Partner with VX for sponsorship, exhibitions and speaking. Explore ASSET Vizion Alliance, our founding research and academic partner, and planned academic collaboration for VX 2027.",
       "/partners",
     ),
   component: PartnersPage,
@@ -67,10 +67,68 @@ function PartnersPage() {
         </ul>
       </section>
 
+      <section id="academic-collaboration" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading number="02" label="Founding research and academic partner" title={<>Knowledge meets <span className="text-accent">opportunity.</span></>} />
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+            <a href={alliancePartner.url} target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-80">
+              <img src={alliancePartner.logo} alt="ASSET Vizion Alliance emblem" width={1160} height={320} loading="lazy" className="h-auto w-full max-w-md" />
+              <h2 className="mt-6 font-display-x text-3xl">{alliancePartner.name}</h2>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm text-accent">Visit the Alliance <ArrowUpRight className="h-4 w-4" aria-hidden /></span>
+            </a>
+            <div>
+              <p className="text-lg leading-relaxed text-muted-foreground">{alliancePartner.description}</p>
+              <h3 className="mt-8 font-display-x text-2xl">{alliancePartner.council.name}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{alliancePartner.council.description}</p>
+              <a href={alliancePartner.council.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Explore Alliance governance <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+            </div>
+          </div>
+          <div className="mt-14 grid items-start gap-8 md:grid-cols-[1fr_1.5fr]">
+            <a href={assetCouncilPartner.url} target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-80">
+              <img src={assetCouncilPartner.logo} alt="ASSET Council logo" width={600} height={150} loading="lazy" className="h-auto w-full max-w-sm" />
+              <h3 className="mt-5 font-display-x text-2xl">{assetCouncilPartner.name}</h3>
+              <span className="mt-3 inline-flex items-center gap-2 text-sm text-accent">Visit ASSET <ArrowUpRight className="h-4 w-4" aria-hidden /></span>
+            </a>
+            <div>
+              <p className="eyebrow text-accent">{assetCouncilPartner.designation}</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{assetCouncilPartner.description}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{assetCouncilPartner.distinction}</p>
+            </div>
+          </div>
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {innovationEcosystem.map((organisation) => (
+              <div key={organisation.name}>
+                <p className="eyebrow text-accent">{organisation.purpose}</p>
+                <h3 className="mt-4 font-display-x text-2xl">{organisation.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{organisation.detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 max-w-4xl text-sm leading-relaxed text-muted-foreground">{academicCollaboration.independence}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+        <SectionHeading number="03" label="Academic collaboration · In planning" title={<>Research meets the <span className="text-accent">international stage.</span></>} />
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h3 className="font-display-x text-2xl">ASSET VX Week and the academic symposium</h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{academicCollaboration.description}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{academicCollaboration.symposium}</p>
+          </div>
+          <div>
+            <h3 className="font-display-x text-2xl">Conversations beyond the conference</h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{vxPodcast.description}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{academicCollaboration.publication}</p>
+            <Link to="/insights" hash="podcast" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">Follow VX Insights <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-border bg-ink py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
           <div>
-            <SectionHeading number="02" label="What comes next" title={<>{nextEdition.name}, <span className="text-accent">then the world.</span></>} />
+            <SectionHeading number="04" label="What comes next" title={<>{nextEdition.name}, <span className="text-accent">then the world.</span></>} />
             <dl className="grid gap-5 border-y border-border py-5 sm:grid-cols-2">
               <div><dt className="text-xs uppercase text-muted-foreground">Date</dt><dd className="mt-2">{nextEdition.date}</dd></div>
               <div><dt className="text-xs uppercase text-muted-foreground">Location</dt><dd className="mt-2">{nextEdition.location}</dd><dd className="mt-1 text-sm text-muted-foreground">{nextEdition.consideration}</dd></div>

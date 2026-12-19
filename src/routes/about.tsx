@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
 import panelPhoto from "@/assets/photos/conference_audience.jpg.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
+import { AlliancePartnership } from "@/components/AlliancePartnership";
 
 const panel = panelPhoto.url;
 
@@ -77,6 +78,7 @@ function About() {
           practical solutions across technology, business, innovation, art and culture, and fashion.
         </p>
       </section>
+      <AlliancePartnership />
     </>
   );
 }
