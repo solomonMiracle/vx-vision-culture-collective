@@ -5,7 +5,7 @@ import moses from "@/assets/contributors/moses-bankole.webp.asset.json";
 import miracle from "@/assets/highlights/miracle-keynote-trust.webp.asset.json";
 import miracleHero from "@/assets/highlights/miracle-agholor-keynote.jpg.asset.json";
 import oluchi from "@/assets/highlights/oluchi-book-launch.webp.asset.json";
-import nicky from "@/assets/highlights/nicky-verd.webp.asset.json";
+import nicky from "@/assets/highlights/nicky-verd-portrait.jpg.asset.json";
 import mfonobong from "@/assets/highlights/mfonobong-on-stage.webp.asset.json";
 import sunday from "@/assets/highlights/sunday-ekpo-keynote.webp.asset.json";
 import michael from "@/assets/michael_ejim.jpg.asset.json";
@@ -161,7 +161,7 @@ export const dispatches = [
 // Themes are editorial summaries, not attributed quotations or a confirmed 2027 lineup.
 export const heroVoices = [
   { name: "Nicky Verd", role: "Digital futurist and keynote speaker", photo: nicky.url, format: "portrait", theme: "AI. Truth. Trust. Accountability.", detail: "Her opening VX keynote explored AI and the global battle for truth, trust and accountability.", context: "Manchester 2026 · Opening keynote" },
-  { name: "Miracle Agholor", role: "Founder and Chair, VX International", photo: miracleHero.url, format: "stage", imageAlt: "Miracle Agholor speaking at a previous keynote", theme: "Innovation begins with trust.", detail: "The founder’s VX keynote explored building technology people can trust and turning innovation into opportunity.", context: "Founder keynote", profileSlug: "miracle-agholor" },
+  { name: "Miracle Agholor", role: "Founder and Chair, VX International", photo: miracleHero.url, format: "stage", imageAlt: "Miracle Agholor speaking at a previous keynote", theme: "Turning bold ideas into enterprise.", detail: "VizionMinds Founder and CEO, and VX Chair, connecting agentic AI, responsible innovation and research with real world opportunity.", context: "Founder perspective · Technology leadership", profileSlug: "miracle-agholor" },
   { name: "Oluchi Imoh", role: getMember("oluchi-imoh")?.note ?? "Digital Entrepreneur. Product Builder. AI Literacy Coach.", photo: oluchi.url, format: "stage", theme: "Ideas made visible.", detail: "Oluchi brought Visible by Design to the VX stage, connecting digital innovation, confidence and opportunity.", context: "Manchester 2026 · Book launch", profileSlug: "oluchi-imoh" },
   { name: "Dr. Mfonobong Charles Uko", role: "Head of Technology, VX · CTO, TISG Ltd", photo: mfonobong.url, format: "stage", theme: "Engineering what comes next.", detail: "Dr. Uko brings expertise in RF engineering, connected systems and technology leadership to VX.", context: "Manchester 2026 · On stage", profileSlug: "mfonobong-charles-uko" },
   { name: "Dr. Sunday Ekpo", role: "Partnerships Lead & Strategic Director", photo: sunday.url, format: "stage", theme: "Shaping the future of innovation.", detail: "Dr. Ekpo delivered a guest keynote on plans for innovation, bringing academic expertise, industry collaboration and hardware security standards to the VX stage.", context: "Manchester 2026 · Guest keynote", profileSlug: "sunday-ekpo" },

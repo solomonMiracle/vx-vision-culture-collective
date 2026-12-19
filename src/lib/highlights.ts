@@ -7,7 +7,7 @@ import oluchiBook from "@/assets/highlights/oluchi-book-launch.webp.asset.json";
 import mfonobongStage from "@/assets/highlights/mfonobong-on-stage.webp.asset.json";
 import paulCertificate from "@/assets/highlights/paul-sunday-certificate.webp.asset.json";
 import deyrickPortrait from "@/assets/contributors/deyrick-allen.webp.asset.json";
-import nickyPortrait from "@/assets/highlights/nicky-verd.webp.asset.json";
+import nickyPortrait from "@/assets/highlights/nicky-verd-portrait.jpg.asset.json";
 import photo6 from "@/assets/highlights/P1066780.webp.asset.json";
 import photo7 from "@/assets/highlights/P1066785.webp.asset.json";
 import photo8 from "@/assets/highlights/P1066791.webp.asset.json";

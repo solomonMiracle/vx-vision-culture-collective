@@ -77,3 +77,5 @@
 - [x] Simplify Highlights to one Miracle keynote photograph with combined trust and innovation wording; removed repeated founder and keynote appearances, verified enlargement on desktop and phone, and passed all 32 tests.
 
 - [x] Strengthen partnership search presentation, correct Alliance designation and add Twin Insights and Sustainable Smart Technologies across Partners, footer and assistant; verified enquiry links, metadata, structured data and desktop/phone, with all 34 tests passing.
+
+- [x] Replace Nicky Verd’s portrait in the opening carousel and Highlights, update the founder slide with accurate leadership context; verified desktop and phone, all 34 tests passed.
