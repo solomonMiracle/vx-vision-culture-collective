@@ -3,7 +3,7 @@ import { conferenceHighlights, homepageHighlights, sundayRecognition } from "@/l
 
 describe("Conference photo collection", () => {
   it("includes both batches of uploaded photographs", () => {
-    expect(conferenceHighlights).toHaveLength(23);
+    expect(conferenceHighlights).toHaveLength(25);
     expect(conferenceHighlights.map(photo => photo.id)).toContain("P1066839");
     expect(conferenceHighlights.map(photo => photo.id)).toContain("P1066751_2");
   });

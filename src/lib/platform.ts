@@ -6,7 +6,7 @@ import miracle from "@/assets/highlights/miracle-keynote-trust.webp.asset.json";
 import oluchi from "@/assets/highlights/oluchi-book-launch.webp.asset.json";
 import nicky from "@/assets/highlights/nicky-verd.webp.asset.json";
 import mfonobong from "@/assets/highlights/mfonobong-on-stage.webp.asset.json";
-import sunday from "@/assets/highlights/paul-sunday-certificate.webp.asset.json";
+import sunday from "@/assets/highlights/sunday-ekpo-keynote.webp.asset.json";
 import michael from "@/assets/michael_ejim.jpg.asset.json";
 import { getMember } from "@/lib/team";
 
@@ -103,7 +103,7 @@ export const heroVoices = [
   { name: "Miracle Agholor", role: "Founder and Chair, VX International", photo: miracle.url, format: "stage", theme: "Innovation begins with trust.", detail: "The founder’s keynote explored building technology people can trust and turning innovation into opportunity.", context: "Manchester 2026 · Founder keynote", profileSlug: "miracle-agholor" },
   { name: "Oluchi Imoh", role: getMember("oluchi-imoh")?.note ?? "Digital Entrepreneur. Product Builder. AI Literacy Coach.", photo: oluchi.url, format: "stage", theme: "Ideas made visible.", detail: "Oluchi brought Visible by Design to the VX stage, connecting digital innovation, confidence and opportunity.", context: "Manchester 2026 · Book launch", profileSlug: "oluchi-imoh" },
   { name: "Dr. Mfonobong Charles Uko", role: "Head of Technology, VX · CTO, TISG Ltd", photo: mfonobong.url, format: "stage", theme: "Engineering what comes next.", detail: "Dr. Uko brings expertise in RF engineering, connected systems and technology leadership to VX.", context: "Manchester 2026 · On stage", profileSlug: "mfonobong-charles-uko" },
-  { name: "Dr. Sunday Ekpo", role: "Partnerships Lead & Strategic Director", photo: sunday.url, format: "stage", theme: "Standards. Security. Collaboration.", detail: "Recognised with a Certificate of Distinguished Contribution, Dr. Ekpo connects academic expertise with industry and hardware security standards.", context: "Manchester 2026 · Distinguished contribution", profileSlug: "sunday-ekpo" },
+  { name: "Dr. Sunday Ekpo", role: "Partnerships Lead & Strategic Director", photo: sunday.url, format: "stage", theme: "Shaping the future of innovation.", detail: "Dr. Ekpo delivered a guest keynote on plans for innovation, bringing academic expertise, industry collaboration and hardware security standards to the VX stage.", context: "Manchester 2026 · Guest keynote", profileSlug: "sunday-ekpo" },
   { name: "Deyrick Allen", role: "Commercial Director, Sustainable Smart Technologies", photo: deyrick.url, format: "portrait", theme: "Would you trust AI with your home?", detail: "Deyrick’s keynote brought AI accountability into the places we live and work. He also joined the expert panel.", context: "Manchester 2026 · Keynote and panel" },
   { name: "Paul Sheedy", role: "Expert panellist · Twin Insights", photo: paul.url, format: "portrait", theme: "Beyond AI adoption.", detail: "Paul joined the panel on building trust, managing risk and driving real world impact, and presented Dr. Sunday Ekpo’s certificate.", context: "Manchester 2026 · Expert panel" },
   { name: "Michael Ejim", role: "Vice Chair, VX · CEO and Co-founder, TISG Ltd", photo: michael.url, format: "portrait", theme: "Turning ideas into enterprise.", detail: "Michael leads TISG’s vision and partnerships, with experience across SITA, Roche and Tech Mahindra. He joined the VX expert panel.", context: "Manchester 2026 · Enterprise and panel", profileSlug: "michael-ejim" },

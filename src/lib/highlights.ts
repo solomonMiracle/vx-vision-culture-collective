@@ -23,6 +23,8 @@ import photo15 from "@/assets/highlights/P1066824.webp.asset.json";
 import photo16 from "@/assets/highlights/P1066829.webp.asset.json";
 import photo17 from "@/assets/highlights/P1066835.webp.asset.json";
 import photo18 from "@/assets/highlights/P1066839.webp.asset.json";
+import sundayKeynote from "@/assets/highlights/sunday-ekpo-keynote.webp.asset.json";
+import expertPanel from "@/assets/highlights/expert-panel-chidiogo-maduka.webp.asset.json";
 
 export const conferenceHighlights = [
   { id: "P1066751_2", url: photo0.url, title: "Award presentation 01", caption: "Paul Sheedy receives an award at the VX International Tech Conference UK.", category: "awards" },
@@ -48,6 +50,8 @@ export const conferenceHighlights = [
   { id: "P1066867", url: mfonobongStage.url, title: "Dr. Mfonobong Charles Uko", caption: "Dr. Mfonobong Charles Uko, VX Head of Technology, addresses the conference audience.", category: "speaking" },
   { id: "P1066871", url: oluchiBook.url, title: "Oluchi Imoh: Visible by Design", caption: "Oluchi Imoh, VX General Secretary, presents her book Visible by Design at the conference.", category: "books" },
   { id: "P1066858", url: paulCertificate.url, title: "Recognising Dr. Sunday Ekpo", caption: "Paul Sheedy presents a Certificate of Distinguished Contribution to Dr. Sunday Ekpo at the VX International Tech Conference UK.", category: "awards" },
+  { id: "sunday-ekpo-keynote", url: sundayKeynote.url, title: "Dr. Sunday Ekpo: plans for innovation", caption: "Dr. Sunday Ekpo delivers his guest keynote on plans for innovation at the VX International Tech Conference UK.", category: "speaking" },
+  { id: "expert-panel-chidiogo-maduka", url: expertPanel.url, title: "Beyond AI adoption: the expert panel", caption: "Chidiogo Maureen Maduka moderates the expert panel, Beyond AI Adoption: Building Trust, Managing Risk and Driving Real World Impact, at the VX International Tech Conference UK.", category: "panels" },
 ] as const;
 export const founderRecognition = conferenceHighlights.find(photo => photo.id === "P1066775_1")!;
 export const sundayRecognition = conferenceHighlights.find(photo => photo.id === "P1066858")!;
