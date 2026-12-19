@@ -49,3 +49,5 @@ use the editor.
 - Use explicit sitemap decisions on every route and the router-derived sitemap helper, adding public dynamic destinations from the same local content sources.
 - Put self-referencing canonical URLs and page-specific metadata on leaf routes only to prevent duplicated or inherited page identity.
 - Keep the website disclaimer on a dedicated public leaf route linked from the footer; describe only the privacy and tracking behaviour actually used by the site.
+
+- Keep event gallery photographs and the curated homepage selection in shared highlights data so captions and image references stay aligned.
