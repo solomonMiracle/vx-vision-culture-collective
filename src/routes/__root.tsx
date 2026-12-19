@@ -16,6 +16,7 @@ import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { PartnerStrip } from "../components/PartnerStrip";
 import { ConferenceAssistant } from "../components/ConferenceAssistant";
 import { SOCIAL_LINKS } from "@/lib/links";
+import { CONTACT_EMAIL } from "@/lib/platform";
 
 function NotFoundComponent() {
   return (
@@ -109,6 +110,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "VX Tech Conferences and Business Summits",
           ],
           sameAs: SOCIAL_LINKS.map((link) => link.url),
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "Sponsorship and partnership enquiries",
+            email: CONTACT_EMAIL,
+            url: "https://vxsummit.com/partners",
+          },
           knowsAbout: [
             "Tech conferences",
             "Business summits",

@@ -3,7 +3,7 @@ import { SOCIAL_LINKS } from "@/lib/links";
 import { groups, memberSlug } from "@/lib/team";
 import { pillars } from "@/lib/pillars";
 import { conferenceEvent, programmeEntries, programmeSpeakers } from "@/lib/conference-programme";
-import { CONTACT_EMAIL, destinations, dispatches, nextEdition, partnerOpportunities, alliancePartner, assetCouncilPartner, academicCollaboration, innovationEcosystem, vxPodcast } from "@/lib/platform";
+import { CONTACT_EMAIL, destinations, dispatches, nextEdition, partnerOpportunities, alliancePartner, assetCouncilPartner, academicCollaboration, innovationEcosystem, vxPodcast, technologyPartners } from "@/lib/platform";
 
 export const conferenceChatSchema = z
   .object({
@@ -35,6 +35,7 @@ export function conferenceSources() {
       opportunities: partnerOpportunities,
       alliance: alliancePartner,
       assetCouncil: assetCouncilPartner,
+      technologyPartners,
       academicCollaboration,
       ecosystem: innovationEcosystem,
     },

@@ -2,18 +2,34 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronRight, Mail } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { CONTACT_EMAIL, destinations, nextEdition, partnerMailto, partnerOpportunities, alliancePartner, assetCouncilPartner, innovationEcosystem, academicCollaboration, vxPodcast } from "@/lib/platform";
+import { CONTACT_EMAIL, destinations, nextEdition, partnerMailto, partnerOpportunities, alliancePartner, assetCouncilPartner, innovationEcosystem, academicCollaboration, vxPodcast, technologyPartners } from "@/lib/platform";
 import { sundayRecognition } from "@/lib/highlights";
-import { pageHead } from "@/lib/seo";
+import { organizationId, pageHead, siteURL } from "@/lib/seo";
 
 export const Route = createFileRoute("/partners")({
   staticData: { sitemap: true },
-  head: () =>
-    pageHead(
-      "Partner With VX: Sponsorship, Exhibition & Speaking | VX Summit",
-      "Partner with VX for sponsorship, exhibitions and speaking. Explore ASSET Vizion Alliance, our founding research and academic partner, and planned academic collaboration for VX 2027.",
+  head: () => ({
+    ...pageHead(
+      "Tech Conference Sponsorship & Exhibition | Partner with VX",
+      "Explore VX 2027 tech conference sponsorship, exhibitions and research partnerships. Meet our research and innovation partner ASSET Vizion Alliance, Twin Insights and Sustainable Smart Technologies.",
       "/partners",
     ),
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": siteURL + "/partners#webpage",
+        url: siteURL + "/partners",
+        name: "Tech conference sponsorship and partnerships with VX",
+        description: "Sponsorship, exhibitions, speaking and research collaboration for VX 2027. Dates, venue and sponsorship prices are not yet announced.",
+        about: { "@id": organizationId },
+        mentions: [alliancePartner, assetCouncilPartner, ...technologyPartners].map((partner) => ({
+          "@type": "Organization", name: partner.name, url: partner.url,
+        })),
+      }),
+    }],
+  }),
   component: PartnersPage,
 });
 
@@ -32,7 +48,7 @@ function PartnersPage() {
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
           <p className="eyebrow text-accent">Partner with VX</p>
           <h1 className="mt-6 max-w-4xl font-display-hero text-5xl sm:text-7xl">Sponsor. Exhibit.<br /><span className="text-accent">Speak.</span></h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">VX brings research, enterprise and creative practice onto one international stage. Join us as we take it to new cities.</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">VX brings research, enterprise and creative practice onto one international stage. Explore tech conference sponsorship, exhibition opportunities and research partnerships for VX 2027.</p>
           <Button asChild size="lg" className="mt-9 h-12 rounded-sm">
             <a href={partnerMailto}><Mail />Start a conversation</a>
           </Button>
@@ -65,11 +81,16 @@ function PartnersPage() {
             <a href={partnerMailto} className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4">{CONTACT_EMAIL} <ArrowRight className="h-4 w-4" /></a>
           </li>
         </ul>
+        <div className="mt-12 max-w-4xl">
+          <h2 className="font-display-x text-2xl">Connect research, enterprise and new ideas</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">VX is designed for founders, technology and business leaders, investors, researchers, universities and creative practitioners. Partners can contribute expertise, demonstrate innovation and help shape conversations across our five pillars.</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Opportunities are discussed individually with the VX team. Sponsorship prices, audience figures, exhibition allocations and the VX 2027 programme are not yet published.</p>
+        </div>
       </section>
 
       <section id="academic-collaboration" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="02" label="Founding research and academic partner" title={<>Knowledge meets <span className="text-accent">opportunity.</span></>} />
+          <SectionHeading number="02" label={alliancePartner.designation} title={<>Knowledge meets <span className="text-accent">opportunity.</span></>} />
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
             <a href={alliancePartner.url} target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-80">
               <img src={alliancePartner.logo} alt="ASSET Vizion Alliance emblem" width={1160} height={320} loading="lazy" className="h-auto w-full max-w-md" />
@@ -108,8 +129,22 @@ function PartnersPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24" aria-labelledby="technology-partners-title">
+        <SectionHeading number="03" label="Technology partners" title={<span id="technology-partners-title">Intelligence for the <span className="text-accent">world we build.</span></span>} />
+        <div className="grid gap-8 md:grid-cols-2">
+          {technologyPartners.map((partner) => (
+            <article key={partner.name} className="editorial-card p-6 sm:p-8">
+              <h3 className="font-display-x text-2xl">{partner.name}</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{partner.description}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{partner.contribution}</p>
+              <a href={partner.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">Visit {partner.name} <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-        <SectionHeading number="03" label="Academic collaboration · In planning" title={<>Research meets the <span className="text-accent">international stage.</span></>} />
+        <SectionHeading number="04" label="Academic collaboration · In planning" title={<>Research meets the <span className="text-accent">international stage.</span></>} />
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <h3 className="font-display-x text-2xl">ASSET VX Week and the academic symposium</h3>
@@ -128,7 +163,7 @@ function PartnersPage() {
       <section className="border-y border-border bg-ink py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
           <div>
-            <SectionHeading number="04" label="What comes next" title={<>{nextEdition.name}, <span className="text-accent">then the world.</span></>} />
+            <SectionHeading number="05" label="What comes next" title={<>{nextEdition.name}, <span className="text-accent">then the world.</span></>} />
             <dl className="grid gap-5 border-y border-border py-5 sm:grid-cols-2">
               <div><dt className="text-xs uppercase text-muted-foreground">Date</dt><dd className="mt-2">{nextEdition.date}</dd></div>
               <div><dt className="text-xs uppercase text-muted-foreground">Location</dt><dd className="mt-2">{nextEdition.location}</dd><dd className="mt-1 text-sm text-muted-foreground">{nextEdition.consideration}</dd></div>

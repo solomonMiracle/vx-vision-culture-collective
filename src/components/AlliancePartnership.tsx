@@ -12,7 +12,7 @@ export function AlliancePartnership() {
           <span className="mt-2 block text-sm text-accent">{alliancePartner.designation}</span>
         </a>
         <div>
-          <p className="eyebrow text-accent">Research and academic collaboration</p>
+          <p className="eyebrow text-accent">Research and innovation collaboration</p>
           <h2 id="alliance-partnership-title" className="mt-4 font-display-x text-3xl sm:text-4xl">Connecting knowledge.<br /><span className="text-accent">Creating opportunity.</span></h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">{alliancePartner.description}</p>
           <div className="mt-6 flex flex-wrap gap-x-7 gap-y-4 text-sm font-medium">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { destinations, dispatches, alliancePartner, assetCouncilPartner, academicCollaboration, vxPodcast, nextEdition } from "@/lib/platform";
+import { destinations, dispatches, alliancePartner, assetCouncilPartner, academicCollaboration, vxPodcast, nextEdition, technologyPartners } from "@/lib/platform";
 import { conferenceSources } from "@/lib/conference-content";
 import { parseHeadlines } from "@/lib/insights";
 
@@ -13,6 +13,14 @@ describe("VX platform positioning", () => {
     expect(sources.insights.podcast).toEqual(vxPodcast);
     expect(nextEdition.date).toBe("To be announced");
     expect(nextEdition.location).toBe("To be announced");
+  });
+  it("keeps the Alliance research and innovation role consistent in assistant facts", () => {
+    expect(alliancePartner.designation).toBe("Founding research and innovation partner");
+    expect(conferenceSources().partnerships.alliance.designation).toBe(alliancePartner.designation);
+  });
+  it("includes both confirmed technology partners in assistant facts", () => {
+    expect(technologyPartners.map((partner) => partner.name)).toEqual(["Twin Insights", "Sustainable Smart Technologies"]);
+    expect(conferenceSources().partnerships.technologyPartners).toEqual(technologyPartners);
   });
   it("keeps the separate ASSET Council distinct from the Alliance Academic Council", () => {
     const sources = conferenceSources();

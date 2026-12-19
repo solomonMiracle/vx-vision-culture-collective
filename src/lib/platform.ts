@@ -18,7 +18,7 @@ export const partnerMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURICompone
 
 export const alliancePartner = {
   name: "ASSET VIZION ALLIANCE",
-  designation: "Founding research and academic partner",
+  designation: "Founding research and innovation partner",
   url: "https://vizionalliance.org/",
   logo: allianceEmblem.url,
   description: "An international research, innovation and collaboration network connecting academics, researchers, engineers, entrepreneurs, businesses and institutions. The Alliance launched at the VX International Tech Conference in Manchester in December 2026.",
@@ -43,6 +43,21 @@ export const assetCouncilPartner = {
   description: "ASSET stands for Adaptive and Sustainable Science, Engineering and Technology. Its Council connects experts and professionals through knowledge exchange and multidisciplinary research, while the ASSET conference provides a forum for researchers, practitioners and educators to share ideas and findings.",
   distinction: "ASSET Council and the ASSET conference organisation are separate from ASSET VIZION ALLIANCE and its Academic Council.",
 } as const;
+
+export const technologyPartners = [
+  {
+    name: "Twin Insights",
+    url: "https://www.twininsights.ai/",
+    description: "Connects occupancy, safety, facilities and asset data in a live digital twin to support better building decisions.",
+    contribution: "Paul Sheedy brought Twin Insights to the Manchester expert panel on trust, risk and real world impact.",
+  },
+  {
+    name: "Sustainable Smart Technologies",
+    url: "https://www.sustainablesmarttech.com/",
+    description: "Provides monitoring and data insights for occupancy, indoor environments and energy to support smarter buildings and sustainability.",
+    contribution: "Commercial Director Deyrick Allen delivered a keynote on AI accountability and joined the Manchester expert panel.",
+  },
+] as const;
 
 export const academicCollaboration = {
   title: "Research meets the international stage.",

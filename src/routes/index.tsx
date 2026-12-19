@@ -28,28 +28,28 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "VX | International Tech Conferences & Business Summits" },
+      { title: "VX | Tech Conferences, Business Summits & Partnerships" },
       {
         name: "description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. VX 2027 is in planning. Explore highlights from our Manchester conference and partner with us.",
+          "VX connects technology, business and research through international conferences and summits. Explore VX 2027 sponsorship, exhibition and innovation partnerships, plus Manchester conference highlights.",
       },
-      { property: "og:title", content: "VX | International Tech Conferences & Business Summits" },
+      { property: "og:title", content: "VX | Tech Conferences, Business Summits & Partnerships" },
       {
         property: "og:description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. VX 2027 is in planning. Explore highlights from our Manchester conference and partner with us.",
+          "VX connects technology, business and research through international conferences and summits. Explore VX 2027 sponsorship, exhibition and innovation partnerships, plus Manchester conference highlights.",
       },
       {
         name: "keywords",
         content:
           "VX, VX Summit, VXSummit, VX International Tech Conferences and Business Summits, tech conferences, business summits, tech conference UK, VX 2027, tech conference sponsorship, Manchester tech conference, Miracle Agholor, Michael Ejim, Sunday Ekpo",
       },
-      { name: "twitter:title", content: "VX | International Tech Conferences & Business Summits" },
+      { name: "twitter:title", content: "VX | Tech Conferences, Business Summits & Partnerships" },
       {
         name: "twitter:description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. VX 2027 is in planning. Explore highlights from our Manchester conference and partner with us.",
+          "VX connects technology, business and research through international conferences and summits. Explore VX 2027 sponsorship, exhibition and innovation partnerships, plus Manchester conference highlights.",
       },
       { property: "og:url", content: "https://vxsummit.com/" },
       { property: "og:type", content: "website" },
