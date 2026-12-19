@@ -1,22 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { conferenceSources, conferenceChatSchema } from "@/lib/conference-content";
+import { conferenceInstructions, conferenceSources, conferenceChatSchema } from "@/lib/conference-content";
 import { SOCIAL_LINKS } from "@/lib/links";
 
-describe("conference assistant grounding", () => {
-  it("uses the published event date and venue", () => {
-    const { website } = conferenceSources();
-    expect(website.date).toBe("Thursday 10 December 2026");
-    expect(website.address).toBe("115 Fairfield Street, Manchester M12 6EL, United Kingdom");
+describe("assistant grounding", () => {
+  it("announces VX 2027 without a date or a confirmed city", () => {
+    const { nextEdition } = conferenceSources();
+    expect(nextEdition.name).toBe("VX 2027");
+    expect(nextEdition.date).toBe("To be announced");
+    expect(nextEdition.location).toBe("To be announced");
+    expect(nextEdition.consideration).toBe("Birmingham, United Kingdom is under consideration");
   });
-  it("uses the document programme times", () => {
-    const keynote = conferenceSources().programme.entries[1];
-    expect(keynote?.time).toBe("15:00 to 15:43");
-    expect(keynote?.items?.[1]?.name).toBe("Nicky Verd");
+  it("records the Manchester conference as concluded", () => {
+    const { pastEvent } = conferenceSources();
+    expect(pastEvent.status).toBe("Concluded");
+    expect(pastEvent.date).toBe("Thursday 10 December 2026");
+    expect(pastEvent.entries[1]?.items?.[1]?.name).toBe("Nicky Verd");
   });
-  it("keeps all three downloads on the same origin asset paths", () => {
-    const { website } = conferenceSources();
-    for (const doc of [website.flyer, website.bulletin, website.brochure])
-      expect(doc.url.startsWith("/__l5e/assets-v1/")).toBe(true);
+  it("no longer offers the retired registration, flyer, brochure or live question page", () => {
+    const text = conferenceInstructions().split("OFFICIAL CONTENT:")[1] ?? "";
+    for (const retired of ["eventbrite", "sli.do", "flyer", "brochure", "bulletin"])
+      expect(text.toLowerCase()).not.toContain(retired);
   });
   it("uses the six supplied social destinations", () => {
     expect(SOCIAL_LINKS.map((link) => link.url)).toEqual([

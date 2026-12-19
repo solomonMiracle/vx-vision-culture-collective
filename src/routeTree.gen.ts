@@ -14,6 +14,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as HighlightsRouteImport } from './routes/highlights'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as ProgrammeRouteImport } from './routes/programme'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -45,6 +47,16 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const HighlightsRoute = HighlightsRouteImport.update({
   id: '/highlights',
   path: '/highlights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramRoute = ProgramRouteImport.update({
@@ -89,6 +101,8 @@ export interface FileRoutesByFullPath {
   '/agenda': typeof AgendaRoute
   '/disclaimer': typeof DisclaimerRoute
   '/highlights': typeof HighlightsRoute
+  '/insights': typeof InsightsRoute
+  '/partners': typeof PartnersRoute
   '/program': typeof ProgramRoute
   '/programme': typeof ProgrammeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -103,6 +117,8 @@ export interface FileRoutesByTo {
   '/agenda': typeof AgendaRoute
   '/disclaimer': typeof DisclaimerRoute
   '/highlights': typeof HighlightsRoute
+  '/insights': typeof InsightsRoute
+  '/partners': typeof PartnersRoute
   '/program': typeof ProgramRoute
   '/programme': typeof ProgrammeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -118,6 +134,8 @@ export interface FileRoutesById {
   '/agenda': typeof AgendaRoute
   '/disclaimer': typeof DisclaimerRoute
   '/highlights': typeof HighlightsRoute
+  '/insights': typeof InsightsRoute
+  '/partners': typeof PartnersRoute
   '/program': typeof ProgramRoute
   '/programme': typeof ProgrammeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -134,6 +152,8 @@ export interface FileRouteTypes {
     | '/agenda'
     | '/disclaimer'
     | '/highlights'
+    | '/insights'
+    | '/partners'
     | '/program'
     | '/programme'
     | '/sitemap.xml'
@@ -148,6 +168,8 @@ export interface FileRouteTypes {
     | '/agenda'
     | '/disclaimer'
     | '/highlights'
+    | '/insights'
+    | '/partners'
     | '/program'
     | '/programme'
     | '/sitemap.xml'
@@ -162,6 +184,8 @@ export interface FileRouteTypes {
     | '/agenda'
     | '/disclaimer'
     | '/highlights'
+    | '/insights'
+    | '/partners'
     | '/program'
     | '/programme'
     | '/sitemap.xml'
@@ -177,6 +201,8 @@ export interface RootRouteChildren {
   AgendaRoute: typeof AgendaRoute
   DisclaimerRoute: typeof DisclaimerRoute
   HighlightsRoute: typeof HighlightsRoute
+  InsightsRoute: typeof InsightsRoute
+  PartnersRoute: typeof PartnersRoute
   ProgramRoute: typeof ProgramRoute
   ProgrammeRoute: typeof ProgrammeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -221,6 +247,20 @@ declare module '@tanstack/react-router' {
       path: '/highlights'
       fullPath: '/highlights'
       preLoaderRoute: typeof HighlightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/program': {
@@ -281,6 +321,8 @@ const rootRouteChildren: RootRouteChildren = {
   AgendaRoute: AgendaRoute,
   DisclaimerRoute: DisclaimerRoute,
   HighlightsRoute: HighlightsRoute,
+  InsightsRoute: InsightsRoute,
+  PartnersRoute: PartnersRoute,
   ProgramRoute: ProgramRoute,
   ProgrammeRoute: ProgrammeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

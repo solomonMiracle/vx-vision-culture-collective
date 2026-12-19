@@ -8,6 +8,7 @@ import miracleOpportunity from "@/assets/highlights/miracle-keynote-opportunity.
 import oluchiBook from "@/assets/highlights/oluchi-book-launch.webp.asset.json";
 import mfonobongStage from "@/assets/highlights/mfonobong-on-stage.webp.asset.json";
 import paulCertificate from "@/assets/highlights/paul-sunday-certificate.webp.asset.json";
+import deyrickPortrait from "@/assets/contributors/deyrick-allen.webp.asset.json";
 import nickyPortrait from "@/assets/highlights/nicky-verd.webp.asset.json";
 import photo6 from "@/assets/highlights/P1066780.webp.asset.json";
 import photo7 from "@/assets/highlights/P1066785.webp.asset.json";
@@ -52,7 +53,7 @@ export const founderRecognition = conferenceHighlights.find(photo => photo.id ==
 export const sundayRecognition = conferenceHighlights.find(photo => photo.id === "P1066858")!;
 export const keynoteVoices = [
   { name: "Nicky Verd", role: "Digital futurist and keynote speaker", photo: nickyPortrait.url, bio: "Nicky Verd explores human centric AI, the future of work and digital transformation. Her opening keynote examined AI and the global battle for truth, trust and accountability.", source: "https://www.linkedin.com/posts/nickyverd_humancentricai-artificialintelligence-activity-7536323881725214720-GKJs" },
-  { name: "Deyrick Allen", role: "Commercial Director, Sustainable Smart Technologies", bio: "Deyrick Allen brings more than 20 years of experience in smart cards and secure identity. His keynote, Would you trust AI with your home?, connected AI accountability with practical questions about housing, data and human judgement.", source: "https://www.linkedin.com/posts/sustainable-smart-technologies-ltd_vxtechsummit-aisecurity-fido2-activity-7537137211989835778-3hPx" },
+  { name: "Deyrick Allen", role: "Commercial Director, Sustainable Smart Technologies", photo: deyrickPortrait.url, bio: "Deyrick Allen brings more than 20 years of experience in smart cards and secure identity. His keynote, Would you trust AI with your home?, connected AI accountability with practical questions about housing, data and human judgement.", source: "https://www.linkedin.com/posts/sustainable-smart-technologies-ltd_vxtechsummit-aisecurity-fido2-activity-7537137211989835778-3hPx" },
 ];
 export const awardHighlights = conferenceHighlights.filter(photo => photo.category === "awards");
 export const homepageHighlights = [

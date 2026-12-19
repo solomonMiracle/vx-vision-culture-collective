@@ -37,12 +37,13 @@ use the editor.
 
 - Use the shared SectionHeading and editorial-card styles for content sections and repeated cards so the numbered, outlined presentation stays consistent across VX pages.
 - Keep pillar imagery in the shared pillar data so the homepage and each pillar page show the same subject specific gallery image.
-- Render registration QR codes with qrcode.react from the shared Eventbrite URL and offer flyer downloads through the same origin asset URL so both stay aligned with the event.
+- Keep next edition details, destinations, partner opportunities and contributor dispatches in the shared platform data read by the homepage, partner page, Insights and assistant; an unannounced date or city must never differ between them.
 
 ## Search discovery
 
 - Ground the public conference assistant in shared local website data and a reviewed document programme, and adapt Gateway Responses events into UIMessage text parts without saved history; this prevents invented details and keeps model credentials server side.
-- Keep the badge programme page and assistant schedule in the shared conference programme data, with /programme as the canonical destination; printed QR codes must remain stable when event details change.
+- Keep /programme, /program and /agenda as permanent redirects to /highlights; printed pass codes must keep resolving after an event is retired.
+- Fetch Insights headlines server side from the named publisher feeds and show only the title, date and link to the publisher; this keeps the page current without copying articles or inventing news.
 - Use the shared social link list for visible links and Organization sameAs so attendee navigation and search identity remain aligned.
 
 - Keep team biographies in the shared team data and render named members at dedicated profile URLs so crawlers can read their VX affiliation without clicking a dialog.

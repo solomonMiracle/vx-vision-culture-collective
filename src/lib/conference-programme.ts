@@ -1,17 +1,12 @@
-import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
-import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
-import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
 
-export const programmeURL = "https://vxsummit.com/programme";
-// Attendee Q&A destination, scanned from the programme page and the conference pass.
-export const slidoURL = "https://qr.sli.do/6eYvY5mWGDG41VEJxcJDHF";
+// Record of the concluded Manchester conference, shared with the public assistant.
 export const conferenceEvent = {
   name: "VX International Tech Conference UK",
   theme: "Building Trust in an AI Driven World",
+  status: "Concluded",
   date: "Thursday 10 December 2026",
   time: "14:45 to 18:00 GMT",
   address: "115 Fairfield Street, Manchester M12 6EL, United Kingdom",
-  mapsURL: "https://www.google.com/maps/search/?api=1&query=115%20Fairfield%20Street%2C%20Manchester%20M12%206EL%2C%20United%20Kingdom",
 } as const;
 
 export type ProgrammeEntry = {
@@ -60,10 +55,4 @@ export const programmeSpeakers = [
   { name: "Oluchi Imoh", role: "Panellist", slug: "oluchi-imoh" },
   { name: "Michael Ejim", role: "Panellist", slug: "michael-ejim" },
   { name: "Chidiogo Maduka", role: "Panel moderator", slug: "chidiogo-maureen-maduka" },
-] as const;
-
-export const conferenceDocuments = [
-  { doc: "flyer", label: "Official flyer", meta: "JPG", href: flyer.url, file: "VX-International-Tech-Conference-2026-Flyer.jpg" },
-  { doc: "bulletin", label: "Conference bulletin", meta: "PDF", href: bulletin.url, file: "VX-Conference-Bulletin.pdf" },
-  { doc: "brochure", label: "Conference brochure", meta: "PDF", href: brochure.url, file: "VX-Conference-Brochure.pdf" },
 ] as const;

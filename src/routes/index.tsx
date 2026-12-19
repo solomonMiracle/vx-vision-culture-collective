@@ -7,28 +7,23 @@ import {
   Presentation,
   Users,
   Radio,
-  Download,
   ChevronRight,
 } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
 import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
 import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
 import engineeringPhoto from "@/assets/photos/engineering-workstation.jpg.asset.json";
 import roboticsPhoto from "@/assets/photos/robotics-demonstration.jpg.asset.json";
 import keynotePhoto from "@/assets/photos/tech_keynote.jpg.asset.json";
-import logo from "@/assets/vx-logo.png.asset.json";
-import flyer from "@/assets/vx-tech-conference-flyer.jpg.asset.json";
-import bulletin from "@/assets/vx-conference-bulletin.pdf.asset.json";
-import brochure from "@/assets/vx-conference-brochure.pdf.asset.json";
 import { VXWatermark } from "@/components/SiteChrome";
 import { MeaningLine } from "@/components/MeaningLine";
 import { pillars } from "@/lib/pillars";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { EVENTBRITE_URL } from "@/lib/links";
 import { homepageHighlights } from "@/lib/highlights";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
+import { DispatchCard } from "@/components/DispatchCard";
+import { destinations, dispatches, nextEdition } from "@/lib/platform";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -38,24 +33,24 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Explore highlights and awards from the VX International Tech Conference UK, Manchester, 10 December 2026.",
+          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. VX 2027 is in planning. Explore highlights from our Manchester conference and partner with us.",
       },
       { property: "og:title", content: "VX | International Tech Conferences & Business Summits" },
       {
         property: "og:description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Explore highlights and awards from the VX International Tech Conference UK, Manchester, 10 December 2026.",
+          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. VX 2027 is in planning. Explore highlights from our Manchester conference and partner with us.",
       },
       {
         name: "keywords",
         content:
-          "VX, VX Summit, VXSummit, VX International Tech Conferences and Business Summits, tech conferences, business summits, tech conference UK, Manchester tech conference, Building Trust in an AI Driven World, Miracle Agholor, Michael Ejim, Sunday Ekpo",
+          "VX, VX Summit, VXSummit, VX International Tech Conferences and Business Summits, tech conferences, business summits, tech conference UK, VX 2027, tech conference sponsorship, Manchester tech conference, Miracle Agholor, Michael Ejim, Sunday Ekpo",
       },
       { name: "twitter:title", content: "VX | International Tech Conferences & Business Summits" },
       {
         name: "twitter:description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Explore highlights and awards from the VX International Tech Conference UK, Manchester, 10 December 2026.",
+          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. VX 2027 is in planning. Explore highlights from our Manchester conference and partner with us.",
       },
       { property: "og:url", content: "https://vxsummit.com/" },
       { property: "og:type", content: "website" },
@@ -83,35 +78,6 @@ export const Route = createFileRoute("/")({
               url: "https://vxsummit.com/",
               publisher: { "@id": "https://vxsummit.com/#organization" },
             },
-            {
-              "@type": "Event",
-              name: "VX International Tech Conference UK 2026",
-              description:
-                "Building Trust in an AI-Driven World. A VX Summit tech conference in Manchester.",
-              startDate: "2026-12-10",
-              eventStatus: "https://schema.org/EventScheduled",
-              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-              location: {
-                "@type": "Place",
-                name: "Manchester",
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "115 Fairfield Street",
-                  addressLocality: "Manchester",
-                  postalCode: "M12 6EL",
-                  addressCountry: "GB",
-                },
-              },
-              organizer: { "@id": "https://vxsummit.com/#organization" },
-              offers: {
-                "@type": "Offer",
-                price: "0",
-                priceCurrency: "GBP",
-                availability: "https://schema.org/InStock",
-                url: EVENTBRITE_URL,
-              },
-              url: "https://vxsummit.com/",
-            },
           ],
         }),
       },
@@ -125,12 +91,6 @@ const expo = engineeringPhoto.url;
 const pitch = roboticsPhoto.url;
 const networking = businessPhoto.url;
 const social = engineeringPhoto.url;
-
-const stats = [
-  { v: "3", l: "Continents in our network" },
-  { v: "5", l: "Programme pillars" },
-  { v: "1", l: "Global stage, Manchester 2026" },
-];
 
 const formats = [
   {
@@ -206,16 +166,16 @@ function Index() {
             </p>
           </div>
           <a
-            href="#summit"
-            aria-label="Explore the VX International Tech Conference UK on 10 December 2026 in Manchester"
+            href="#vx2027"
+            aria-label="See what is planned for VX 2027"
             className="group mt-9 flex items-center justify-between gap-5 border-t border-foreground/30 py-5 text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:mt-12 sm:py-6"
           >
             <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-8">
-              <span className="eyebrow text-accent">Manchester 2026</span>
-              <span className="text-sm font-medium sm:text-base">10 December 2026 <span className="mx-1 text-foreground/40">/</span> Manchester</span>
+              <span className="eyebrow text-accent">{nextEdition.name} · {nextEdition.status}</span>
+              <span className="text-sm font-medium sm:text-base">Date and location to be announced</span>
             </div>
             <span className="flex shrink-0 items-center gap-4">
-              <span className="hidden text-sm text-foreground/70 md:block">Explore the event</span>
+              <span className="hidden text-sm text-foreground/70 md:block">See what is next</span>
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
                 <ArrowDown className="blink-down h-5 w-5" aria-hidden />
               </span>
@@ -229,7 +189,7 @@ function Index() {
         <div className="mb-7 flex items-end justify-between gap-4 border-b border-border pb-5">
           <h2 className="font-display-x text-2xl sm:text-3xl">Ideas. Engineering. Enterprise.</h2>
           <span className="hidden font-mono text-xs text-accent sm:block">
-            THE VX PLATFORM / 2026
+            THE VX PLATFORM
           </span>
         </div>
         <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
@@ -263,146 +223,85 @@ function Index() {
         </div>
       </section>
 
-      {/* Key figures carousel */}
-      <section className="pt-16 md:pt-20" aria-label="Key figures">
+      {/* Global stage */}
+      <section className="pt-16 md:pt-20" aria-label="Where VX is going">
         <div className="tech-marquee relative overflow-hidden border-y border-border bg-ink">
           <div className="tech-marquee-track flex w-max">
-            {[...stats, ...stats, ...stats, ...stats].map((s, i) => (
+            {[...destinations, ...destinations].map((d, i) => (
               <div
                 key={i}
-                aria-hidden={i >= stats.length}
+                aria-hidden={i >= destinations.length}
                 className="flex items-center gap-5 border-r border-border px-8 py-7 md:px-12"
               >
                 <span className="font-mono text-[0.65rem] text-accent">
-                  [{String((i % stats.length) + 1).padStart(2, "0")}]
+                  [{String((i % destinations.length) + 1).padStart(2, "0")}]
                 </span>
-                <span className="font-display-hero text-4xl text-primary md:text-5xl">{s.v}</span>
-                <span className="max-w-[11rem] font-mono text-xs uppercase leading-snug tracking-wider text-muted-foreground">
-                  {s.l}
+                <span className="font-display-hero text-3xl uppercase text-foreground md:text-4xl">{d.place}</span>
+                <span className="font-mono text-xs uppercase leading-snug tracking-wider text-muted-foreground">
+                  {d.country}
+                  <span className="block text-primary">{d.status}</span>
                 </span>
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24" aria-label="Conference highlights">
-        <SectionHeading number="01" label="Conference highlights" title={<>Ideas and <span className="text-accent">recognition.</span></>} description="Keynote addresses, distinguished recognition and Visible by Design from our Manchester conference on 10 December 2026." />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{homepageHighlights.map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
-        <Button asChild variant="outline" className="mt-8 rounded-sm"><Link to="/highlights">View all conference highlights <ArrowRight /></Link></Button>
-      </section>
-
-      {/* Upcoming event gallery */}
-      <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
+      {/* Next edition */}
+      <section id="vx2027" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
         <SectionHeading
-          number="02"
-          label="Conference archive"
-          title={
-            <>
-              VX International <span className="text-accent">Tech Conference UK</span>
-            </>
-          }
+          number="01"
+          label={nextEdition.status}
+          title={<>{nextEdition.name}. <span className="text-accent">The next stage.</span></>}
+          description="After Manchester, VX moves on. Sponsors, exhibitors and speakers who join early help shape the next edition."
         />
-        <div className="grid items-start gap-8 md:grid-cols-3">
-          <div className="min-w-0">
-            <div className="editorial-card group relative isolate flex min-h-80 flex-col overflow-hidden p-6 sm:p-7">
-              <img
-                src={pitch}
-                alt=""
-                aria-hidden
-                loading="lazy"
-                className="img-zoom absolute inset-0 -z-10 h-full w-full object-cover opacity-40"
-              />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 to-ink/40" />
-              <div className="flex items-start justify-between gap-4">
-                <img src={logo.url} alt="VX" className="h-9 w-auto" />
-                <span className="event-status bg-ink/80 text-foreground">Official flyer</span>
-              </div>
-              <img
-                src={flyer.url}
-                alt="Official flyer for the VX International Tech Conference UK, 10 December 2026, Manchester"
-                loading="lazy"
-                className="my-6 max-h-96 w-full flex-1 rounded-sm border border-foreground/20 object-contain"
-              />
-            </div>
-            <ul aria-label="Conference documents" className="mt-5 divide-y divide-border border-y border-border">
-              {[
-                { doc: "flyer", label: "Official flyer", meta: "JPG", href: flyer.url, file: "VX-International-Tech-Conference-2026-Flyer.jpg" },
-                { doc: "bulletin", label: "Conference bulletin", meta: "PDF", href: bulletin.url, file: "VX-Conference-Bulletin.pdf" },
-                { doc: "brochure", label: "Conference brochure", meta: "PDF", href: brochure.url, file: "VX-Conference-Brochure.pdf" },
-              ].map((d) => (
-                <li key={d.doc}>
-                  <a
-                    href={d.href}
-                    download={d.file}
-                    onClick={() =>
-                      window.__lovableEvents?.track?.("project.document_downloaded", { document: d.doc })
-                    }
-                    className="group/doc flex items-center justify-between gap-4 py-3.5 text-sm transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none"
-                  >
-                    <span className="min-w-0">{d.label}</span>
-                    <span className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground group-hover/doc:text-accent">
-                      {d.meta}
-                      <Download className="h-4 w-4" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <div className="grid gap-5 md:grid-cols-3">
+          <div className="fm-teeth bg-primary p-6 text-primary-foreground sm:p-8">
+            <p className="font-mono text-xs uppercase tracking-wider opacity-80">Date</p>
+            <p className="mt-4 font-display-hero text-3xl uppercase">{nextEdition.date}</p>
+            <p className="mt-3 text-sm opacity-90">We will share it here soon.</p>
           </div>
-          <div className="min-w-0 py-4 md:col-span-2 md:pl-6">
-            <p className="eyebrow text-accent">Manchester · 10 December 2026</p>
-            <h3 className="mt-5 max-w-xl font-display-x text-3xl sm:text-4xl">
-              Building trust in an AI driven world.
-            </h3>
-            <dl className="mt-6 grid gap-5 border-y border-border py-5 sm:grid-cols-2">
-              <div>
-                <dt className="text-xs uppercase text-muted-foreground">Time</dt>
-                <dd className="mt-2 text-sm">2:45 to 6:00 PM GMT</dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase text-muted-foreground">Venue</dt>
-                <dd className="mt-2 text-sm">
-                  115 Fairfield Street
-                  <br />
-                  Manchester M12 6EL
-                </dd>
-              </div>
-            </dl>
-            <a
-              href={EVENTBRITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Eventbrite registration QR code"
-              className="mt-6 block w-fit"
-            >
-              <QRCodeSVG
-                value={EVENTBRITE_URL}
-                size={224}
-                level="M"
-                marginSize={4}
-                title="Eventbrite registration for VX International Tech Conference 2026"
-                className="h-56 w-56 max-w-full"
-              />
-            </a>
-            <Button asChild className="mt-5 rounded-sm">
-              <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
-                Register free <ArrowUpRight />
-              </a>
+          <div className="fm-teeth bg-accent p-6 text-accent-foreground sm:p-8">
+            <p className="font-mono text-xs uppercase tracking-wider opacity-80">Location</p>
+            <p className="mt-4 font-display-hero text-3xl uppercase">{nextEdition.location}</p>
+            <p className="mt-3 text-sm opacity-90">{nextEdition.consideration}.</p>
+          </div>
+          <div className="editorial-card flex flex-col justify-between p-6 sm:p-8">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-accent">Take part</p>
+              <p className="mt-4 font-display-x text-2xl">Sponsor, exhibit or speak at {nextEdition.name}.</p>
+            </div>
+            <Button asChild className="mt-6 w-fit rounded-sm">
+              <Link to="/partners">Partner with VX <ArrowRight /></Link>
             </Button>
-            <Link to="/programme" className="mt-5 flex w-fit items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-foreground">
-              View conference programme <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
+      </section>
+
+      <section className="border-y border-border bg-ink py-20 md:py-24" aria-label="Conference highlights">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading number="02" label="Manchester 2026" title={<>Ideas and <span className="text-accent">recognition.</span></>} description="Keynote addresses, distinguished recognition and Visible by Design from the VX International Tech Conference UK." />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{homepageHighlights.map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+          <Button asChild variant="outline" className="mt-8 rounded-sm"><Link to="/highlights">View all conference highlights <ArrowRight /></Link></Button>
+        </div>
+      </section>
+
+      {/* Contributor dispatches */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24" aria-label="VX dispatches">
+        <SectionHeading number="03" label="VX dispatches" title={<>Voices that <span className="text-accent">shaped the stage.</span></>} description="Contributions to our Manchester conference, and a first look at the VX podcast." />
+        <div className="grid gap-5 md:grid-cols-2">
+          {dispatches.map((dispatch, index) => <DispatchCard key={dispatch.id} dispatch={dispatch} issue={index + 1} />)}
+        </div>
+        <Link to="/insights" className="mt-8 flex w-fit items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-foreground">
+          Read VX Insights <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
 
       {/* Pillars */}
       <section className="border-y border-border bg-ink py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
-            number="03"
+            number="04"
             label="Programme tracks"
             title={
               <>
@@ -443,8 +342,8 @@ function Index() {
       {/* Who should attend */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <SectionHeading
-          number="04"
-          label="Who should attend"
+          number="05"
+          label="Who takes part"
           title={
             <>
               People <span className="text-accent">shaping what comes next.</span>
@@ -474,15 +373,15 @@ function Index() {
         />
         <div>
           <p className="section-label mb-5">
-            <span className="text-accent">05</span>Global outreach
+            <span className="text-accent">06</span>Global outreach
           </p>
           <h2 className="font-display-x text-4xl md:text-5xl">
             Opportunity <span className="text-accent">without borders.</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            We open international conversations to emerging innovators and underrepresented
-            technology ecosystems, particularly across Africa, connecting local expertise with wider
-            markets and collaborators.
+            From the United Kingdom to Nigeria, China, Japan and beyond, we open international
+            conversations to emerging innovators and connect local expertise with wider markets
+            and collaborators.
           </p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {[
@@ -524,8 +423,8 @@ function Index() {
             Speak. Exhibit. <span className="text-accent">Partner.</span>
           </h2>
           <Button asChild size="lg" className="mt-10 h-12 rounded-sm">
-            <Link to="/about">
-              Get involved <ArrowRight />
+            <Link to="/partners">
+              Partner with VX <ArrowRight />
             </Link>
           </Button>
         </div>

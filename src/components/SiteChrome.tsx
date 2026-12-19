@@ -1,11 +1,10 @@
-import { EVENTBRITE_URL, SOCIAL_LINKS } from "@/lib/links";
+import { SOCIAL_LINKS } from "@/lib/links";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 import type { ComponentType } from "react";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
-import { SummitCountdown } from "@/components/SummitCountdown";
 import { MeaningLine } from "@/components/MeaningLine";
 import { Button } from "@/components/ui/button";
 
@@ -73,7 +72,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Main navigation"
-          className="ml-auto hidden items-center gap-0.5 lg:flex"
+          className="ml-auto hidden items-center gap-0.5 xl:flex"
         >
           {nav.map((n) => (
             <Link
@@ -91,30 +90,30 @@ export function SiteHeader() {
           <span className="mx-2 h-5 w-px bg-border" />
           <Link
             to="/about"
-            className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+            className="relative px-2 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
             activeProps={{ className: "!text-foreground after:scale-x-100" }}
           >
             About
           </Link>
           <Link
             to="/team"
-            className="relative px-3 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+            className="relative px-2 py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
             activeProps={{ className: "!text-foreground after:scale-x-100" }}
           >
             Team
           </Link>
           <Link to="/highlights" className="px-2 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-accent" }}>Highlights</Link>
+          <Link to="/insights" className="px-2 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-accent" }}>Insights</Link>
         </nav>
-        <div className="ml-auto flex items-center gap-3 lg:ml-0 lg:border-l lg:border-border lg:pl-6">
-          <SummitCountdown className="hidden min-[1600px]:inline-flex" />
+        <div className="ml-auto flex items-center gap-3 xl:ml-0 xl:border-l xl:border-border xl:pl-4">
           <Button asChild className="hidden rounded-sm sm:inline-flex">
-            <a href={EVENTBRITE_URL} target="_blank" rel="noopener noreferrer">
-              Register <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <Link to="/partners">
+              Partner with us <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </Button>
           <button
             type="button"
-            className="group flex h-10 items-center gap-3 rounded-sm bg-primary pl-3 pr-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-colors hover:bg-primary/90 lg:hidden"
+            className="group flex h-10 items-center gap-3 rounded-sm bg-primary pl-3 pr-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-colors hover:bg-primary/90 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -129,7 +128,7 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <div className={`absolute inset-x-0 top-full lg:hidden [perspective:1400px] ${open ? "" : "pointer-events-none"}`}>
+      <div className={`absolute inset-x-0 top-full xl:hidden [perspective:1400px] ${open ? "" : "pointer-events-none"}`}>
         <div
           inert={!open}
           className={`book-menu origin-top border-t border-border bg-background shadow-2xl ${open ? "is-open" : "pointer-events-none"}`}
@@ -171,17 +170,11 @@ export function SiteHeader() {
               <ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" />
             </Link>
             <Link to="/highlights" onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-t border-border/60 py-3.5"><span className="font-mono text-[0.65rem] text-accent">08</span><span className="text-base font-medium">Highlights</span><ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" /></Link>
-            <div className="flex items-center justify-between gap-3 py-4">
-              <SummitCountdown className="inline-flex" />
+            <Link to="/insights" onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-t border-border/60 py-3.5"><span className="font-mono text-[0.65rem] text-accent">09</span><span className="text-base font-medium">Insights</span><ArrowUpRight className="ml-auto h-4 w-4 self-center text-muted-foreground" /></Link>
+            <div className="flex items-center justify-between gap-3 border-t border-border/60 py-4">
+              <span className="text-xs text-muted-foreground">VX 2027 · details to be announced</span>
               <Button asChild className="h-10 rounded-sm px-5">
-                <a
-                  href={EVENTBRITE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                >
-                  Register
-                </a>
+                <Link to="/partners" onClick={() => setOpen(false)}>Partner with us</Link>
               </Button>
             </div>
           </nav>
@@ -227,12 +220,12 @@ const footerCols = [
     links: [
       { label: "About VX", to: "/about" },
       { label: "Our team", to: "/team" },
-      { label: "Conference programme", to: "/programme" },
       { label: "Conference highlights", to: "/highlights" },
+      { label: "Insights", to: "/insights" },
       { label: "Disclaimer & legal notice", to: "/disclaimer" },
     ],
   },
-  { n: "03", label: "Get involved", links: [{ label: "Partnerships & speaking", to: "/about" }] },
+  { n: "03", label: "Get involved", links: [{ label: "Partner with VX", to: "/partners" }] },
 ] as const;
 
 export function SiteFooter() {
@@ -244,7 +237,7 @@ export function SiteFooter() {
         </h2>
         <div className="md:border-l md:border-ink-foreground/15 md:pl-8">
           <Link
-            to="/about"
+            to="/partners"
             className="inline-flex items-center gap-2 font-medium hover:text-accent"
           >
             Start a conversation <ArrowUpRight className="h-4 w-4" />
@@ -329,14 +322,14 @@ export function SiteFooter() {
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3">
           <div>
             <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">Next summit</p>
-            <p className="mt-3">VX International Tech Conference UK · Manchester</p>
-            <p className="mt-1 text-ink-foreground/55">10 December 2026, live</p>
+            <p className="mt-3">VX 2027</p>
+            <p className="mt-1 text-ink-foreground/55">Date and location to be announced</p>
           </div>
           <div>
             <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">
               Global outreach
             </p>
-            <p className="mt-3">Africa, the United Kingdom and beyond</p>
+            <p className="mt-3">The United Kingdom, Africa, Asia and beyond</p>
           </div>
           <div className="md:text-right">
             <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">

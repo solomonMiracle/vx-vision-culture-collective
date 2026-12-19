@@ -150,9 +150,9 @@ export function ConferenceAssistant() {
           <header className="flex shrink-0 items-center gap-3 border-b border-border p-4">
             <img src={logo.url} alt="VX" className="h-7 w-auto" />
             <div className="min-w-0 flex-1">
-              <h2 className="font-display-x text-sm">Conference Assistant</h2>
+              <h2 className="font-display-x text-sm">VX Assistant</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                VX International Tech Conference UK
+                VX 2027 and partnerships
               </p>
             </div>
             <Button
@@ -188,9 +188,9 @@ export function ConferenceAssistant() {
                   <p className="mt-3 text-sm text-muted-foreground">What would you like to know?</p>
                   <div className="mt-5 flex flex-col items-start gap-2">
                     {[
-                      "When and where is the conference?",
-                      "What is on the programme?",
-                      "Where can I download the brochure?",
+                      "When and where is VX 2027?",
+                      "How can we sponsor or partner with VX?",
+                      "What happened at the Manchester conference?",
                     ].map((question) => (
                       <Button
                         key={question}
@@ -256,7 +256,7 @@ export function ConferenceAssistant() {
                 </Message>
               ))}
               {status === "submitted" && (
-                <Shimmer className="text-sm">Checking conference information…</Shimmer>
+                <Shimmer className="text-sm">Checking VX information…</Shimmer>
               )}
               {error && (
                 <p role="alert" className="text-sm text-destructive">
@@ -275,7 +275,7 @@ export function ConferenceAssistant() {
               <PromptInputTextarea
                 ref={textarea}
                 aria-label="Your conference question"
-                placeholder="Ask about the conference…"
+                placeholder="Ask about VX…"
                 value={input}
                 maxLength={6000}
                 onChange={(event) => setInput(event.target.value)}

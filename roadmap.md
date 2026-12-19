@@ -44,7 +44,7 @@
 - [x] Add both batches of conference photos at /highlights, a homepage awards preview, photo background and navigation; verified 20 photos, enlargement and closing on phone and desktop; 19 tests passed.
 
 - [x] Organise named conference photographs, keynote introductions and founder recognition; verified enlargement, named captions and founder profile on desktop and phone; 22 tests passed.
-- [ ] Deyrick Allen photograph awaits the owner’s upload.
+- [x] Deyrick Allen photograph supplied and added.
 - [x] Keep the new UK poster off the website for later, as requested.
 
 - [ ] Further ASSET Vision Alliance research awaits a readable official page; the supplied domain returned no substantive content. Founder affiliation uses the owner’s supplied information.
@@ -54,3 +54,7 @@
 - [ ] Presentation 18 stays unnamed until the owner supplies the recipient’s full name.
 
 - [x] Feature the approved four conference moments on the homepage and Dr. Sunday’s recognition spotlight; verified desktop and phone, enlargement and profile navigation; all 23 tests pass.
+
+- [x] Reposition the site after Manchester 2026: VX 2027 announcement, flyer, QR codes, programme and downloads removed, contributor dispatch cards, partner page and automatic Insights headlines; verified phone and desktop, 24 tests passed.
+- [ ] VX 2027 date and confirmed city await the owner.
+- [ ] VX's own commentary articles and the first podcast episode await the owner's material.

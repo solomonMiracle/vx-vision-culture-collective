@@ -15,7 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { PartnerStrip } from "../components/PartnerStrip";
 import { ConferenceAssistant } from "../components/ConferenceAssistant";
-import { SOCIAL_LINKS, EVENTBRITE_URL } from "@/lib/links";
+import { SOCIAL_LINKS } from "@/lib/links";
 
 function NotFoundComponent() {
   return (
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "VXSummit",
             "VX Tech Conferences and Business Summits",
           ],
-          sameAs: [EVENTBRITE_URL, ...SOCIAL_LINKS.map((link) => link.url)],
+          sameAs: SOCIAL_LINKS.map((link) => link.url),
           knowsAbout: [
             "Tech conferences",
             "Business summits",
