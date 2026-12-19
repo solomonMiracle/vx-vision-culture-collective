@@ -62,7 +62,7 @@ export function VoicesHero() {
               <CarouselItem key={voice.name} inert={current !== index} aria-label={`${index + 1} of ${heroVoices.length}: ${voice.name}`}>
                 <article className="h-full overflow-hidden bg-ink">
                   <div className="voices-hero-photo relative bg-ink">
-                    <img src={voice.photo} alt={voice.format === "stage" ? `${voice.name} at the VX Manchester conference` : `Portrait of ${voice.name}`} width={1200} height={900} fetchPriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} className={`h-full w-full ${voice.format === "stage" ? "object-cover" : "object-contain"}`} />
+                    <img src={voice.photo} alt={"imageAlt" in voice ? voice.imageAlt : voice.format === "stage" ? `${voice.name} at the VX Manchester conference` : `Portrait of ${voice.name}`} width={1200} height={900} fetchPriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} className={`h-full w-full ${voice.format === "stage" ? "object-cover" : "object-contain"}`} />
                   </div>
                   <div className="voices-hero-caption flex flex-col pt-5 sm:pt-6">
                     <p className="font-mono text-[0.6rem] uppercase tracking-wider text-accent">{voice.context}</p>
