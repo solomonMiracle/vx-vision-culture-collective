@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as HighlightsRouteImport } from './routes/highlights'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as ProgrammeRouteImport } from './routes/programme'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -39,6 +40,11 @@ const AgendaRoute = AgendaRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HighlightsRoute = HighlightsRouteImport.update({
+  id: '/highlights',
+  path: '/highlights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramRoute = ProgramRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/agenda': typeof AgendaRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/highlights': typeof HighlightsRoute
   '/program': typeof ProgramRoute
   '/programme': typeof ProgrammeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/agenda': typeof AgendaRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/highlights': typeof HighlightsRoute
   '/program': typeof ProgramRoute
   '/programme': typeof ProgrammeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/agenda': typeof AgendaRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/highlights': typeof HighlightsRoute
   '/program': typeof ProgramRoute
   '/programme': typeof ProgrammeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/agenda'
     | '/disclaimer'
+    | '/highlights'
     | '/program'
     | '/programme'
     | '/sitemap.xml'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/agenda'
     | '/disclaimer'
+    | '/highlights'
     | '/program'
     | '/programme'
     | '/sitemap.xml'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/agenda'
     | '/disclaimer'
+    | '/highlights'
     | '/program'
     | '/programme'
     | '/sitemap.xml'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AgendaRoute: typeof AgendaRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  HighlightsRoute: typeof HighlightsRoute
   ProgramRoute: typeof ProgramRoute
   ProgrammeRoute: typeof ProgrammeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/highlights': {
+      id: '/highlights'
+      path: '/highlights'
+      fullPath: '/highlights'
+      preLoaderRoute: typeof HighlightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/program': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AgendaRoute: AgendaRoute,
   DisclaimerRoute: DisclaimerRoute,
+  HighlightsRoute: HighlightsRoute,
   ProgramRoute: ProgramRoute,
   ProgrammeRoute: ProgrammeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

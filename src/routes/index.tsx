@@ -27,6 +27,8 @@ import { pillars } from "@/lib/pillars";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { EVENTBRITE_URL } from "@/lib/links";
+import { homepageHighlights } from "@/lib/highlights";
+import { HighlightPhoto } from "@/components/HighlightPhoto";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -36,13 +38,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Next: VX International Tech Conference UK, Manchester, 10 December 2026. Register free.",
+          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Explore highlights and awards from the VX International Tech Conference UK, Manchester, 10 December 2026.",
       },
       { property: "og:title", content: "VX | International Tech Conferences & Business Summits" },
       {
         property: "og:description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Next: VX International Tech Conference UK, Manchester, 10 December 2026. Register free.",
+          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Explore highlights and awards from the VX International Tech Conference UK, Manchester, 10 December 2026.",
       },
       {
         name: "keywords",
@@ -53,7 +55,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Next: VX International Tech Conference UK, Manchester, 10 December 2026. Register free.",
+          "VX International Tech Conferences and Business Summits (VX Summit) brings technology, business, innovation, art and culture, and fashion leaders together. Explore highlights and awards from the VX International Tech Conference UK, Manchester, 10 December 2026.",
       },
       { property: "og:url", content: "https://vxsummit.com/" },
       { property: "og:type", content: "website" },
@@ -209,7 +211,7 @@ function Index() {
             className="group mt-9 flex items-center justify-between gap-5 border-t border-foreground/30 py-5 text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:mt-12 sm:py-6"
           >
             <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-8">
-              <span className="eyebrow text-accent">Next conference</span>
+              <span className="eyebrow text-accent">Manchester 2026</span>
               <span className="text-sm font-medium sm:text-base">10 December 2026 <span className="mx-1 text-foreground/40">/</span> Manchester</span>
             </div>
             <span className="flex shrink-0 items-center gap-4">
@@ -285,11 +287,17 @@ function Index() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24" aria-label="Conference highlights">
+        <SectionHeading number="01" label="Conference highlights" title={<>A stage for <span className="text-accent">recognition.</span></>} description="Award ceremony moments from our Manchester conference on 10 December 2026." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{homepageHighlights.map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+        <Button asChild variant="outline" className="mt-8 rounded-sm"><Link to="/highlights">View all conference highlights <ArrowRight /></Link></Button>
+      </section>
+
       {/* Upcoming event gallery */}
       <section id="summit" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
         <SectionHeading
-          number="01"
-          label="Upcoming"
+          number="02"
+          label="Conference archive"
           title={
             <>
               VX International <span className="text-accent">Tech Conference UK</span>
@@ -394,7 +402,7 @@ function Index() {
       <section className="border-y border-border bg-ink py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
-            number="02"
+            number="03"
             label="Programme tracks"
             title={
               <>
@@ -435,7 +443,7 @@ function Index() {
       {/* Who should attend */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <SectionHeading
-          number="03"
+          number="04"
           label="Who should attend"
           title={
             <>
@@ -466,7 +474,7 @@ function Index() {
         />
         <div>
           <p className="section-label mb-5">
-            <span className="text-accent">04</span>Global outreach
+            <span className="text-accent">05</span>Global outreach
           </p>
           <h2 className="font-display-x text-4xl md:text-5xl">
             Opportunity <span className="text-accent">without borders.</span>

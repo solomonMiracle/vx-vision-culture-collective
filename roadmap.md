@@ -40,3 +40,5 @@
 - [x] Apply chosen fonts, colours and homepage layout; restore the earlier stage video as requested.
 
 - [x] Remove the homepage leadership portraits, names and roles; renumber the remaining sections 01-04. Verified phone and desktop, no page errors, 18 tests passed.
+
+- [x] Add both batches of conference photos at /highlights, a homepage awards preview, photo background and navigation; verified 20 photos, enlargement and closing on phone and desktop; 19 tests passed.
