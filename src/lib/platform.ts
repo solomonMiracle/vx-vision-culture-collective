@@ -83,11 +83,11 @@ export const dispatches = [
   {
     id: "oluchi-imoh",
     name: "Oluchi Imoh",
-    role: "General Secretary, VX International",
+    role: "Digital Entrepreneur. Product Builder. AI Literacy Coach.",
     tag: "Book launch",
     edition: "Manchester 2026",
     headline: "Oluchi Imoh brings Visible by Design to the VX stage",
-    body: "Oluchi Imoh presented her book Visible by Design at the Manchester conference. The book launch brought a published voice to the programme alongside keynotes, the expert panel and awards. As VX General Secretary, she is part of the team connecting ideas, people and opportunity as the platform looks towards its next edition.",
+    body: "Oluchi Imoh presented her book Visible by Design at the Manchester conference. A Digital Entrepreneur, Product Builder and AI Literacy Coach, she connects digital innovation with confidence and opportunity. Her YouTube community includes over 30,000 subscribers. As VX General Secretary, she helps connect ideas and people as the platform looks towards its next edition.",
     photo: oluchi.url,
   },
 ] as const;

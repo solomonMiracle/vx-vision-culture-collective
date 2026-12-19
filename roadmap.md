@@ -61,3 +61,6 @@
 
 - [x] Turn the homepage destination cards into a controlled moving carousel and add Miracle’s keynote and Oluchi’s book contribution to the shared newsletter cards; verified desktop and phone, manual navigation, pause and reduced motion; 27 tests passed.
 - [ ] Panel photography awaits the owner’s supplied images.
+
+- [x] Update Oluchi’s professional identity, confirmed 30,000+ YouTube subscribers and LinkedIn profile link; verified the profile and phone homepage dispatch, with all 27 tests passing.
+- [x] Owner confirmed Oluchi has 30,000+ YouTube subscribers; add this to her profile and dispatch.

@@ -87,18 +87,21 @@ export const groups: { title: string; members: Member[] }[] = [
     {
       name: "Oluchi Imoh",
       role: "General Secretary",
-      note: "Founder of Confidée. Author of Visible by Design.",
+      note: "Digital Entrepreneur. Product Builder. AI Literacy Coach.",
       photo: oluchiPhoto.url,
       bio: [
-        "Oluchi Imoh is a UK based digital entrepreneur, author and international speaker whose work spans product management, product design and AI literacy. She combines digital innovation with mentorship and professional development.",
+        "Oluchi Imoh is a UK based Digital Entrepreneur, Product Builder and AI Literacy Coach. Her work brings together digital innovation, product development and AI literacy, helping people build confidence in understanding and using artificial intelligence.",
         "She is the founder of Confidée, a CareerTech platform helping women in tech build confidence, increase their visibility and access career opportunities, and the author of Visible by Design.",
-        "Oluchi has built a digital community of over 91,000 followers, generated almost 3 million YouTube views and mentored over 500 entrepreneurs and professionals. Her work has been featured across international and national media platforms, including BBC, EbonyLife TV, TVC and techSPARK. She was also shortlisted for the 2026 SPARKies Mentor of the Year Award and the 2026 Social Media Marketing Awards in the Industry Educator & Advocate category.",
+        "Oluchi has built a digital community of over 91,000 followers, including more than 30,000 YouTube subscribers, generated almost 3 million YouTube views and mentored over 500 entrepreneurs and professionals. Her work has been featured across international and national media platforms, including BBC, EbonyLife TV, TVC and techSPARK. She was also shortlisted for the 2026 SPARKies Mentor of the Year Award and the 2026 Social Media Marketing Awards in the Industry Educator & Advocate category.",
       ],
       stats: [
         { value: "91,000+", label: "Digital community" },
+        { value: "30,000+", label: "YouTube subscribers" },
         { value: "3M", label: "YouTube views" },
         { value: "500+", label: "Entrepreneurs mentored" },
-        { value: "BBC", label: "Featured across international and national media" },
+      ],
+      links: [
+        { label: "View on LinkedIn", url: "https://www.linkedin.com/in/oluchiimoh/" },
       ],
     },
     {
