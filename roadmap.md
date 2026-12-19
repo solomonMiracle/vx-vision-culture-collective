@@ -73,3 +73,5 @@
 - [x] Add official Alliance and ASSET logos, partner profiles, distinct ecosystem roles, planned academic collaboration and podcast/publication direction; verified desktop and phone, Homepage, About, Partners and Insights, with 32 tests passing.
 - [x] Owner clarified ASSET Council means the separate ASSET conference organisation; linked its official site and kept it distinct from the Alliance Academic Council.
 - [x] Add separately confirmed ASSET Council academic collaboration and official logo, clearly distinguished from the Alliance Academic Council.
+
+- [x] Simplify Highlights to one Miracle keynote photograph with combined trust and innovation wording; removed repeated founder and keynote appearances, verified enlargement on desktop and phone, and passed all 32 tests.

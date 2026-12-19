@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
-import { awardHighlights, conferenceHighlights, founderRecognition, sundayRecognition, keynoteVoices } from "@/lib/highlights";
+import { awardHighlights, conferenceHighlights, sundayRecognition, keynoteVoices } from "@/lib/highlights";
 import { pageHead, siteURL, organizationId } from "@/lib/seo";
 export const Route = createFileRoute("/highlights")({
   staticData: { sitemap: true },
@@ -26,10 +26,6 @@ function HighlightsPage() {
     </section>
     <section id="awards" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHeading number="01" label="Awards & honours" title={<>Recognising <span className="text-accent">contributions.</span></>} description="Moments from the award ceremony. Select any photograph to view it in full." />
-      <div className="mb-10 grid items-center gap-8 lg:grid-cols-2">
-        <HighlightPhoto photo={founderRecognition} />
-        <div><p className="eyebrow text-accent">Founder recognition</p><h2 className="mt-4 font-display-x text-3xl">Miracle Agholor</h2><p className="mt-2 text-accent">Founder and Chair, VX International Tech Conferences and Business Summits</p><p className="mt-5 leading-relaxed text-muted-foreground">Recognised for founding VX and bringing together technology, business and international perspectives. Miracle is also the founder of ASSET Vision Alliance.</p><Link to="/people/$slug" params={{ slug: "miracle-agholor" }} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">Read Miracle’s profile <ArrowRight className="h-4 w-4" /></Link></div>
-      </div>
       <article aria-label="Dr. Sunday Ekpo recognition spotlight" className="mb-10 grid items-center gap-8 border-y border-border py-10 lg:grid-cols-2">
         <HighlightPhoto photo={sundayRecognition} />
         <div>
@@ -41,7 +37,7 @@ function HighlightsPage() {
           <Link to="/people/$slug" params={{ slug: "sunday-ekpo" }} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">Read Dr. Sunday’s profile <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </article>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{awardHighlights.filter(photo => photo.id !== founderRecognition.id && photo.id !== sundayRecognition.id).map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{awardHighlights.filter(photo => photo.id !== sundayRecognition.id).map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
     </section>
     <section id="on-stage" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24"><div className="mx-auto max-w-7xl px-6">
       <SectionHeading number="02" label="On stage" title={<>Voices from <span className="text-accent">the conference.</span></>} />
@@ -59,7 +55,7 @@ function HighlightsPage() {
       <SectionHeading number="05" label="Keynote voices" title={<>Perspectives on <span className="text-accent">trust.</span></>} description="Meet the keynote contributors who explored innovation, accountability and technology people can trust." />
       <div className="grid gap-6 md:grid-cols-2">{keynoteVoices.map(voice => <article key={voice.name} className="editorial-card overflow-hidden">
         <img src={voice.photo} alt={`${voice.name}, keynote speaker`} width={400} height={422} loading="lazy" className="h-72 w-full object-contain bg-background" />
-        <div className="p-6"><p className="eyebrow text-accent">{voice.role}</p><h3 className="mt-3 font-display-x text-2xl">{voice.name}</h3><p className="mt-4 leading-relaxed text-muted-foreground">{voice.bio}</p>{voice.name === "Miracle Agholor" ? <Link to="/people/$slug" params={{ slug: "miracle-agholor" }} className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read Miracle’s profile <ArrowRight className="h-4 w-4" /></Link> : <a href={voice.source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read the conference reflection <ArrowRight className="h-4 w-4" /></a>}</div>
+        <div className="p-6"><p className="eyebrow text-accent">{voice.role}</p><h3 className="mt-3 font-display-x text-2xl">{voice.name}</h3><p className="mt-4 leading-relaxed text-muted-foreground">{voice.bio}</p><a href={voice.source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read the conference reflection <ArrowRight className="h-4 w-4" /></a></div>
       </article>)}</div>
     </div></section>
     <div className="mx-auto max-w-7xl px-6 py-12"><Link to="/partners" className="inline-flex items-center gap-2 text-sm font-medium text-accent">Partner with VX for 2027 <ArrowRight className="h-4 w-4" /></Link></div>
