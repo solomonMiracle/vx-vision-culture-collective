@@ -58,3 +58,6 @@
 - [x] Reposition the site after Manchester 2026: VX 2027 announcement, flyer, QR codes, programme and downloads removed, contributor dispatch cards, partner page and automatic Insights headlines; verified phone and desktop, 24 tests passed.
 - [ ] VX 2027 date and confirmed city await the owner.
 - [ ] VX's own commentary articles and the first podcast episode await the owner's material.
+
+- [x] Turn the homepage destination cards into a controlled moving carousel and add Miracle’s keynote and Oluchi’s book contribution to the shared newsletter cards; verified desktop and phone, manual navigation, pause and reduced motion; 27 tests passed.
+- [ ] Panel photography awaits the owner’s supplied images.

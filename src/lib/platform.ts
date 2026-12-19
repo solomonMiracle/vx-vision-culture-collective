@@ -2,6 +2,8 @@ import paul from "@/assets/contributors/paul-sheedy.webp.asset.json";
 import deyrick from "@/assets/contributors/deyrick-allen.webp.asset.json";
 import shaheen from "@/assets/contributors/shaheen-khatoon.webp.asset.json";
 import moses from "@/assets/contributors/moses-bankole.webp.asset.json";
+import miracle from "@/assets/highlights/miracle-keynote-trust.webp.asset.json";
+import oluchi from "@/assets/highlights/oluchi-book-launch.webp.asset.json";
 
 export const CONTACT_EMAIL = "info@vxsummit.com";
 export const partnerMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Partnering with VX")}`;
@@ -67,6 +69,26 @@ export const dispatches = [
     headline: "Dr. Moses Bankole to join a future VX podcast",
     body: "An expert in AI cybersecurity, Dr. Moses Bankole will be a guest on a forthcoming episode of the VX podcast. The release date will be announced.",
     photo: moses.url,
+  },
+  {
+    id: "miracle-agholor",
+    name: "Miracle Agholor",
+    role: "Founder and Chair, VX International",
+    tag: "Founder keynote",
+    edition: "Manchester 2026",
+    headline: "Miracle Agholor puts trust at the heart of innovation",
+    body: "In his keynote, Miracle Agholor explored building technology that people can trust and turning innovation into opportunity. The Founder and CEO of VizionMinds brings experience in agentic AI and responsible innovation to VX. His vision for the platform connects technology, business, innovation, art and culture, and fashion through conferences, exhibitions and international collaboration.",
+    photo: miracle.url,
+  },
+  {
+    id: "oluchi-imoh",
+    name: "Oluchi Imoh",
+    role: "General Secretary, VX International",
+    tag: "Book launch",
+    edition: "Manchester 2026",
+    headline: "Oluchi Imoh brings Visible by Design to the VX stage",
+    body: "Oluchi Imoh presented her book Visible by Design at the Manchester conference. The book launch brought a published voice to the programme alongside keynotes, the expert panel and awards. As VX General Secretary, she is part of the team connecting ideas, people and opportunity as the platform looks towards its next edition.",
+    photo: oluchi.url,
   },
 ] as const;
 

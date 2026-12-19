@@ -52,10 +52,10 @@ function HighlightsPage() {
       <div className="max-w-3xl">{conferenceHighlights.filter(photo => photo.category === "books").map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
     </section>
     <section id="keynotes" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24"><div className="mx-auto max-w-7xl px-6">
-      <SectionHeading number="04" label="Keynote voices" title={<>Perspectives on <span className="text-accent">trust.</span></>} description="Meet two of the keynote contributors from the official conference programme." />
+      <SectionHeading number="04" label="Keynote voices" title={<>Perspectives on <span className="text-accent">trust.</span></>} description="Meet the keynote contributors who explored innovation, accountability and technology people can trust." />
       <div className="grid gap-6 md:grid-cols-2">{keynoteVoices.map(voice => <article key={voice.name} className="editorial-card overflow-hidden">
         <img src={voice.photo} alt={`${voice.name}, keynote speaker`} width={400} height={422} loading="lazy" className="h-72 w-full object-contain bg-background" />
-        <div className="p-6"><p className="eyebrow text-accent">{voice.role}</p><h3 className="mt-3 font-display-x text-2xl">{voice.name}</h3><p className="mt-4 leading-relaxed text-muted-foreground">{voice.bio}</p><a href={voice.source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read the conference reflection <ArrowRight className="h-4 w-4" /></a></div>
+        <div className="p-6"><p className="eyebrow text-accent">{voice.role}</p><h3 className="mt-3 font-display-x text-2xl">{voice.name}</h3><p className="mt-4 leading-relaxed text-muted-foreground">{voice.bio}</p>{voice.name === "Miracle Agholor" ? <Link to="/people/$slug" params={{ slug: "miracle-agholor" }} className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read Miracle’s profile <ArrowRight className="h-4 w-4" /></Link> : <a href={voice.source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-accent">Read the conference reflection <ArrowRight className="h-4 w-4" /></a>}</div>
       </article>)}</div>
     </div></section>
     <div className="mx-auto max-w-7xl px-6 py-12"><Link to="/partners" className="inline-flex items-center gap-2 text-sm font-medium text-accent">Partner with VX for 2027 <ArrowRight className="h-4 w-4" /></Link></div>

@@ -23,7 +23,8 @@ import { Button } from "@/components/ui/button";
 import { homepageHighlights } from "@/lib/highlights";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
 import { DispatchCard } from "@/components/DispatchCard";
-import { destinations, dispatches, nextEdition } from "@/lib/platform";
+import { DestinationCarousel } from "@/components/DestinationCarousel";
+import { dispatches, nextEdition } from "@/lib/platform";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -224,28 +225,7 @@ function Index() {
       </section>
 
       {/* Global stage */}
-      <section className="pt-16 md:pt-20" aria-label="Where VX is going">
-        <div className="tech-marquee relative overflow-hidden border-y border-border bg-ink">
-          <div className="tech-marquee-track flex w-max">
-            {[...destinations, ...destinations].map((d, i) => (
-              <div
-                key={i}
-                aria-hidden={i >= destinations.length}
-                className="flex items-center gap-5 border-r border-border px-8 py-7 md:px-12"
-              >
-                <span className="font-mono text-[0.65rem] text-accent">
-                  [{String((i % destinations.length) + 1).padStart(2, "0")}]
-                </span>
-                <span className="font-display-hero text-3xl uppercase text-foreground md:text-4xl">{d.place}</span>
-                <span className="font-mono text-xs uppercase leading-snug tracking-wider text-muted-foreground">
-                  {d.country}
-                  <span className="block text-primary">{d.status}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <DestinationCarousel />
 
       {/* Next edition */}
       <section id="vx2027" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
@@ -288,7 +268,7 @@ function Index() {
 
       {/* Contributor dispatches */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24" aria-label="VX dispatches">
-        <SectionHeading number="03" label="VX dispatches" title={<>Voices that <span className="text-accent">shaped the stage.</span></>} description="Contributions to our Manchester conference, and a first look at the VX podcast." />
+        <SectionHeading number="03" label="VX dispatches" title={<>Voices that <span className="text-accent">shaped the stage.</span></>} description="Trust, responsible AI and ideas beyond the stage. Hear from the people behind our Manchester conference and discover what comes next for VX." />
         <div className="grid gap-5 md:grid-cols-2">
           {dispatches.map((dispatch, index) => <DispatchCard key={dispatch.id} dispatch={dispatch} issue={index + 1} />)}
         </div>

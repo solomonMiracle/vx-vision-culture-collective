@@ -7,9 +7,9 @@ describe("VX platform positioning", () => {
     expect(destinations.filter((d) => d.status.startsWith("Held")).map((d) => d.place)).toEqual(["Manchester"]);
     expect(destinations.map((d) => d.place)).toEqual(expect.arrayContaining(["Birmingham", "Nigeria", "China", "Japan"]));
   });
-  it("announces the four contributors in the order supplied", () => {
-    expect(dispatches.map((d) => d.name)).toEqual(["Paul Sheedy", "Deyrick Allen", "Dr. Shaheen Khatoon", "Dr. Moses Bankole"]);
-    expect(dispatches.map((d) => d.tag)).toEqual(["Expert panel", "Keynote on AI", "Guest keynote", "VX podcast"]);
+  it("keeps the supplied contributors and includes the founder keynote and book launch", () => {
+    expect(dispatches.map((d) => d.name)).toEqual(["Paul Sheedy", "Deyrick Allen", "Dr. Shaheen Khatoon", "Dr. Moses Bankole", "Miracle Agholor", "Oluchi Imoh"]);
+    expect(dispatches.map((d) => d.tag)).toEqual(["Expert panel", "Keynote on AI", "Guest keynote", "VX podcast", "Founder keynote", "Book launch"]);
   });
 });
 
