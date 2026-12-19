@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Apply the approved seamless dark editorial opening with borderless voice slides and understated arrows; verified at 1280px, 408px and 320px, with all 30 tests passing.
+
 - [x] Create a mobile friendly conference programme at /programme with the reviewed document schedule, attendee essentials and tracked download links; verified phone and desktop, contributor navigation and /program and /agenda redirects; 17 tests passed.
 
 - [x] Add Mina Obeten with her portrait and legal leadership role; update Chidiogo's title and remove the four vacant team cards.
