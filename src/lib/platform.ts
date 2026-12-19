@@ -3,7 +3,7 @@ import deyrick from "@/assets/contributors/deyrick-allen.webp.asset.json";
 import shaheen from "@/assets/contributors/shaheen-khatoon.webp.asset.json";
 import moses from "@/assets/contributors/moses-bankole.webp.asset.json";
 import miracle from "@/assets/highlights/miracle-keynote-trust.webp.asset.json";
-import miracleHero from "@/assets/highlights/miracle-agholor-previous-keynote.webp.asset.json";
+import miracleHero from "@/assets/highlights/miracle-agholor-keynote.jpg.asset.json";
 import oluchi from "@/assets/highlights/oluchi-book-launch.webp.asset.json";
 import nicky from "@/assets/highlights/nicky-verd.webp.asset.json";
 import mfonobong from "@/assets/highlights/mfonobong-on-stage.webp.asset.json";

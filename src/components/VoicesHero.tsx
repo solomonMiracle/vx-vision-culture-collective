@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import { heroVoices, nextEdition } from "@/lib/platform";
+import vxLogo from "@/assets/vx-logo.png.asset.json";
 
 export function VoicesHero() {
   const [api, setApi] = useState<CarouselApi>();
@@ -63,6 +64,11 @@ export function VoicesHero() {
                 <article className="h-full overflow-hidden bg-ink">
                   <div className="voices-hero-photo relative bg-ink">
                     <img src={voice.photo} alt={"imageAlt" in voice ? voice.imageAlt : voice.format === "stage" ? `${voice.name} at the VX Manchester conference` : `Portrait of ${voice.name}`} width={1200} height={900} fetchPriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} className={`h-full w-full ${voice.format === "stage" ? "object-cover" : "object-contain"}`} />
+                    {"profileSlug" in voice && voice.profileSlug === "miracle-agholor" && (
+                      <div className="pointer-events-none absolute right-3 top-3 bg-ink/90 px-3 py-2 sm:right-4 sm:top-4">
+                        <img src={vxLogo.url} alt="VX" width={72} height={48} loading="lazy" fetchPriority="low" className="h-9 w-14 object-contain sm:h-12 sm:w-[72px]" />
+                      </div>
+                    )}
                   </div>
                   <div className="voices-hero-caption flex flex-col pt-5 sm:pt-6">
                     <p className="font-mono text-[0.6rem] uppercase tracking-wider text-accent">{voice.context}</p>
