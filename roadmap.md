@@ -48,3 +48,7 @@
 - [x] Keep the new UK poster off the website for later, as requested.
 
 - [ ] Further ASSET Vision Alliance research awaits a readable official page; the supplied domain returned no substantive content. Founder affiliation uses the owner’s supplied information.
+
+- [x] Verify confirmed award captions, removal of the unclear stage photograph, and the mixed homepage selection on phone and desktop; enlargement works and all 22 tests pass.
+- [ ] Presentation 03 identity awaits clarification after the owner corrected Ruth Fortune Donatus to presentation 11.
+- [ ] Presentation 18 stays unnamed until the owner supplies the recipient’s full name.

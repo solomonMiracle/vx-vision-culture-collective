@@ -288,7 +288,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24" aria-label="Conference highlights">
-        <SectionHeading number="01" label="Conference highlights" title={<>A stage for <span className="text-accent">recognition.</span></>} description="Award ceremony moments from our Manchester conference on 10 December 2026." />
+        <SectionHeading number="01" label="Conference highlights" title={<>Ideas and <span className="text-accent">recognition.</span></>} description="Keynote addresses and award ceremony moments from our Manchester conference on 10 December 2026." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{homepageHighlights.map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
         <Button asChild variant="outline" className="mt-8 rounded-sm"><Link to="/highlights">View all conference highlights <ArrowRight /></Link></Button>
       </section>
