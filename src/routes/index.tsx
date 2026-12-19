@@ -20,7 +20,6 @@ import { Button } from "@/components/ui/button";
 import { homepageHighlights } from "@/lib/highlights";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
 import { DispatchCard } from "@/components/DispatchCard";
-import { DestinationCarousel } from "@/components/DestinationCarousel";
 import { VoicesHero } from "@/components/VoicesHero";
 import { dispatches, nextEdition } from "@/lib/platform";
 
@@ -173,8 +172,16 @@ function Index() {
         </div>
       </section>
 
-      {/* Global stage */}
-      <DestinationCarousel />
+      {/* International vision */}
+      <section className="mt-16 border-y border-border bg-ink py-10 md:mt-20 md:py-14" aria-labelledby="international-vision-title">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-16">
+          <div>
+            <p className="eyebrow text-accent">Our international vision</p>
+            <h2 id="international-vision-title" className="mt-4 font-display-x text-3xl sm:text-4xl">Where ideas meet.<br /><span className="text-accent">Where opportunity begins.</span></h2>
+          </div>
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">VX brings technology, enterprise and creative ambition into one conversation. Our vision is to connect innovators across borders, bringing research closer to industry and ideas closer to opportunity.</p>
+        </div>
+      </section>
 
       {/* Next edition */}
       <section id="vx2027" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 md:py-24">
@@ -308,9 +315,8 @@ function Index() {
             Opportunity <span className="text-accent">without borders.</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            From the United Kingdom to Nigeria, China, Japan and beyond, we open international
-            conversations to emerging innovators and connect local expertise with wider markets
-            and collaborators.
+            We aim to bring emerging innovators into international conversations, connecting
+            local expertise with wider markets, new perspectives and meaningful collaboration.
           </p>
           <ul className="mt-8 divide-y divide-border border-y border-border">
             {[

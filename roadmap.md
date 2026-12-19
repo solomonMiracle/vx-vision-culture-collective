@@ -66,3 +66,4 @@
 - [x] Owner confirmed Oluchi has 30,000+ YouTube subscribers; add this to her profile and dispatch.
 
 - [x] Replace the opening video with a ten contributor photo carousel starting with Nicky Verd, retain VX 2027 context and video asset, and verify desktop, 408px and 320px phones, profile navigation, automatic advancement, pause and reduced motion; all 30 tests passed.
+- [x] Remove the homepage voice playback button and destination cards; replace the city list with a restrained international vision statement. Verified phone and desktop, manual navigation and reduced motion; all 30 tests passed.

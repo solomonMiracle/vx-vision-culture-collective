@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import { heroVoices, nextEdition } from "@/lib/platform";
@@ -46,7 +46,7 @@ export function VoicesHero() {
           </a>
         </div>
         <Carousel opts={{ loop: true }} setApi={setApi} className="order-first min-w-0 lg:order-none" aria-label="Voices of VX"
-          onFocusCapture={(event) => { if (event.target.getAttribute("data-hero-playback") !== "true") setPlaying(false); }}
+          onFocusCapture={() => setPlaying(false)}
           onKeyDownCapture={(event) => {
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
               event.preventDefault(); setPlaying(false);
@@ -80,7 +80,6 @@ export function VoicesHero() {
           <div className="mt-4 flex items-center gap-3">
             <Button type="button" variant="outline" size="icon" aria-label="Previous VX voice" disabled={!api} onClick={() => { setPlaying(false); api?.scrollPrev(); }}><ArrowLeft aria-hidden /></Button>
             <Button type="button" variant="outline" size="icon" aria-label="Next VX voice" disabled={!api} onClick={() => { setPlaying(false); api?.scrollNext(); }}><ArrowRight aria-hidden /></Button>
-            <Button type="button" variant="ghost" data-hero-playback="true" disabled={!api} onClick={() => setPlaying(value => !value)}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}{playing ? "Pause voices" : "Play voices"}</Button>
           </div>
         </Carousel>
       </div>

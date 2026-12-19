@@ -16,11 +16,13 @@ describe("Opening voice carousel", () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as MediaQueryList);
   });
   afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
-  it("advances every eight seconds and respects pause", () => {
+  it("advances every eight seconds without a playback button and stops on previous navigation", () => {
     render(<VoicesHero />);
     act(() => { vi.advanceTimersByTime(8000); });
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Pause voices" }));
+    expect(screen.queryByRole("button", { name: /play|pause/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Previous VX voice" }));
+    expect(api.scrollPrev).toHaveBeenCalledTimes(1);
     act(() => { vi.advanceTimersByTime(16000); });
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
   });
@@ -31,12 +33,12 @@ describe("Opening voice carousel", () => {
     act(() => { vi.advanceTimersByTime(16000); });
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
   });
-  it("starts stationary with reduced motion and allows explicit playback", () => {
+  it("starts stationary with reduced motion and allows manual navigation", () => {
     vi.mocked(window.matchMedia).mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as MediaQueryList);
     render(<VoicesHero />);
     act(() => { vi.advanceTimersByTime(16000); });
     expect(api.scrollNext).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Play voices" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next VX voice" }));
     act(() => { vi.advanceTimersByTime(8000); });
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
   });
