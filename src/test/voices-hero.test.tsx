@@ -1,0 +1,43 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { VoicesHero } from "@/components/VoicesHero";
+
+const api = vi.hoisted(() => ({
+  scrollNext: vi.fn(), scrollPrev: vi.fn(), selectedScrollSnap: () => 0,
+  canScrollNext: () => true, canScrollPrev: () => true,
+  on: vi.fn(), off: vi.fn(),
+}));
+vi.mock("embla-carousel-react", () => ({ default: () => [vi.fn(), api] }));
+vi.mock("@tanstack/react-router", () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
+
+describe("Opening voice carousel", () => {
+  beforeEach(() => {
+    vi.useFakeTimers(); vi.clearAllMocks();
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as MediaQueryList);
+  });
+  afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
+  it("advances every eight seconds and respects pause", () => {
+    render(<VoicesHero />);
+    act(() => { vi.advanceTimersByTime(8000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Pause voices" }));
+    act(() => { vi.advanceTimersByTime(16000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+  });
+  it("manual navigation stops automatic advancement", () => {
+    render(<VoicesHero />);
+    fireEvent.click(screen.getByRole("button", { name: "Next VX voice" }));
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+    act(() => { vi.advanceTimersByTime(16000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+  });
+  it("starts stationary with reduced motion and allows explicit playback", () => {
+    vi.mocked(window.matchMedia).mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as MediaQueryList);
+    render(<VoicesHero />);
+    act(() => { vi.advanceTimersByTime(16000); });
+    expect(api.scrollNext).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Play voices" }));
+    act(() => { vi.advanceTimersByTime(8000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+  });
+});

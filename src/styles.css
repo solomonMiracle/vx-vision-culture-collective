@@ -167,6 +167,14 @@
   line-height: 0.9;
 }
 /* Homepage opening: poster typography over an uninterrupted conference scene. */
+.voices-hero-title { font-size: clamp(2.6rem, 5.3vw, 5.2rem); }
+.voices-hero-photo { height: clamp(250px, 26vw, 350px); }
+.voices-hero-caption { min-height: 245px; }
+@media (max-width: 639px) {
+  .voices-hero-title { font-size: clamp(2.6rem, 10.5vw, 4rem); }
+  .voices-hero-photo { height: 270px; }
+  .voices-hero-caption { min-height: 265px; }
+}
 .summit-hero-scrim {
   background: linear-gradient(90deg, color-mix(in oklch, var(--ink) 88%, transparent), color-mix(in oklch, var(--ink) 38%, transparent) 65%, color-mix(in oklch, var(--ink) 12%, transparent)),
     linear-gradient(0deg, var(--background), transparent 45%);

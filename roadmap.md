@@ -64,3 +64,5 @@
 
 - [x] Update Oluchi’s professional identity, confirmed 30,000+ YouTube subscribers and LinkedIn profile link; verified the profile and phone homepage dispatch, with all 27 tests passing.
 - [x] Owner confirmed Oluchi has 30,000+ YouTube subscribers; add this to her profile and dispatch.
+
+- [x] Replace the opening video with a ten contributor photo carousel starting with Nicky Verd, retain VX 2027 context and video asset, and verify desktop, 408px and 320px phones, profile navigation, automatic advancement, pause and reduced motion; all 30 tests passed.

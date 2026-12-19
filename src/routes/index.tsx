@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Cpu,
@@ -9,8 +8,6 @@ import {
   Radio,
   ChevronRight,
 } from "lucide-react";
-import heroPhoto from "@/assets/photos/keynote_arena.jpg.asset.json";
-import heroVideo from "@/assets/events/hero-summit.mp4.asset.json";
 import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
 import engineeringPhoto from "@/assets/photos/engineering-workstation.jpg.asset.json";
 import roboticsPhoto from "@/assets/photos/robotics-demonstration.jpg.asset.json";
@@ -24,6 +21,7 @@ import { homepageHighlights } from "@/lib/highlights";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
 import { DispatchCard } from "@/components/DispatchCard";
 import { DestinationCarousel } from "@/components/DestinationCarousel";
+import { VoicesHero } from "@/components/VoicesHero";
 import { dispatches, nextEdition } from "@/lib/platform";
 
 export const Route = createFileRoute("/")({
@@ -87,7 +85,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const hero = heroPhoto.url;
 const expo = engineeringPhoto.url;
 const pitch = roboticsPhoto.url;
 const networking = businessPhoto.url;
@@ -135,55 +132,7 @@ const attendees = [
 function Index() {
   return (
     <>
-      {/* Hero */}
-      <section className="summit-hero relative isolate -mt-px overflow-hidden" aria-labelledby="summit-hero-title">
-        <video
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-          src={heroVideo.url}
-          poster={hero}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-label="Audience under stage lights at a technology summit"
-        />
-        <div className="summit-hero-scrim absolute inset-0 -z-10" />
-        <div className="summit-hero-layout mx-auto flex max-w-7xl flex-col justify-end px-6 sm:px-10 lg:px-6">
-          <div className="summit-hero-copy max-w-5xl">
-            <div className="mb-7 flex items-center gap-3 sm:mb-9">
-              <span className="h-2 w-2 bg-primary" aria-hidden />
-              <p className="text-sm font-medium text-foreground sm:text-base">VX International</p>
-              <span className="h-px w-12 bg-foreground/40" aria-hidden />
-            </div>
-            <h1 id="summit-hero-title" className="summit-hero-title font-hero">
-              <span className="block">Tech</span>
-              <span className="block">conferences.</span>
-              <span className="summit-hero-accent mt-3 block font-serif font-normal normal-case italic text-accent sm:mt-4">
-                &amp; business summits.
-              </span>
-            </h1>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-foreground/80 sm:mt-8 sm:max-w-md sm:text-base">
-              Connecting ideas, people and opportunity across borders.
-            </p>
-          </div>
-          <a
-            href="#vx2027"
-            aria-label="See what is planned for VX 2027"
-            className="group mt-9 flex items-center justify-between gap-5 border-t border-foreground/30 py-5 text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:mt-12 sm:py-6"
-          >
-            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-8">
-              <span className="eyebrow text-accent">{nextEdition.name} · {nextEdition.status}</span>
-              <span className="text-sm font-medium sm:text-base">Date and location to be announced</span>
-            </div>
-            <span className="flex shrink-0 items-center gap-4">
-              <span className="hidden text-sm text-foreground/70 md:block">See what is next</span>
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
-                <ArrowDown className="blink-down h-5 w-5" aria-hidden />
-              </span>
-            </span>
-          </a>
-        </div>
-      </section>
+      <VoicesHero />
 
       {/* Formats */}
       <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
