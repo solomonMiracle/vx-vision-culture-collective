@@ -52,3 +52,5 @@
 - [x] Verify confirmed award captions, removal of the unclear stage photograph, and the mixed homepage selection on phone and desktop; enlargement works and all 22 tests pass.
 - [x] Owner confirmed presentation 03 stays unnamed; Ruth Fortune Donatus is identified in presentation 11.
 - [ ] Presentation 18 stays unnamed until the owner supplies the recipient’s full name.
+
+- [x] Feature the approved four conference moments on the homepage and Dr. Sunday’s recognition spotlight; verified desktop and phone, enlargement and profile navigation; all 23 tests pass.

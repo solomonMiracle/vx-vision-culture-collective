@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conferenceHighlights, homepageHighlights } from "@/lib/highlights";
+import { conferenceHighlights, homepageHighlights, sundayRecognition } from "@/lib/highlights";
 
 describe("Conference photo collection", () => {
   it("includes both batches of uploaded photographs", () => {
@@ -13,7 +13,11 @@ describe("Conference photo collection", () => {
   });
   it("keeps the homepage curated rather than showing the whole collection", () => {
     expect(homepageHighlights).toHaveLength(4);
-    expect(homepageHighlights.map(photo => photo.category)).toEqual(["awards", "awards", "speaking", "speaking"]);
-    expect(homepageHighlights.map(photo => photo.id)).toEqual(["P1066751_2", "P1066754", "miracle-keynote-trust", "P1066867"]);
+    expect(homepageHighlights.map(photo => photo.category)).toEqual(["speaking", "awards", "books", "speaking"]);
+    expect(homepageHighlights.map(photo => photo.id)).toEqual(["miracle-keynote-trust", "P1066858", "P1066871", "P1066867"]);
+  });
+  it("uses the confirmed certificate photograph for Dr. Sunday's spotlight", () => {
+    expect(sundayRecognition.id).toBe("P1066858");
+    expect(sundayRecognition.caption).toContain("Paul Sheedy presents a Certificate of Distinguished Contribution to Dr. Sunday Ekpo");
   });
 });

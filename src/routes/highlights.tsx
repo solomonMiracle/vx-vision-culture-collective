@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HighlightPhoto } from "@/components/HighlightPhoto";
-import { awardHighlights, conferenceHighlights, founderRecognition, keynoteVoices } from "@/lib/highlights";
+import { awardHighlights, conferenceHighlights, founderRecognition, sundayRecognition, keynoteVoices } from "@/lib/highlights";
 import { pageHead, siteURL, organizationId } from "@/lib/seo";
 export const Route = createFileRoute("/highlights")({
   staticData: { sitemap: true },
@@ -30,7 +30,18 @@ function HighlightsPage() {
         <HighlightPhoto photo={founderRecognition} />
         <div><p className="eyebrow text-accent">Founder recognition</p><h2 className="mt-4 font-display-x text-3xl">Miracle Agholor</h2><p className="mt-2 text-accent">Founder and Chair, VX International Tech Conferences and Business Summits</p><p className="mt-5 leading-relaxed text-muted-foreground">Recognised for founding VX and bringing together technology, business and international perspectives. Miracle is also the founder of ASSET Vision Alliance.</p><Link to="/people/$slug" params={{ slug: "miracle-agholor" }} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">Read Miracle’s profile <ArrowRight className="h-4 w-4" /></Link></div>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{awardHighlights.filter(photo => photo.id !== founderRecognition.id).map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
+      <article aria-label="Dr. Sunday Ekpo recognition spotlight" className="mb-10 grid items-center gap-8 border-y border-border py-10 lg:grid-cols-2">
+        <HighlightPhoto photo={sundayRecognition} />
+        <div>
+          <p className="eyebrow text-accent">Distinguished contribution</p>
+          <h2 className="mt-4 font-display-x text-3xl">Dr. Sunday Ekpo</h2>
+          <p className="mt-2 text-accent">Partnerships Lead &amp; Strategic Director</p>
+          <p className="mt-5 leading-relaxed text-muted-foreground">Paul Sheedy presents Dr. Sunday Ekpo with a Certificate of Distinguished Contribution at the VX International Tech Conference UK.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">A Chartered Engineer and Senior Lecturer at Manchester Metropolitan University, Dr. Ekpo chairs the Security and Assurance Ratings and Assessment Framework Pathway of the IEEE P3718 Hardware Security Working Group.</p>
+          <Link to="/people/$slug" params={{ slug: "sunday-ekpo" }} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">Read Dr. Sunday’s profile <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      </article>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{awardHighlights.filter(photo => photo.id !== founderRecognition.id && photo.id !== sundayRecognition.id).map(photo => <HighlightPhoto key={photo.id} photo={photo} />)}</div>
     </section>
     <section id="on-stage" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24"><div className="mx-auto max-w-7xl px-6">
       <SectionHeading number="02" label="On stage" title={<>Voices from <span className="text-accent">the conference.</span></>} />

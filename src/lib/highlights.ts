@@ -49,9 +49,15 @@ export const conferenceHighlights = [
   { id: "P1066858", url: paulCertificate.url, title: "Recognising Dr. Sunday Ekpo", caption: "Paul Sheedy presents a Certificate of Distinguished Contribution to Dr. Sunday Ekpo at the VX International Tech Conference UK.", category: "awards" },
 ] as const;
 export const founderRecognition = conferenceHighlights.find(photo => photo.id === "P1066775_1")!;
+export const sundayRecognition = conferenceHighlights.find(photo => photo.id === "P1066858")!;
 export const keynoteVoices = [
   { name: "Nicky Verd", role: "Digital futurist and keynote speaker", photo: nickyPortrait.url, bio: "Nicky Verd explores human centric AI, the future of work and digital transformation. Her opening keynote examined AI and the global battle for truth, trust and accountability.", source: "https://www.linkedin.com/posts/nickyverd_humancentricai-artificialintelligence-activity-7536323881725214720-GKJs" },
   { name: "Deyrick Allen", role: "Commercial Director, Sustainable Smart Technologies", bio: "Deyrick Allen brings more than 20 years of experience in smart cards and secure identity. His keynote, Would you trust AI with your home?, connected AI accountability with practical questions about housing, data and human judgement.", source: "https://www.linkedin.com/posts/sustainable-smart-technologies-ltd_vxtechsummit-aisecurity-fido2-activity-7537137211989835778-3hPx" },
 ];
 export const awardHighlights = conferenceHighlights.filter(photo => photo.category === "awards");
-export const homepageHighlights = conferenceHighlights.filter(photo => ["P1066751_2", "P1066754", "miracle-keynote-trust", "P1066867"].includes(photo.id));
+export const homepageHighlights = [
+  conferenceHighlights.find(photo => photo.id === "miracle-keynote-trust")!,
+  sundayRecognition,
+  conferenceHighlights.find(photo => photo.id === "P1066871")!,
+  conferenceHighlights.find(photo => photo.id === "P1066867")!,
+];
