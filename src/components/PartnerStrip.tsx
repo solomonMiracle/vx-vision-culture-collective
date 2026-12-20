@@ -4,7 +4,7 @@ import vizionminds from "@/assets/partner_vizionminds.png.asset.json";
 import mmu from "@/assets/partner_mmu.png.asset.json";
 import joshmetro from "@/assets/partner-joshmetro.jpg.asset.json";
 import tochbliz from "@/assets/partner-tochbliz.jpg.asset.json";
-import { alliancePartner, assetCouncilPartner, technologyPartners } from "@/lib/platform";
+import { alliancePartner, assetCouncilPartner, technologyPartners, culturalPartner } from "@/lib/platform";
 
 const partners = [
   {
@@ -65,6 +65,10 @@ export function PartnerStrip() {
         ))}
       </div>
       <div className="vx-marquee-mask pb-14">
+        <a href={culturalPartner.url} target="_blank" rel="noopener noreferrer" className="mx-auto mb-9 block w-fit max-w-full px-6 text-center text-sm transition-opacity hover:opacity-80">
+          <span className="block text-xs text-muted-foreground">{culturalPartner.designation}</span>
+          <span className="mt-2 block font-display-x text-lg">{culturalPartner.name}</span>
+        </a>
         <div className="vx-marquee-track items-center">
           {Array.from({ length: COPIES }).map((_, copy) =>
             partners.map((p) => (

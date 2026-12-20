@@ -59,6 +59,13 @@ export const technologyPartners = [
   },
 ] as const;
 
+export const culturalPartner = {
+  name: "Mimike Art & Interiors",
+  designation: "Cultural & Ambience Partner",
+  url: "https://mimikeart.com/",
+  description: "Curating original, hand painted artwork and executive ambience for the VX International Tech Summit.",
+} as const;
+
 export const academicCollaboration = {
   title: "Research meets the international stage.",
   status: "In planning",

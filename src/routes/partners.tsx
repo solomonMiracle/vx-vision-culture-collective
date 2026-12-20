@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronRight, Mail } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { CONTACT_EMAIL, destinations, nextEdition, partnerMailto, partnerOpportunities, alliancePartner, assetCouncilPartner, innovationEcosystem, academicCollaboration, vxPodcast, technologyPartners } from "@/lib/platform";
+import { CONTACT_EMAIL, destinations, nextEdition, partnerMailto, partnerOpportunities, alliancePartner, assetCouncilPartner, innovationEcosystem, academicCollaboration, vxPodcast, technologyPartners, culturalPartner } from "@/lib/platform";
 import { sundayRecognition } from "@/lib/highlights";
 import { organizationId, pageHead, siteURL } from "@/lib/seo";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/partners")({
   head: () => ({
     ...pageHead(
       "Tech Conference Sponsorship & Exhibition | Partner with VX",
-      "Explore VX 2027 tech conference sponsorship, exhibitions and research partnerships. Meet our research and innovation partner ASSET Vizion Alliance, Twin Insights and Sustainable Smart Technologies.",
+      "Explore VX 2027 tech conference sponsorship, exhibitions and partnerships across research, technology and culture. Meet our partners and connect with the VX team.",
       "/partners",
     ),
     scripts: [{
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/partners")({
         name: "Tech conference sponsorship and partnerships with VX",
         description: "Sponsorship, exhibitions, speaking and research collaboration for VX 2027. Dates, venue and sponsorship prices are not yet announced.",
         about: { "@id": organizationId },
-        mentions: [alliancePartner, assetCouncilPartner, ...technologyPartners].map((partner) => ({
+        mentions: [alliancePartner, assetCouncilPartner, ...technologyPartners, culturalPartner].map((partner) => ({
           "@type": "Organization", name: partner.name, url: partner.url,
         })),
       }),
@@ -140,6 +140,19 @@ function PartnersPage() {
               <a href={partner.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">Visit {partner.name} <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="cultural-partner-title" className="mx-auto max-w-7xl px-6">
+        <div className="editorial-card grid gap-5 p-6 sm:p-8 md:grid-cols-[1fr_1.5fr] md:gap-10">
+          <div>
+            <p className="eyebrow text-accent">{culturalPartner.designation}</p>
+            <h2 id="cultural-partner-title" className="mt-3 font-display-x text-2xl">{culturalPartner.name}</h2>
+          </div>
+          <div>
+            <p className="leading-relaxed text-muted-foreground">{culturalPartner.description}</p>
+            <a href={culturalPartner.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Visit {culturalPartner.name} <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { destinations, dispatches, alliancePartner, assetCouncilPartner, academicCollaboration, vxPodcast, nextEdition, technologyPartners } from "@/lib/platform";
+import { destinations, dispatches, alliancePartner, assetCouncilPartner, academicCollaboration, vxPodcast, nextEdition, technologyPartners, culturalPartner } from "@/lib/platform";
 import { conferenceSources } from "@/lib/conference-content";
 import { parseHeadlines } from "@/lib/insights";
 
@@ -28,6 +28,12 @@ describe("VX platform positioning", () => {
     expect(assetCouncilPartner.url).toBe("https://assetgrp.org/");
     expect(alliancePartner.council.url).toBe("https://vizionalliance.org/governance");
     expect(assetCouncilPartner.distinction).toContain("separate from ASSET VIZION ALLIANCE");
+  });
+  it("includes Mimike as the confirmed cultural and ambience partner in assistant facts", () => {
+    expect(culturalPartner.name).toBe("Mimike Art & Interiors");
+    expect(culturalPartner.designation).toBe("Cultural & Ambience Partner");
+    expect(culturalPartner.url).toBe("https://mimikeart.com/");
+    expect(conferenceSources().partnerships.culturalPartner).toEqual(culturalPartner);
   });
   it("presents only Manchester as an event that has taken place", () => {
     expect(destinations.filter((d) => d.status.startsWith("Held")).map((d) => d.place)).toEqual(["Manchester"]);
