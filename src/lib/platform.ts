@@ -12,6 +12,9 @@ import michael from "@/assets/michael_ejim.jpg.asset.json";
 import { getMember } from "@/lib/team";
 import allianceEmblem from "@/assets/partner-asset-vizion-emblem.webp.asset.json";
 import assetCouncilLogo from "@/assets/partner-asset-council.png.asset.json";
+import togetherArtwork from "@/assets/artwork/mimike-we-are-together.jpg.asset.json";
+import reflectionArtwork from "@/assets/artwork/mimike-reflection.jpg.asset.json";
+import optimismArtwork from "@/assets/artwork/mimike-optimism.jpg.asset.json";
 
 export const CONTACT_EMAIL = "info@vxsummit.com";
 export const partnerMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Partnering with VX")}`;
@@ -64,6 +67,14 @@ export const culturalPartner = {
   designation: "Cultural & Ambience Partner",
   url: "https://mimikeart.com/",
   description: "Curating original, hand painted artwork and executive ambience for the VX International Tech Summit.",
+  showcase: {
+    context: "An online selection connecting original art with VX’s themes of collaboration, vision and progress. This is not a record of artwork displayed at a past VX event.",
+    artworks: [
+      { name: "We Are Together", theme: "Collaboration", description: "Interlocking forms bring distinct elements together. For VX, the work reflects the strength of partnerships across research, enterprise and creative practice.", image: togetherArtwork.url, width: 1200, height: 1529, url: "https://mimikeart.com/products/we-are-together" },
+      { name: "Reflection", theme: "Vision", description: "A cityscape and its reflections invite a moment of clarity. It connects with VX’s interest in thoughtful leadership, smart cities and the futures we choose to shape.", image: reflectionArtwork.url, width: 1200, height: 1568, url: "https://mimikeart.com/products/reflection" },
+      { name: "Optimism", theme: "Progress", description: "Colour and textured movement suggest possibility. Our selection celebrates the constructive thinking that brings innovators and creative voices to the same table.", image: optimismArtwork.url, width: 1200, height: 1592, url: "https://mimikeart.com/products/optimism" },
+    ],
+  },
 } as const;
 
 export const academicCollaboration = {

@@ -1,5 +1,7 @@
 # VX design upgrade
 
+- [x] Add the approved three artwork Mimike showcase with cultural partnership context and direct artist enquiries; desktop and phone checks passed, with all 35 tests passing.
+
 - [x] Add the confirmed Mimike cultural and ambience credit on Partners and below the footer, with shared assistant facts and search identity; verified desktop and phone, official links and no overflow, with all 35 tests passing.
 
 - [x] Apply the approved seamless dark editorial opening with borderless voice slides and understated arrows; verified at 1280px, 408px and 320px, with all 30 tests passing.

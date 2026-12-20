@@ -143,21 +143,48 @@ function PartnersPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cultural-partner-title" className="mx-auto max-w-7xl px-6">
-        <div className="editorial-card grid gap-5 p-6 sm:p-8 md:grid-cols-[1fr_1.5fr] md:gap-10">
-          <div>
+      <section id="cultural-showcase" aria-labelledby="cultural-partner-title" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading number="04" label="Art & Culture" title={<span id="cultural-partner-title">Art that connects <span className="text-accent">ideas and people.</span></span>} description="Original artwork brings a human perspective to conversations about technology, leadership and the future." />
+          <div className="mb-10 max-w-3xl">
             <p className="eyebrow text-accent">{culturalPartner.designation}</p>
-            <h2 id="cultural-partner-title" className="mt-3 font-display-x text-2xl">{culturalPartner.name}</h2>
+            <h3 className="mt-3 font-display-x text-2xl">{culturalPartner.name}</h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{culturalPartner.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Three original oil paintings selected for their connection to VX’s five pillar platform. The interpretations below are VX’s editorial perspective.</p>
           </div>
-          <div>
-            <p className="leading-relaxed text-muted-foreground">{culturalPartner.description}</p>
-            <a href={culturalPartner.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Visit {culturalPartner.name} <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+          <div className="grid gap-8 md:grid-cols-3">
+            {culturalPartner.showcase.artworks.map((artwork) => (
+              <article key={artwork.name} className="editorial-card overflow-hidden">
+                <a href={artwork.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${artwork.name} at Mimike`} className="block bg-background">
+                  <img src={artwork.image} alt={`${artwork.name}, original oil painting by Mimike Art & Interiors`} width={artwork.width} height={artwork.height} loading="lazy" className="aspect-[3/4] w-full object-contain" />
+                </a>
+                <div className="p-6">
+                  <p className="eyebrow text-accent">{artwork.theme}</p>
+                  <h3 className="mt-3 font-display-x text-2xl">{artwork.name}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{artwork.description}</p>
+                  <p className="mt-5 text-xs text-muted-foreground">Oil on canvas · 76 × 102 cm · Black frame</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-xs leading-relaxed text-muted-foreground">Artwork and photographs courtesy of {culturalPartner.name}. An online showcase, not a record of a past VX installation.</p>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="font-display-x text-xl">Artwork enquiries</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">For availability and private acquisitions, please contact Mimike directly.</p>
+              <a href={culturalPartner.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Visit {culturalPartner.name} <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+            </div>
+            <div>
+              <h3 className="font-display-x text-xl">Bring creative practice to VX</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">We welcome conversations with artists, galleries and cultural organisations about connecting their work with research and enterprise.</p>
+              <a href={partnerMailto} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Discuss a cultural partnership <ArrowRight className="h-4 w-4" aria-hidden /></a>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-        <SectionHeading number="04" label="Academic collaboration · In planning" title={<>Research meets the <span className="text-accent">international stage.</span></>} />
+        <SectionHeading number="05" label="Academic collaboration · In planning" title={<>Research meets the <span className="text-accent">international stage.</span></>} />
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <h3 className="font-display-x text-2xl">ASSET VX Week and the academic symposium</h3>
@@ -176,7 +203,7 @@ function PartnersPage() {
       <section className="border-y border-border bg-ink py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
           <div>
-            <SectionHeading number="05" label="What comes next" title={<>{nextEdition.name}, <span className="text-accent">then the world.</span></>} />
+            <SectionHeading number="06" label="What comes next" title={<>{nextEdition.name}, <span className="text-accent">then the world.</span></>} />
             <dl className="grid gap-5 border-y border-border py-5 sm:grid-cols-2">
               <div><dt className="text-xs uppercase text-muted-foreground">Date</dt><dd className="mt-2">{nextEdition.date}</dd></div>
               <div><dt className="text-xs uppercase text-muted-foreground">Location</dt><dd className="mt-2">{nextEdition.location}</dd><dd className="mt-1 text-sm text-muted-foreground">{nextEdition.consideration}</dd></div>
