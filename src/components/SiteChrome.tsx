@@ -1,10 +1,11 @@
 import { SOCIAL_LINKS } from "@/lib/links";
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ArrowUpRight, ArrowUp, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 import type { ComponentType } from "react";
 import logo from "@/assets/vx-logo.png.asset.json";
 import { pillars } from "@/lib/pillars";
+import { CONTACT_EMAIL, nextEdition } from "@/lib/platform";
 import { MeaningLine } from "@/components/MeaningLine";
 import { Button } from "@/components/ui/button";
 
@@ -23,6 +24,7 @@ export function VXWatermark({ className = "" }: { className?: string }) {
 }
 
 export function SiteHeader() {
+  const isHome = useRouterState({ select: state => state.location.pathname === "/" });
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -42,10 +44,10 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-background/95 backdrop-blur transition-transform duration-500 ease-out ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
+      className={`${isHome ? `vx-home-header ${scrolled || open ? "is-scrolled" : ""}` : "sticky top-0 bg-background/95 backdrop-blur"} z-50 transition-transform duration-300 ease-out ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_1px_0_var(--border)]" : ""}`}
     >
       <div
-        className={`mx-auto flex max-w-7xl items-center gap-x-5 px-6 transition-all duration-500 ease-out ${scrolled ? "min-h-14 py-2" : "min-h-16 py-3 lg:min-h-20"}`}
+        className={`mx-auto flex max-w-7xl items-center gap-x-5 px-6 transition-all duration-300 ease-out ${scrolled ? "min-h-14 py-2" : "min-h-16 py-3 lg:min-h-20"} ${isHome ? "vx-home-nav-inner" : ""}`}
       >
         <Link
           to="/"
@@ -74,6 +76,14 @@ export function SiteHeader() {
           aria-label="Main navigation"
           className="ml-auto hidden items-center gap-0.5 xl:flex"
         >
+          {isHome ? <div className="vx-home-primary-nav">
+            <Link to="/" hash="vx-programme">Programme</Link>
+            <Link to="/" hash="vx-voices">Speakers</Link>
+            <Link to="/highlights">Highlights</Link>
+            <Link to="/insights">Insights</Link>
+            <Link to="/about">About</Link>
+            <Link to="/team">Team</Link>
+          </div> : <>
           {nav.map((n) => (
             <Link
               key={n.slug}
@@ -104,11 +114,12 @@ export function SiteHeader() {
           </Link>
           <Link to="/highlights" className="px-2 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-accent" }}>Highlights</Link>
           <Link to="/insights" className="px-2 py-2 text-[0.92rem] font-medium text-foreground/75 hover:text-foreground" activeProps={{ className: "!text-accent" }}>Insights</Link>
+          </>}
         </nav>
         <div className="ml-auto flex items-center gap-3 xl:ml-0 xl:border-l xl:border-border xl:pl-4">
           <Button asChild className="hidden rounded-sm sm:inline-flex">
             <Link to="/partners">
-              Partner with us <ArrowUpRight className="h-4 w-4" />
+              Partner with VX {!isHome && <ArrowUpRight className="h-4 w-4" />}
             </Link>
           </Button>
           <button
@@ -213,130 +224,76 @@ const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
 };
 
 const footerCols = [
-  { n: "01", label: "Pillars", links: pillars.map((p) => ({ label: p.name, slug: p.slug })) },
+  { label: "Explore", links: pillars.map((p) => ({ label: p.name, slug: p.slug })) },
   {
-    n: "02",
-    label: "Organisation",
+    label: "VX International",
     links: [
       { label: "About VX", to: "/about" },
       { label: "Our team", to: "/team" },
       { label: "Conference highlights", to: "/highlights" },
       { label: "Insights", to: "/insights" },
-      { label: "Disclaimer & legal notice", to: "/disclaimer" },
     ],
   },
-  { n: "03", label: "Get involved", links: [{ label: "Partner with VX", to: "/partners" }] },
 ] as const;
 
 export function SiteFooter() {
+  const returnTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   return (
-    <footer className="overflow-hidden bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-[1fr_22rem] md:items-end md:py-24">
-        <h2 className="font-display-hero text-5xl md:text-7xl">
-          Where ideas <span className="text-accent">meet the world.</span>
-        </h2>
-        <div className="md:border-l md:border-ink-foreground/15 md:pl-8">
-          <Link
-            to="/partners"
-            className="inline-flex items-center gap-2 font-medium hover:text-accent"
-          >
-            Start a conversation <ArrowUpRight className="h-4 w-4" />
-          </Link>
-          <p className="mt-4 text-sm leading-relaxed text-ink-foreground/60">
-            Speaking, exhibiting, sponsorship and media partnerships for our summits and
-            conferences.
-          </p>
-        </div>
-      </div>
-
-      <div className="border-t border-ink-foreground/10">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <img src={logo.url} alt="VX" className="h-14 w-auto" />
-            <MeaningLine
-              className="mt-6 text-base md:text-lg"
-              neutral="text-ink-foreground"
-              dot="text-ink-foreground/30"
-            />
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/85">
-              Independent perspectives. Practical innovation. Lasting connections.
-            </p>
-            <nav aria-label="VX social pages" className="mt-6 flex flex-wrap gap-2">
-              {SOCIAL_LINKS.map((social) => {
-                const Icon = socialIcons[social.name];
-                return (
-                  <Button
-                    asChild
-                    key={social.name}
-                    variant="outline"
-                    size="sm"
-                    className="bg-transparent text-ink-foreground"
-                  >
-                    <a href={social.url} target="_blank" rel="noopener noreferrer">
-                      {Icon && <Icon />} {social.name}
-                    </a>
-                  </Button>
-                );
-              })}
-            </nav>
+    <footer data-vx-cinematic className="vx-refined-footer">
+      <div className="vx-end-wrap">
+        <div className="vx-footer-masthead">
+          <div className="vx-footer-brand">
+            <Link to="/" aria-label="VX International home" className="vx-footer-logo"><img src={logo.url} alt="VX" width={180} height={69} loading="lazy"/></Link>
+            <div>
+              <p className="vx-footer-brand-name">VX International</p>
+              <p className="vx-footer-brand-subtitle">Tech Conferences &amp; Business Summits</p>
+            </div>
           </div>
-          {footerCols.map((c, i) => (
-            <div key={c.n} className={`md:col-span-2 ${i === 0 ? "md:col-start-7" : ""}`}>
-              <p className="mb-6 font-mono text-[0.7rem] uppercase text-accent">
-                {c.n} · {c.label}
-              </p>
-              <ul className="space-y-3 text-sm">
-                {c.links.map((l) => (
+          <div className="vx-footer-edition">
+            <div><p>Next summit</p><strong>{nextEdition.name}</strong><span>Date and location to be announced</span></div>
+            <Link to="/partners" className="vx-footer-primary">Partner with VX</Link>
+          </div>
+        </div>
+        <div className="vx-footer-main">
+          <div className="vx-footer-purpose">
+            <p className="vx-footer-statement">Ideas that move<br/>the world.</p>
+            <MeaningLine compact className="vx-footer-meaning" neutral="vx-footer-neutral" dot="vx-footer-dot" />
+            <p className="vx-footer-description">Independent perspectives. Practical innovation. Lasting connections.</p>
+            <p className="vx-footer-outreach">The United Kingdom, Africa, Asia and beyond</p>
+          </div>
+          {footerCols.map(c => (
+            <nav key={c.label} aria-label={c.label} className="vx-footer-column">
+              <h2>{c.label}</h2>
+              <ul>
+                {c.links.map(l => (
                   <li key={l.label}>
-                    {"slug" in l ? (
-                      <Link
-                        to="/pillars/$slug"
-                        params={{ slug: l.slug }}
-                        className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
-                      >
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <Link
-                        to={l.to}
-                        className="text-ink-foreground/80 transition-colors hover:text-ink-foreground"
-                      >
-                        {l.label}
-                      </Link>
-                    )}
+                    {"slug" in l ? <Link to="/pillars/$slug" params={{slug:l.slug}}>{l.label}</Link> : <Link to={l.to}>{l.label}</Link>}
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
-        </div>
-        <div
-          aria-hidden
-          className="relative mx-auto h-[18vw] max-h-[260px] min-h-[120px] max-w-7xl overflow-hidden"
-        >
-          <VXWatermark className="vx-watermark-sink absolute bottom-0 left-1/2 h-[150%] w-auto -translate-x-1/2 translate-y-[14%]" />
-        </div>
-      </div>
-
-      <div className="border-t border-ink-foreground/10">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3">
-          <div>
-            <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">Next summit</p>
-            <p className="mt-3">VX 2027</p>
-            <p className="mt-1 text-ink-foreground/55">Date and location to be announced</p>
+          <div className="vx-footer-column">
+            <h2>Get involved</h2>
+            <ul>
+              <li><Link to="/partners">Sponsorship &amp; exhibition</Link></li>
+              <li><Link to="/partners">Speaking opportunities</Link></li>
+              <li><Link to="/partners" hash="academic-collaboration">Research collaboration</Link></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+            </ul>
+            <nav className="vx-footer-social" aria-label="VX social pages">
+              {SOCIAL_LINKS.map(s => {
+                const Icon = socialIcons[s.name];
+                return <a href={s.url} target="_blank" rel="noopener noreferrer" key={s.name} aria-label={s.name} title={s.name}>{Icon && <Icon className="h-[17px] w-[17px]"/>}</a>;
+              })}
+            </nav>
           </div>
+        </div>
+        <div className="vx-footer-base">
+          <p>© {new Date().getFullYear()} VX Summits &amp; Conferences. All rights reserved.</p>
           <div>
-            <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">
-              Global outreach
-            </p>
-            <p className="mt-3">The United Kingdom, Africa, Asia and beyond</p>
-          </div>
-          <div className="md:text-right">
-            <p className="font-mono text-[0.68rem] uppercase text-ink-foreground/45">
-              © {new Date().getFullYear()}
-            </p>
-            <p className="mt-3">VX Summits &amp; Conferences</p>
-            <p className="mt-1 text-ink-foreground/55">All rights reserved.</p>
+            <Link to="/disclaimer">Disclaimer &amp; legal notice</Link>
+            <button onClick={returnTop} type="button">Back to top <ArrowUp size={16} aria-hidden/></button>
           </div>
         </div>
       </div>

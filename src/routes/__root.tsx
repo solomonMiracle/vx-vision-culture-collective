@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { PartnerStrip } from "../components/PartnerStrip";
-import { ConferenceAssistant } from "../components/ConferenceAssistant";
+import { VXScrollMotion } from "../components/VXScrollMotion";
 import { SOCIAL_LINKS } from "@/lib/links";
 import { CONTACT_EMAIL } from "@/lib/platform";
 
@@ -139,12 +139,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon-48.png", type: "image/png", sizes: "48x48" },
       { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap",
-      },
+      { rel: "preload", href: "/fonts/DMSans_700Bold.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/DMSans_400Regular.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
@@ -177,9 +173,9 @@ function RootComponent() {
       <main>
         <Outlet />
       </main>
-      <SiteFooter />
       <PartnerStrip />
-      <ConferenceAssistant />
+      <SiteFooter />
+      <VXScrollMotion />
     </QueryClientProvider>
   );
 }

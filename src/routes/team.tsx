@@ -1,3 +1,4 @@
+import { VXInteriorHero } from "@/components/VXInteriorHero";
 import vxLogo from "@/assets/vx-logo.png.asset.json";
 import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -27,21 +28,22 @@ function Team() {
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-6 pb-12 pt-24">
+<VXInteriorHero image="/vx-editions/414491.webp" credit="ASSET recognition · VX editorial backdrop" variant="vx-team-cinema">
         <p className="eyebrow mb-4 text-primary animate-rise">The people behind VX</p>
         <h1 className="animate-rise font-display-hero max-w-4xl text-5xl md:text-7xl">Meet the <span className="serif-accent text-accent">team.</span></h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">From leadership and global relations to publicity, tech and events, these are the people who make every VX summit happen.</p>
-      </section>
+      </VXInteriorHero>
+      <section className="vx-ink-scene"><div className="vx-wrap vx-intro-split"><div><p className="vx-editorial-kicker">Leadership and community</p><h2>People make<br/>the difference.</h2><p className="mt-5 text-lg">Explore the VX teams and individual profiles.</p></div><div><nav className="vx-team-directory" aria-label="Team departments">{groups.map((g,i)=><a href={`#team-${i}`} key={g.title}>{g.title}<span aria-hidden>↗</span></a>)}</nav></div></div></section>
       {groups.map((g, groupIndex) => {
         const accent = teamAccent[g.title] ?? { text: "text-accent", hoverBorder: "hover:[&_.editorial-card]:border-accent" };
         return (
-        <section key={g.title} className="mx-auto max-w-7xl px-6 py-12">
+        <section key={g.title} id={`team-${groupIndex}`} className="mx-auto max-w-7xl px-6 py-12">
           <SectionHeading number={`0${groupIndex + 1}`} label="VX team" title={g.title} numberClass={accent.text} />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {g.members.map((m, i) => {
+          <div className={g.title === "Leadership" ? "vx-team-grid vx-team-leadership" : "vx-team-grid"}>
+            {g.members.map((m) => {
               const isLeadership = g.title === "Leadership";
               const card = (
-                <article className="editorial-card flex h-full flex-col overflow-hidden">
+                <article className="vx-team-person flex h-full flex-col overflow-hidden">
                   {m.photo ? (
                     <div className="portrait-frame relative aspect-[4/5] w-full overflow-hidden">
                       <img
@@ -55,9 +57,7 @@ function Team() {
                           <img src={vxLogo.url} alt="" aria-hidden className="h-5 w-auto" />
                         </span>
                       )}
-                      <span className="absolute right-3 top-3 rounded-full bg-background/70 px-2 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
-                        0{i + 1}
-                      </span>
+                      
                     </div>
                   ) : (
                     <div className={`flex h-28 w-full items-center justify-between border-b border-border px-6 pb-6 pt-6 text-4xl font-medium ${accent.text}`}>
@@ -66,10 +66,10 @@ function Team() {
                       ) : (
                         initials(m.role)
                       )}
-                      <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                      
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-6">
+                  <div className="vx-team-description flex flex-1 flex-col">
                     <p className="text-lg font-semibold">{m.role}</p>
                     {m.name && m.name !== "Member Name" && (
                       <p className={`mt-1 text-sm ${accent.text}`}>{m.name}</p>

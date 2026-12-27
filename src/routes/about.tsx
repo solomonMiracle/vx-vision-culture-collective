@@ -1,10 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { SectionHeading } from "@/components/SectionHeading";
-import panelPhoto from "@/assets/photos/conference_audience.jpg.asset.json";
-import { VXWatermark } from "@/components/SiteChrome";
-import { AlliancePartnership } from "@/components/AlliancePartnership";
+import { VXInteriorHero } from "@/components/VXInteriorHero";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { VXAboutJourney } from "@/components/VXAboutJourney";
+import { conferenceHighlights } from "@/lib/highlights";
+import { presentedPhoto } from "@/lib/presentation-photos";
+import { pillars } from "@/lib/pillars";
+import { ArrowRight } from "lucide-react";
 
-const panel = panelPhoto.url;
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -33,52 +34,14 @@ const values = [
 ];
 
 function About() {
-  return (
-    <>
-      <section className="relative isolate overflow-hidden border-b border-border bg-ink">
-        <VXWatermark className="absolute right-0 top-0 -z-10 h-[36rem] w-auto translate-x-1/3 opacity-10" />
-        <div aria-hidden className="absolute -right-24 top-0 -z-10 h-[36rem] w-48 rotate-[30deg] border-x border-primary/30 bg-primary/5" />
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24">
-        <p className="eyebrow mb-5 text-primary">Our vision</p>
-        <h1 className="font-display-hero max-w-5xl text-5xl sm:text-7xl">
-          A global institution for <span className="serif-accent text-primary">bold ideas.</span>
-        </h1>
-        <p className="mt-6 text-lg text-muted-foreground">
-          VX stands for <span className="meaning-word text-foreground">Vision</span>,{" "}
-          <span className="meaning-word text-accent">Experience</span>,{" "}
-          <span className="meaning-word text-foreground">Expectation</span> and{" "}
-          <span className="meaning-word text-primary">Expression</span>.
-        </p>
-        <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-          Our vision is a globally recognised platform where research, enterprise and creative practice meet.
-          We connect communities across Africa, the United Kingdom and beyond.
-        </p>
-        </div>
-      </section>
-      <div className="mx-auto max-w-7xl px-6 py-12">
-        <img src={panel} alt="Conference audience in a professional event setting" className="aspect-[16/9] w-full rounded-sm object-cover" />
-      </div>
-      <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-7xl px-6 py-20">
-          <SectionHeading number="01" label="Our principles" title={<>What we <span className="text-accent">stand for.</span></>} />
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((v, i) => (
-              <li key={v} className="editorial-card min-h-40 p-7">
-                <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                <p className="mt-8 text-lg font-semibold">{v}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <SectionHeading number="02" label="Our impact" title={<>Ideas into <span className="text-accent">opportunity.</span></>} />
-        <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-          Through demonstrations, knowledge exchange and partnerships, our events help turn emerging ideas into
-          practical solutions across technology, business, innovation, art and culture, and fashion.
-        </p>
-      </section>
-      <AlliancePartnership />
-    </>
-  );
+  return <div className="vx-editorial-route">
+    <VXInteriorHero image={presentedPhoto(conferenceHighlights.find(p=>p.id==="miracle-keynote-trust")!)} credit="Manchester 2026 · VX editorial backdrop" variant="vx-about-cinema">
+      <p className="eyebrow text-accent">About VX International</p><h1 className="font-display-hero text-5xl sm:text-7xl">Ideas without<br/><span className="text-accent">borders.</span></h1><p className="mt-6 max-w-xl text-lg">An international stage where research, enterprise and creativity meet.</p><nav className="vx-editorial-hero-links" aria-label="About sections"><a href="#our-purpose">Our purpose <ArrowRight size={17}/></a><a href="#our-programme">Our programme</a></nav>
+    </VXInteriorHero>
+    <section className="vx-paper-scene" id="our-purpose"><div className="vx-wrap vx-intro-split"><h2>One vision.<br/>Many worlds.</h2><div><p className="vx-lead-copy">Our vision is a globally recognised platform where research, enterprise and creative practice meet.</p><p>VX connects communities across Africa, the United Kingdom and beyond through conferences, exhibitions and business summits. We bring people together to exchange knowledge, demonstrate ideas and explore collaborations.</p></div></div></section>
+    <VXAboutJourney/>
+    <section className="vx-paper-scene" id="our-programme"><div className="vx-wrap"><header className="vx-editorial-head"><h2>Five pillars.<br/>One international stage.</h2><p>Distinct disciplines, brought together by a shared pursuit of possibility.</p></header><div className="vx-about-pillars">{pillars.map(p=><Link key={p.slug} to="/pillars/$slug" params={{slug:p.slug}}><img src={p.image} alt="" loading="lazy"/><div><h3>{p.name}</h3><p>{p.tagline}</p></div><ArrowRight size={20}/></Link>)}</div></div></section>
+    <section className="vx-ink-scene"><div className="vx-wrap vx-intro-split"><div><p className="vx-editorial-kicker">Our principles</p><h2>What we<br/>stand for.</h2></div><ul className="vx-principles">{values.map(v=><li key={v}>{v}</li>)}</ul></div></section>
+    <section className="vx-paper-scene"><div className="vx-wrap vx-intro-split vx-about-impact"><div><p className="vx-editorial-kicker">Our impact</p><h2>Ideas into<br/>opportunity.</h2></div><div><p className="vx-lead-copy">A place for knowledge, collaboration and action.</p><p>Through demonstrations, knowledge exchange and partnerships, our events connect emerging ideas with practical opportunities across technology, enterprise and the creative industries.</p><div className="vx-about-impact-links"><Link to="/highlights" className="vx-editorial-link">Explore the highlights <ArrowRight size={18}/></Link><Link to="/partners" className="vx-editorial-link">Work with VX <ArrowRight size={18}/></Link></div></div></div></section>
+  </div>;
 }

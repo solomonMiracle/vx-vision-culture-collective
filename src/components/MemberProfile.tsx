@@ -2,20 +2,23 @@ import { Link } from "@tanstack/react-router";
 import type { Member } from "@/lib/team";
 
 export function MemberProfile({ member }: { member: Member }) {
- return <section className="mx-auto max-w-7xl px-6 py-20">
- <Link to="/team" className="text-sm text-accent">← VX team</Link>
- <p className="eyebrow mt-8 text-primary">VX {member.role}</p>
- <h1 className="mt-3 max-w-4xl font-display-hero text-4xl sm:text-5xl">{member.name}</h1>
- {member.note && <p className="mt-4 max-w-3xl text-accent">{member.note}</p>}
-        <div className="grid gap-8 p-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
-          {member.photo && (
-            <div className="portrait-frame relative aspect-[4/5] w-full max-w-[240px] overflow-hidden self-start border border-border">
-              <img src={member.photo} alt={member.name} className="h-full w-full object-cover object-top" />
-            </div>
-          )}
+ return <>
+ <section className="vx-profile-hero">
+   <div className="vx-wrap vx-profile-layout">
+     <div className="vx-profile-copy">
+       <Link to="/team" className="vx-text-link">← VX team</Link>
+       <p className="vx-live-kicker mt-8">VX {member.role}</p>
+       <h1>{member.name}</h1>
+       {member.note && <p className="vx-profile-note">{member.note}</p>}
+     </div>
+     {member.photo && <div className="vx-profile-portrait"><img src={member.photo} alt={member.name} fetchPriority="high" /></div>}
+   </div>
+ </section>
+ <section className="vx-profile-bio"><div className="vx-wrap vx-profile-content">
+   <header><p className="vx-editorial-kicker">VX leadership &amp; team</p><h2>Biography.</h2></header>
           <div>
             {member.bio?.map((p) => (
-              <p key={p} className="mb-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
+              <p key={p} className="mb-5 text-base leading-relaxed text-muted-foreground">{p}</p>
             ))}
             {member.roles && (
               <div className="mt-6 border-t border-border pt-4">
@@ -61,5 +64,5 @@ export function MemberProfile({ member }: { member: Member }) {
             )}
           </div>
         </div>
- </section>;
+ </section></>;
 }

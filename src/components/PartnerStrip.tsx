@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { Pause, Play } from "lucide-react";
 import tisg from "@/assets/partner_tisg.png.asset.json";
 import vizionminds from "@/assets/partner_vizionminds.png.asset.json";
 import mmu from "@/assets/partner_mmu.png.asset.json";
@@ -6,82 +8,126 @@ import joshmetro from "@/assets/partner-joshmetro.jpg.asset.json";
 import tochbliz from "@/assets/partner-tochbliz.jpg.asset.json";
 import { alliancePartner, assetCouncilPartner, technologyPartners, culturalPartner } from "@/lib/platform";
 
-const partners = [
-  {
-    src: tisg.url,
-    alt: "TISG, Sustainable Integrated Sensing and Communication",
-  },
-  {
-    src: vizionminds.url,
-    alt: "VizionMinds Technology",
-  },
-  {
-    src: mmu.url,
-    alt: "Manchester Metropolitan University",
-  },
-  {
-    src: joshmetro.url,
-    alt: "JoshMetro Ltd",
-  },
-  {
-    src: tochbliz.url,
-    alt: "Tochbliz Technologies Ltd",
-  },
+type PartnerMark = { name: string; src?: string; designation?: string; url?: string };
+
+/* Use the original marks where we have them; text names are intentional when no verified logo is supplied. */
+const partners: PartnerMark[] = [
+  { name: alliancePartner.name, src: alliancePartner.logo, designation: alliancePartner.designation, url: alliancePartner.url },
+  { name: assetCouncilPartner.name, src: assetCouncilPartner.logo, designation: assetCouncilPartner.designation, url: assetCouncilPartner.url },
+  { name: "TISG", src: tisg.url },
+  { name: "VizionMinds Technology", src: vizionminds.url },
+  { name: "Manchester Metropolitan University", src: mmu.url },
+  ...technologyPartners.map(p => ({ name: p.name, url: p.url })),
+  { name: "JoshMetro Ltd", src: joshmetro.url },
+  { name: "Tochbliz Technologies Ltd", src: tochbliz.url },
+  { name: culturalPartner.name, designation: culturalPartner.designation, url: culturalPartner.url },
 ];
 
-/** Repeated so the strip can flow without ever showing an empty end. */
-const COPIES = 4;
-
-/** Partner and sponsor marks, flowing below the footer on every page. */
-export function PartnerStrip() {
+function PartnerMarkContent({ partner }: { partner: PartnerMark }) {
   return (
-    <section className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 pb-9 pt-14 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="eyebrow text-muted-foreground">Partners &amp; sponsors</p>
-          <p className="mt-3 max-w-md text-sm text-foreground/60">
-            Organisations that work with VX to bring our summits to the world.
-          </p>
-        </div>
-        <Link
-          to="/partners"
-          className="shrink-0 text-sm font-medium text-primary transition-opacity hover:opacity-80"
-        >
-          Become a partner
-        </Link>
-      </div>
+    <>
+      {partner.src ? <img src={partner.src} alt={partner.name} loading="lazy" decoding="async" /> : <span className="vx-partner-wordmark">{partner.name}</span>}
+      {partner.designation && partner.src && <span className="vx-partner-name" aria-hidden="true">{partner.name}</span>}
+      {partner.designation && <span className="vx-partner-role">{partner.designation}</span>}
+    </>
+  );
+}
 
-      <a href={alliancePartner.url} target="_blank" rel="noopener noreferrer" className="mx-auto mb-9 flex w-fit max-w-full flex-col items-center gap-3 px-6 text-center transition-opacity hover:opacity-80 sm:flex-row sm:text-left">
-        <img src={alliancePartner.logo} alt="ASSET Vizion Alliance emblem" width={1160} height={320} loading="lazy" className="h-auto w-52 object-contain" />
-        <span><span className="block font-display-x text-lg">{alliancePartner.name}</span><span className="mt-1 block text-xs text-muted-foreground">{alliancePartner.designation}</span></span>
-      </a>
-      <a href={assetCouncilPartner.url} target="_blank" rel="noopener noreferrer" className="mx-auto mb-9 flex w-fit max-w-full flex-col items-center gap-3 px-6 text-center transition-opacity hover:opacity-80 sm:flex-row sm:text-left">
-        <img src={assetCouncilPartner.logo} alt="ASSET Council logo" width={600} height={150} loading="lazy" className="h-auto w-52 object-contain" />
-        <span><span className="block font-display-x text-lg">{assetCouncilPartner.name}</span><span className="mt-1 block text-xs text-muted-foreground">{assetCouncilPartner.designation}</span></span>
-      </a>
-      <div className="mx-auto mb-9 flex max-w-7xl flex-wrap justify-center gap-x-10 gap-y-4 px-6">
-        {technologyPartners.map((partner) => (
-          <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" className="font-display-x text-lg transition-opacity hover:opacity-80">{partner.name}</a>
-        ))}
+/** One continuous, real horizontal scroll. The second sequence provides a seamless wrap;
+ * the original sequence is the only one in the accessibility tree and keyboard tab order. */
+export function PartnerStrip() {
+  const viewport = useRef<HTMLDivElement>(null);
+  const sequence = useRef<HTMLUListElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [interaction, setInteraction] = useState(false);
+  const pointerInside = useRef(false);
+  const focusInside = useRef(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlaying(!motion.matches);
+    const change = () => setPlaying(!motion.matches);
+    motion.addEventListener("change", change);
+    return () => motion.removeEventListener("change", change);
+  }, []);
+
+  useEffect(() => {
+    const el = viewport.current, run = sequence.current;
+    if (!el || !run || !playing || interaction) return;
+    let visible = true, frame = 0, last = 0, fraction = 0;
+    let period = run.offsetWidth;
+    const resize = () => { period = run.offsetWidth; };
+    let resizeObserver: ResizeObserver | undefined;
+    if ("ResizeObserver" in window) { resizeObserver = new ResizeObserver(resize); resizeObserver.observe(run); }
+    window.addEventListener("resize", resize, { passive: true });
+    const tick = (now: number) => {
+      frame = 0;
+      if (!visible || document.hidden) { last = 0; return; }
+      if (last && period > 0) {
+        fraction += Math.min(now - last, 50) * .052;
+        const dx = Math.floor(fraction);
+        if (dx > 0) {
+          fraction -= dx;
+          const next = el.scrollLeft + dx;
+          el.scrollLeft = next >= period ? next - period : next;
+        }
+      }
+      last = now;
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => { if (!frame && visible && !document.hidden) { last = 0; frame = requestAnimationFrame(tick); } };
+    const stop = () => { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; };
+    let observer: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; if (visible) start(); else stop(); }, { threshold: .01 });
+      observer.observe(el);
+    }
+    const onVisibility = () => { if (document.hidden) stop(); else start(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    start();
+    return () => {
+      stop(); observer?.disconnect(); resizeObserver?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("resize", resize);
+    };
+  }, [playing, interaction]);
+
+  const updateInteraction = () => setInteraction(pointerInside.current || focusInside.current);
+  return (
+    <section data-vx-partners data-vx-cinematic className="vx-partner-carousel" aria-labelledby="vx-partner-heading">
+      <div className="vx-partner-heading vx-end-wrap">
+        <div>
+          <h2 id="vx-partner-heading">Partners &amp; sponsors</h2>
+          <p>Organisations that work with VX to bring our summits to the world.</p>
+        </div>
+        <div className="vx-partner-actions">
+          <Link to="/partners">Become a partner</Link>
+          <button type="button" onClick={() => setPlaying(p => !p)} aria-label={playing ? "Pause partner carousel" : "Play partner carousel"}>
+            {playing ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}
+          </button>
+        </div>
       </div>
-      <div className="vx-marquee-mask pb-14">
-        <a href={culturalPartner.url} target="_blank" rel="noopener noreferrer" className="mx-auto mb-9 block w-fit max-w-full px-6 text-center text-sm transition-opacity hover:opacity-80">
-          <span className="block text-xs text-muted-foreground">{culturalPartner.designation}</span>
-          <span className="mt-2 block font-display-x text-lg">{culturalPartner.name}</span>
-        </a>
-        <div className="vx-marquee-track items-center">
-          {Array.from({ length: COPIES }).map((_, copy) =>
-            partners.map((p) => (
-              <img
-                key={`${copy}-${p.alt}`}
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                aria-hidden={copy > 0}
-                className="mr-14 h-12 w-52 shrink-0 object-contain opacity-90 transition-opacity duration-300 hover:opacity-100 md:h-16 md:w-60"
-              />
-            )),
-          )}
+      <div className="vx-partner-viewport" ref={viewport} tabIndex={0} aria-label="Partner and sponsor carousel"
+        onPointerEnter={e => { if (e.pointerType !== "touch") { pointerInside.current = true; updateInteraction(); } }}
+        onPointerLeave={() => { pointerInside.current = false; updateInteraction(); }}
+        onFocus={() => { focusInside.current = true; updateInteraction(); }}
+        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) { focusInside.current = false; updateInteraction(); } }}
+        onTouchStart={() => { pointerInside.current = true; updateInteraction(); }}
+        onTouchEnd={() => { pointerInside.current = false; updateInteraction(); }}
+        onTouchCancel={() => { pointerInside.current = false; updateInteraction(); }}
+        onKeyDown={e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 256, behavior: "instant" }); } }}>
+        <div className="vx-partner-track">
+          {[0, 1].map(copy => (
+            <ul key={copy} ref={copy === 0 ? sequence : undefined} className="vx-partner-sequence" aria-hidden={copy === 1 || undefined}>
+              {partners.map(partner => (
+                <li key={partner.name} className="vx-partner-mark">
+                  {partner.url
+                    ? <a href={partner.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined}><PartnerMarkContent partner={partner}/></a>
+                    : <span><PartnerMarkContent partner={partner}/></span>}
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

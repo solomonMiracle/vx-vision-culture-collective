@@ -26,6 +26,16 @@ describe("Opening voice carousel", () => {
     act(() => { vi.advanceTimersByTime(16000); });
     expect(api.scrollNext).toHaveBeenCalledTimes(1);
   });
+  it("the opening variant retains a visible speaker showcase and offers explicit playback controls", () => {
+    render(<VoicesHero opening />);
+    expect(screen.getByRole("heading", { name: "Voices of VX" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Pause speaker rotation" }));
+    act(() => { vi.advanceTimersByTime(16000); });
+    expect(api.scrollNext).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Play speaker rotation" }));
+    act(() => { vi.advanceTimersByTime(8000); });
+    expect(api.scrollNext).toHaveBeenCalledTimes(1);
+  });
   it("manual navigation stops automatic advancement", () => {
     render(<VoicesHero />);
     fireEvent.click(screen.getByRole("button", { name: "Next VX voice" }));

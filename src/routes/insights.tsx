@@ -1,11 +1,12 @@
+import { VXInteriorHero } from "@/components/VXInteriorHero";
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Mic } from "lucide-react";
-import { SectionHeading } from "@/components/SectionHeading";
-import { DispatchCard } from "@/components/DispatchCard";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { conferenceHighlights } from "@/lib/highlights";
 import { Button } from "@/components/ui/button";
 import { getInsightTopics } from "@/lib/insights.functions";
-import { HEADLINES_PER_PILLAR } from "@/lib/insights";
 import { dispatches, vxPodcast, academicCollaboration } from "@/lib/platform";
+import { brandedVoices, presentedPhoto, dispatchPresentedPhoto } from "@/lib/presentation-photos";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/insights")({
@@ -38,75 +39,34 @@ function InsightsError({ reset }: ErrorComponentProps) {
   );
 }
 
+const publisherUrls:Record<string,string> = {tech:"https://www.bbc.com/news/technology",business:"https://www.bbc.com/news/business",innovation:"https://www.technologyreview.com/", "art-culture":"https://www.bbc.com/news/entertainment_and_arts", fashion:"https://www.theguardian.com/fashion"};
+const lead = dispatches.find(d=>d.id==="miracle-agholor")!;
+const editorialDispatches = [lead, ...dispatches.filter(d=>d.id!==lead.id && d.id!=="moses-bankole")];
 function InsightsPage() {
-  const { topics } = Route.useLoaderData();
-  const podcastGuest = dispatches.find((dispatch) => dispatch.id === "moses-bankole");
-  return (
-    <>
-      <section className="border-b border-border bg-ink">
-        <div className="mx-auto max-w-7xl px-6 py-14 md:py-20">
-          <p className="eyebrow text-accent">VX Insights</p>
-          <h1 className="mt-6 max-w-4xl font-display-hero text-5xl sm:text-7xl">What is moving.<br /><span className="text-accent">What it means.</span></h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">The stories shaping our five pillars, refreshed throughout the day, with dispatches from the VX stage.</p>
-          <nav aria-label="Insights sections" className="mt-8 flex flex-wrap gap-5 text-sm font-medium">
-            <a href="#headlines" className="text-accent underline underline-offset-4">Top five by pillar</a>
-            <a href="#dispatches" className="text-accent underline underline-offset-4">VX dispatches</a>
-            <a href="#podcast" className="text-accent underline underline-offset-4">VX podcast</a>
-          </nav>
-        </div>
-      </section>
-
-      <section id="headlines" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:py-24">
-        <SectionHeading number="01" label="Top five by pillar" title={<>Today across <span className="text-accent">our pillars.</span></>} description="Headlines link to the original publishers and update automatically. They are not written or endorsed by VX." />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {topics.map((topic, index) => (
-            <section key={topic.slug} aria-labelledby={`topic-${topic.slug}`} className={`editorial-card p-6 ${index === 0 ? "lg:col-span-2" : ""}`}>
-              <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
-                <h2 id={`topic-${topic.slug}`} className="font-display-x text-2xl">{topic.pillar}</h2>
-                <span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">Top {HEADLINES_PER_PILLAR}</span>
-              </div>
-              {topic.items.length > 0 ? (
-                <ol className="divide-y divide-border">
-                  {topic.items.map((item, position) => (
-                    <li key={item.link}>
-                      <a href={item.link} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[1.75rem_minmax(0,1fr)_auto] gap-3 py-4 transition-colors hover:text-accent">
-                        <span className="font-mono text-xs text-primary">{String(position + 1).padStart(2, "0")}</span>
-                        <span className="min-w-0"><span className="block leading-snug">{item.title}</span>{item.published && <span className="mt-1 block text-xs text-muted-foreground">{item.published}</span>}</span>
-                        <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground group-hover:text-accent" aria-hidden />
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="py-6 text-sm text-muted-foreground">Headlines are unavailable right now. Please check back shortly.</p>
-              )}
-              <p className="border-t border-border pt-4 text-xs text-muted-foreground">Source: {topic.source}</p>
-            </section>
-          ))}
-        </div>
-      </section>
-
-      <section id="dispatches" className="scroll-mt-24 border-y border-border bg-ink py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading number="02" label="VX dispatches" title={<>From the <span className="text-accent">VX stage.</span></>} description="Contributions to the VX International Tech Conference UK, and what follows." />
-          <div className="grid gap-5 md:grid-cols-2">
-            {dispatches.map((dispatch, index) => <DispatchCard key={dispatch.id} dispatch={dispatch} issue={index + 1} />)}
-          </div>
-        </div>
-      </section>
-
-      <section id="podcast" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:py-24">
-        <SectionHeading number="03" label="VX podcast" title={<>Conversations, <span className="text-accent">coming soon.</span></>} />
-        <div className="editorial-card grid items-center gap-6 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-8">
-          <span className="flex h-14 w-14 items-center justify-center bg-primary text-primary-foreground"><Mic className="h-6 w-6" aria-hidden /></span>
-          <div>
-            <p className="text-lg leading-relaxed">{vxPodcast.description}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{vxPodcast.release}{podcastGuest && <> {podcastGuest.name}, an {podcastGuest.role}, will be among the first guests.</>}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{academicCollaboration.publication}</p>
-            <Link to="/partners" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Propose a guest or topic <ArrowRight className="h-4 w-4" /></Link>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+ const {topics}=Route.useLoaderData();
+ const [storyId,setStoryId]=useState<string>(lead.id);
+ const storyLead=useRef<HTMLElement>(null);
+ const [topicId,setTopicId]=useState("tech");
+ const story=dispatches.find(d=>d.id===storyId)??lead;
+ const topic=topics.find(t=>t.slug===topicId)??topics[0]!;
+ const guest=dispatches.find(d=>d.id==="moses-bankole")!;
+ return <div className="vx-editorial-route">
+  <VXInteriorHero image={presentedPhoto(conferenceHighlights.find(p=>p.id==="P1066867")!)} credit="Manchester 2026 · VX editorial backdrop" variant="vx-insights-cinema">
+   <p className="eyebrow text-accent">VX Insights</p><h1 className="font-display-hero text-5xl sm:text-7xl">Ideas worth<br/><span className="text-accent">exploring.</span></h1><p className="mt-6 max-w-xl text-lg">Perspectives from the VX stage, stories across our five pillars, and conversations that continue beyond the conference.</p><nav className="vx-editorial-hero-links" aria-label="Insights sections"><a href="#dispatches">Read the latest dispatches <ArrowRight size={17}/></a><a href="#headlines">Headlines</a><a href="#podcast">Podcast</a></nav>
+  </VXInteriorHero>
+  <section className="vx-paper-scene" id="dispatches"><div className="vx-wrap">
+   <header className="vx-editorial-head"><div><p className="vx-editorial-kicker">VX Dispatch</p><h2>From the stage.</h2></div><p>New perspectives from Manchester and the conversations that follow.</p></header>
+   <article className="vx-news-lead" ref={storyLead} aria-live="polite" tabIndex={-1}>
+     <figure className={`vx-news-lead-image ${story.id==="miracle-agholor"||story.id==="oluchi-imoh"?"is-event":"is-portrait"}`}><img src={dispatchPresentedPhoto(story)} alt={story.name} loading="lazy"/><figcaption>{dispatchPresentedPhoto(story)!==story.photo?"VX editorial backdrop":"Original VX photograph"}</figcaption></figure>
+     <div className="vx-news-lead-copy"><p className="vx-editorial-kicker">{story.tag} · {story.edition}</p><h3>{story.headline}</h3><p>{story.body}</p><p className="vx-news-byline">{story.name}<br/><span>{story.role}</span></p><Link to="/highlights" className="vx-editorial-link">Explore conference highlights <ArrowRight size={18}/></Link></div>
+   </article>
+   <div className="vx-news-cards" aria-label="Browse VX stories">{editorialDispatches.map(d=><button type="button" key={d.id} aria-pressed={storyId===d.id} onClick={()=>{setStoryId(d.id);storyLead.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});storyLead.current?.focus({preventScroll:true});}}><p>{d.tag} · {d.edition}</p><strong>{d.headline}</strong><span>{d.name}<ArrowRight size={17}/></span></button>)}</div>
+  </div></section>
+  <section className="vx-ink-scene" id="headlines"><div className="vx-wrap">
+    <header className="vx-editorial-head"><div><p className="vx-editorial-kicker">Across our five pillars</p><h2>The world<br/>in motion.</h2></div><p>Headlines from original publishers, refreshed through the VX news feed. These are not written or endorsed by VX.</p></header>
+    <nav className="vx-editorial-tabs" aria-label="Choose headline topic">{topics.map(t=><button key={t.slug} type="button" aria-pressed={topicId===t.slug} onClick={()=>setTopicId(t.slug)}>{t.pillar}</button>)}</nav>
+    <div className="vx-headlines-editorial" key={topic.slug}><div><p className="vx-editorial-kicker">Original publisher</p><h3>{topic.pillar}</h3><p>{topic.source}</p><a className="vx-editorial-link" href={publisherUrls[topic.slug]} target="_blank" rel="noopener noreferrer">Visit {topic.source} <ArrowUpRight size={18}/></a></div><div aria-live="polite">{topic.items.length>0?<ol className="vx-headline-list">{topic.items.map(item=><li key={item.link}><a href={item.link} target="_blank" rel="noopener noreferrer"><span>{item.title}{item.published&&<small>{item.published}</small>}</span><ArrowUpRight size={20}/></a></li>)}</ol>:<div className="vx-news-feed-note"><h4>Read the latest coverage</h4><p>Headlines are temporarily unavailable. Read the original publisher directly.</p><a href={publisherUrls[topic.slug]} target="_blank" rel="noopener noreferrer" className="vx-editorial-link">Read the news <ArrowUpRight size={17}/></a></div>}</div></div>
+  </div></section>
+  <section className="vx-paper-scene" id="podcast"><div className="vx-wrap vx-feature-split"><figure className="vx-podcast-photo"><img src={brandedVoices[guest.name]??guest.photo} alt={guest.name} loading="lazy"/><figcaption>Future podcast guest · Dr. Moses Bankole · VX editorial portrait</figcaption></figure><div><p className="vx-editorial-kicker">VX Podcast · In preparation</p><h2>Keep the<br/>conversation going.</h2><p>{vxPodcast.description}</p><p>{vxPodcast.release} {guest.name}, an {guest.role}, will be among the first guests.</p><p>{academicCollaboration.publication}</p><Link to="/partners" className="vx-editorial-link">Propose a guest or topic <ArrowRight size={18}/></Link></div></div></section>
+ </div>;
 }

@@ -1,8 +1,8 @@
-import techPhoto from "@/assets/photos/robotics-demonstration.jpg.asset.json";
+import techPhoto from "@/assets/photos/engineering-workstation.jpg.asset.json";
 import businessPhoto from "@/assets/photos/business_session.jpg.asset.json";
-import innovationPhoto from "@/assets/photos/robotic_arm.jpg.asset.json";
-import artPhoto from "@/assets/photos/art_painting.jpg.asset.json";
-import fashionPhoto from "@/assets/photos/fashion_catwalk.jpg.asset.json";
+import innovationPhoto from "@/assets/photos/innovation_workspace.jpg.asset.json";
+import artPhoto from "@/assets/photos/gallery_discussion.jpg.asset.json";
+import fashionPhoto from "@/assets/photos/fashion_studio.jpg.asset.json";
 
 const tech = techPhoto.url;
 const business = businessPhoto.url;
@@ -12,6 +12,7 @@ const fashion = fashionPhoto.url;
 
 export type Pillar = {
   image: string;
+  imageCaption: string;
   slug: string;
   name: string;
   tagline: string;
@@ -24,6 +25,7 @@ export const pillars: Pillar[] = [
     slug: "tech",
     image: tech,
     name: "Tech",
+    imageCaption: "Engineering and technology",
     tagline: "Build what comes next.",
     description:
       "Explore artificial intelligence, robotics, blockchain and emerging technologies through demonstrations and discussions with the people building them.",
@@ -39,6 +41,7 @@ export const pillars: Pillar[] = [
     slug: "business",
     image: business,
     name: "Business",
+    imageCaption: "Enterprise and knowledge exchange",
     tagline: "Ideas into enterprise.",
     description:
       "Founders, investors and leaders turning bold ideas into companies, partnerships and economic growth across borders.",
@@ -54,6 +57,7 @@ export const pillars: Pillar[] = [
     slug: "innovation",
     image: innovation,
     name: "Innovation",
+    imageCaption: "Collaborative workspaces",
     tagline: "Challenge the conventional.",
     description:
       "Research, science and practical breakthroughs in education, healthcare, energy and infrastructure that address real challenges.",
@@ -69,6 +73,7 @@ export const pillars: Pillar[] = [
     slug: "art-culture",
     image: art,
     name: "Art & Culture",
+    imageCaption: "Art and cultural exchange",
     tagline: "Expression without borders.",
     description:
       "Artists, storytellers and cultural voices from every part of the world exploring identity, heritage and creative practice in a digital age.",
@@ -78,6 +83,7 @@ export const pillars: Pillar[] = [
     slug: "fashion",
     image: fashion,
     name: "Fashion",
+    imageCaption: "Fashion design studio",
     tagline: "Where design meets the future.",
     description:
       "Designers and brands redefining fashion through craft, sustainability and technology on a global stage.",
