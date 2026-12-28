@@ -14,6 +14,7 @@ export type Pillar = {
   image: string;
   imageCaption: string;
   slug: string;
+  searchTitle: string;
   name: string;
   tagline: string;
   description: string;
@@ -23,6 +24,7 @@ export type Pillar = {
 export const pillars: Pillar[] = [
   {
     slug: "tech",
+    searchTitle: "Tech: AI, Robotics & Emerging Technology",
     image: tech,
     name: "Tech",
     imageCaption: "Engineering and technology",
@@ -39,6 +41,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "business",
+    searchTitle: "Business: Founders, Investors & Enterprise",
     image: business,
     name: "Business",
     imageCaption: "Enterprise and knowledge exchange",
@@ -55,6 +58,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "innovation",
+    searchTitle: "Innovation: Research & Practical Breakthroughs",
     image: innovation,
     name: "Innovation",
     imageCaption: "Collaborative workspaces",
@@ -71,6 +75,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "art-culture",
+    searchTitle: "Art & Culture: Artists & Creative Practice",
     image: art,
     name: "Art & Culture",
     imageCaption: "Art and cultural exchange",
@@ -81,6 +86,7 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "fashion",
+    searchTitle: "Fashion: Craft, Sustainability & Technology",
     image: fashion,
     name: "Fashion",
     imageCaption: "Fashion design studio",

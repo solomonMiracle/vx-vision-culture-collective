@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getMember, groups, members, memberSlug } from "@/lib/team";
 import { sitemapXML } from "@/lib/sitemap";
+import { pillars } from "@/lib/pillars";
 
 describe("Public team search discovery", () => {
   it("resolves Miracle Agholor as VX Chair", () => {
@@ -31,5 +32,10 @@ describe("Public team search discovery", () => {
     expect(xml).toContain("https://vxsummit.com/people/miracle-agholor");
     expect(xml).not.toContain("lastmod");
     expect(xml).not.toContain("lovable.app");
+  });
+  it("gives every pillar a distinct descriptive search title", () => {
+    const titles = pillars.map(pillar => pillar.searchTitle);
+    expect(new Set(titles).size).toBe(5);
+    for (const pillar of pillars) expect(pillar.searchTitle.length).toBeGreaterThan(pillar.name.length + 10);
   });
 });
