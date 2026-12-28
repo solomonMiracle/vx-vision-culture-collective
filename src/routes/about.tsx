@@ -5,6 +5,7 @@ import { conferenceHighlights } from "@/lib/highlights";
 import { presentedPhoto } from "@/lib/presentation-photos";
 import { pillars } from "@/lib/pillars";
 import { ArrowRight } from "lucide-react";
+import { shareImageMeta } from "@/lib/seo";
 
 
 export const Route = createFileRoute("/about")({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: "https://vxsummit.com/about" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta(),
     ],
     links: [{ rel: "canonical", href: "https://vxsummit.com/about" }],
   }),

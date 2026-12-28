@@ -4,9 +4,12 @@ import { useRouterState } from "@tanstack/react-router";
 /** Native scrolling: short compositor transitions for content, real media and the common footer.
  * No global scroll-jacking; reduced motion and unsupported browsers retain readable content.
  */
-export function VXScrollMotion() {
+export function VXScrollMotion({ withinPage = false }: { withinPage?: boolean }) {
   const pathname = useRouterState({ select: state => state.location.pathname });
   useEffect(() => {
+    // Run these pages' motion from inside their lazy boundary after hydration,
+    // not from the parent layout while their server-rendered HTML is still pending.
+    if (!withinPage && (pathname === "/" || pathname === "/insights" || pathname.startsWith("/insights/"))) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     let observer: IntersectionObserver | undefined;
     let imageObserver: IntersectionObserver | undefined;
@@ -57,6 +60,6 @@ export function VXScrollMotion() {
       cancelAnimationFrame(frame); observer?.disconnect(); imageObserver?.disconnect();
       targets.forEach(el => delete el.dataset['vxReveal']); photos.forEach(el => delete el.dataset['vxImageMotion']);
     };
-  }, [pathname]);
+  }, [pathname, withinPage]);
   return null;
 }

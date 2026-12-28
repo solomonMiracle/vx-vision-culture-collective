@@ -52,3 +52,4 @@ use the editor.
 - Keep the website disclaimer on a dedicated public leaf route linked from the footer; describe only the privacy and tracking behaviour actually used by the site.
 
 - Keep event gallery photographs and the curated homepage selection in shared highlights data so captions and image references stay aligned.
+- Keep the fixed Manchester reflection collection in a shared local module with standalone article routes; move an expanding editorial archive into stored content so server imports stay bounded.

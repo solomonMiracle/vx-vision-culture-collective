@@ -20,13 +20,15 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
         const { pillars } = await import("@/lib/pillars");
         const { members, memberSlug } = await import("@/lib/team");
-        for (const [routeId, slugs] of [
-          ["/pillars/$slug", pillars.map(pillar => pillar.slug)],
-          ["/people/$slug", members.map(memberSlug)],
+        const { vxReflections } = await import("@/lib/vx-reflections");
+        for (const [routeId, routePath, slugs] of [
+          ["/pillars/$slug", "/pillars/$slug", pillars.map(pillar => pillar.slug)],
+          ["/people/$slug", "/people/$slug", members.map(memberSlug)],
+          ["/insights_/$slug", "/insights/$slug", vxReflections.map(story => story.slug)],
         ] as const) {
           if (!isSitemapRouteIncluded(router.routesById[routeId])) continue;
           for (const slug of slugs) {
-            const location = router.buildLocation({ to: routeId, params: { slug }, search: () => ({}), hash: "" });
+            const location = router.buildLocation({ to: routePath, params: { slug }, search: () => ({}), hash: "" });
             const path = sitemapPathForLocation(router, location, routeId);
             if (path) entries.push({ path });
           }

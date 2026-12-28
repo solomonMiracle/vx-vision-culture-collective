@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { VXPillarEditorial } from "@/components/VXPillarEditorial";
 import { getPillar } from "@/lib/pillars";
+import { shareImageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/pillars/$slug")({
   staticData: { sitemap: true },
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/pillars/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
+        ...(p ? shareImageMeta(p.image, p.name + ": " + p.tagline) : []),
         ...(p ? [] : [{ name: "robots", content: "noindex" }]),
       ],
       links: p ? [{ rel: "canonical", href: `https://vxsummit.com/pillars/${p.slug}` }] : [],

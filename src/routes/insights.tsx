@@ -8,6 +8,9 @@ import { getInsightTopics } from "@/lib/insights.functions";
 import { dispatches, vxPodcast, academicCollaboration } from "@/lib/platform";
 import { brandedVoices, presentedPhoto, dispatchPresentedPhoto } from "@/lib/presentation-photos";
 import { pageHead } from "@/lib/seo";
+import { vxReflections, getVXReflection } from "@/lib/vx-reflections";
+import { SectionHeading } from "@/components/SectionHeading";
+import { VXScrollMotion } from "@/components/VXScrollMotion";
 
 export const Route = createFileRoute("/insights")({
   staticData: { sitemap: true },
@@ -15,7 +18,7 @@ export const Route = createFileRoute("/insights")({
   head: () =>
     pageHead(
       "Insights: Technology, Business, Innovation, Culture & Fashion News | VX Summit",
-      "The latest headlines across technology, business, innovation, art and culture, and fashion, alongside VX dispatches and news of the forthcoming VX podcast.",
+      "Original VX reflections on trust, AI and research from Manchester, alongside publisher headlines across five pillars and news of the forthcoming VX podcast.",
       "/insights",
     ),
   errorComponent: InsightsError,
@@ -51,9 +54,14 @@ function InsightsPage() {
  const topic=topics.find(t=>t.slug===topicId)??topics[0]!;
  const guest=dispatches.find(d=>d.id==="moses-bankole")!;
  return <div className="vx-editorial-route">
+  <VXScrollMotion withinPage />
   <VXInteriorHero image={presentedPhoto(conferenceHighlights.find(p=>p.id==="P1066867")!)} credit="Manchester 2026 · VX editorial backdrop" variant="vx-insights-cinema">
    <p className="eyebrow text-accent">VX Insights</p><h1 className="font-display-hero text-5xl sm:text-7xl">Ideas worth<br/><span className="text-accent">exploring.</span></h1><p className="mt-6 max-w-xl text-lg">Perspectives from the VX stage, stories across our five pillars, and conversations that continue beyond the conference.</p><nav className="vx-editorial-hero-links" aria-label="Insights sections"><a href="#dispatches">Read the latest dispatches <ArrowRight size={17}/></a><a href="#headlines">Headlines</a><a href="#podcast">Podcast</a></nav>
   </VXInteriorHero>
+  <section className="vx-ink-scene" id="reflections"><div className="vx-wrap">
+   <SectionHeading number="01" label="VX perspectives" title="Ideas from our stage." description="Original VX reflections on the Manchester keynotes and panel. Separate from publisher headlines, and grounded in the conference record." />
+   <div className="grid gap-6 md:grid-cols-3">{vxReflections.map(item => <Link key={item.slug} to="/insights/$slug" params={{slug:item.slug}} className="editorial-card overflow-hidden"><img src={getVXReflection(item.slug)?.photo.url} alt={getVXReflection(item.slug)?.photo.caption} loading="lazy" width={1200} height={630} className="aspect-[1200/630] w-full object-cover"/><div className="p-6"><p className="text-xs text-accent">VX reflection · {item.category}</p><h3 className="mt-4 font-display-x text-2xl">{item.title}</h3><p className="mt-4 text-sm text-muted-foreground">{item.description}</p><span className="mt-6 inline-flex items-center gap-2 text-sm">Read reflection <ArrowRight size={16}/></span></div></Link>)}</div>
+  </div></section>
   <section className="vx-paper-scene" id="dispatches"><div className="vx-wrap">
    <header className="vx-editorial-head"><div><p className="vx-editorial-kicker">VX Dispatch</p><h2>From the stage.</h2></div><p>New perspectives from Manchester and the conversations that follow.</p></header>
    <article className="vx-news-lead" ref={storyLead} aria-live="polite" tabIndex={-1}>

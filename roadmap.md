@@ -1,5 +1,9 @@
 # VX design upgrade
 
+- [x] Add three separate Manchester VX reflections with public article pages, contributor and partnership links, and sitemap entries; verified desktop, phone, readable search content and all 54 tests.
+- [x] Replace automatic screenshot previews with a 99 KB original conference photograph and use page-specific photos for pillars and reflections.
+- [x] Check Google Search Console: homepage submitted and indexed; no reported performance rows yet.
+
 - [x] Add the approved three artwork Mimike showcase with cultural partnership context and direct artist enquiries; desktop and phone checks passed, with all 35 tests passing.
 
 - [x] Add the confirmed Mimike cultural and ambience credit on Partners and below the footer, with shared assistant facts and search identity; verified desktop and phone, official links and no overflow, with all 35 tests passing.
@@ -23,7 +27,7 @@
 - [x] Add supplied JoshMetro and Tochbliz sponsor and partner logos; refine the header with the VX meaning beneath the logo. Verified desktop and phone header, images, menu and flyer arrow; four tests passed.
 
 - [x] Improve VX search metadata, crawlable team profiles and sitemap; verified 19 public URLs, server-rendered VX affiliations, desktop and phone navigation, and passing tests.
-- [ ] Google indexing and ranking verification waits on a connected Google Search Console account.
+- [x] Google Search Console connected; homepage indexing verified. Rankings remain unknown without reported performance rows.
 
 - [x] Reduce repetitive website copy and consolidate the event section to one Register free button while retaining the QR code and flyer download. Verified desktop, phone and all content pages.
 
@@ -63,7 +67,7 @@
 
 - [x] Reposition the site after Manchester 2026: VX 2027 announcement, flyer, QR codes, programme and downloads removed, contributor dispatch cards, partner page and automatic Insights headlines; verified phone and desktop, 24 tests passed.
 - [ ] VX 2027 date and confirmed city await the owner.
-- [ ] VX's own commentary articles and the first podcast episode await the owner's material.
+- [ ] The first podcast episode awaits the owner's material.
 
 - [x] Turn the homepage destination cards into a controlled moving carousel and add Miracle’s keynote and Oluchi’s book contribution to the shared newsletter cards; verified desktop and phone, manual navigation, pause and reduced motion; 27 tests passed.
 - [x] Add the supplied Dr. Sunday Ekpo guest keynote and expert panel photographs, credit Chidiogo Maureen Maduka as moderator, and use the keynote photograph in Dr. Sunday’s opening slide.

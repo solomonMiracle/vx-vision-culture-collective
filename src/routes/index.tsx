@@ -7,6 +7,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { nextEdition, destinations } from "@/lib/platform";
 import { VXCinematicHero, VXPillarJourney, VXManchesterJourney, VXDispatches } from "@/components/VXCinematicExperience";
+import { shareImageMeta } from "@/lib/seo";
+import { VXScrollMotion } from "@/components/VXScrollMotion";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://vxsummit.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta(),
       { name: "google-site-verification", content: "n-5JkFFCNZ0zaGf0YMDTccjBQ9VGBkqmTWFSValfQ1A" },
     ],
     links: [{ rel: "canonical", href: "https://vxsummit.com/" }],
@@ -80,6 +83,7 @@ const formats = [
 function Index() {
   return (
     <div className="vx-home-experience">
+      <VXScrollMotion withinPage />
       <VXCinematicHero />
 
       <section id="vx2027" className="vx-edition-paper" aria-labelledby="vx-edition-title">
