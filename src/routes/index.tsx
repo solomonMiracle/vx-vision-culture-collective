@@ -38,6 +38,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://vxsummit.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "google-site-verification", content: "n-5JkFFCNZ0zaGf0YMDTccjBQ9VGBkqmTWFSValfQ1A" },
     ],
     links: [{ rel: "canonical", href: "https://vxsummit.com/" }],
     scripts: [
